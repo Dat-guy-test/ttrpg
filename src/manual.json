@@ -491,6 +491,33 @@
       ]
     },
     {
+      "id": "custom-page-1795965004859-zf4lm",
+      "title": "Tworzenie i Przekazywanie Zaklęć i Atrybutów",
+      "pageNumber": 7,
+      "sections": [
+        {
+          "id": "tworzenie-zaklęć",
+          "name": "Tworzenie Zaklęć",
+          "content": "W grze raz w ciągu jednej sesji możecie tworzyć własne zaklęcia. By stworzyć zaklęcie przed sesją przyesyłacie MG jego opis, a MG daje znać jaką złożoność będzie miało zaklęcie. Następnie postać pracuje nad czarem określoną ilość czasu i finalizując projekt wykonuje test „Wykuwania Zaklęć” o trudności podanej w liście poniżej. W przypadku krytycznej porażki w teście proces należy zacząć od początku, porażka w teście dodaje dzień do czasu konstruowania zaklęcia, po którym należy powtórzyć test. Od tej złożoności zależy czas jego projektowania. Czas ten dzielimy na pół (w godzinach, zaokrąglaąc w górę) dla modyfikowania zaklęć już istniejących. Poniżej podano czas potrzebny na stworzenie zaklęcia przez postać:\nZaklęcia o złożoności 1: jeden dzień (25 godzin), PT 5\nZaklęcia o złożoności 2: jeden tydzień (5 dni, 625 godzin), PT 10\nZaklęcia o złożoności 3: jeden miesiąc (5 tygodni, 3125 godzin), PT 15\nZaklęcia o złożoności 4: jeden cykl (5 miesięcy, 15625 godzin), PT 20\nZaklęcia o złożoności 5: jeden rok (3 cykle, 46875 godzin), PT 25\nZaklęcia o złożoności 6: jeden wiek (125 lat, 5859375 godzin), PT 30\nAlternatywnie możecie skupić się jako cała drużyna na tworzeniu zaklęcia. Wtedy zamiast czekania odpowiedniej ilości czasu w grze wasza drużyna aktywnie wykonuje zadania przybliżające koniec procesu tworzenia.\nDo rzucania stworzonych lub zmodyfikowanych w ten sposób zaklęć używa się umiejętności „Wykuwanie Zaklęć”. Umiejętnosć ta jest także używana w wypadku wystąpienia komplikacji w procesie tworzenia zaklęć."
+        },
+        {
+          "id": "tworzenie-atrybutu",
+          "name": "Tworzenie Atrybutu",
+          "content": "Tak jak w przypadku zaklęć można raz na sesję podać MG dowolny opis atrybutu po czym MG ustala sposób i czas trwania nauki takiej umiejętności."
+        },
+        {
+          "id": "przekazywanie-zaklęć",
+          "name": "Przekazywanie Zaklęć",
+          "content": "Można przekazać zaklęcie innemu użytkownikowi magii jeżeli:\n1.) Macie przynajmniej jeden wspólny sposób użytkowania magii.\n2.) Osoba ucząca się zaklęcia zna przynajmniej jedno zaklęcie o złożoności równej lub większej od zaklęcia, którego chce się nauczyć.\n\nNauka zaklęć wymaga zdania testu na „Wykuwanie Zaklęć” o poziomie trudności takim jak na liście poniżej. W przypadku krytycznej porażki proces trzeba rozpocząć od nowa. W przypadku porażki proces wydłuża się o godzinę, po której ponownie należy wykonać test. Nauka zaklęć trwa:\nZaklęcia o złożoności 1: jedną godzinę (1 godzina), PT 0\nZaklęcia o złożoności 2: jeden dzień (25 godzin), PT 5\nZaklęcia o złożoności 3: jeden tydzień (5 dni, 625 godzin), PT 10\nZaklęcia o złożoności 4: jeden miesiąc (5 tygodni, 3125 godzin), PT 15\nZaklęcia o złożoności 5: jeden cykl (5 miesięcy, 15625 godzin), PT 20\nZaklęcia o złożoności 6: jeden rok (3 cykle, 46875 godzin), PT 25\n\nZaklęcia w ten sposób może także przekazać postać niekontrolowana przez gracza jeżeli zostanie do tego przekonana."
+        },
+        {
+          "id": "przekazywanie-atrybutów",
+          "name": "Przekazywanie Atrybutów",
+          "content": "Można przekazać innej postaci atrybut jeżeli:\n1.) Z opisu atrybutu wynika, iż jest on efektem szkolenia\n2.) Jeżeli atrybut można zdobyć na drzewku atutów (umiejętności) musi być on dostępny po zakończeniu procesu tworzenia postaci.\n\nMożna próbować nauczyć się jednego atrybutu na sesję, a warunki uczenia się atrybutu i czas trwania ustala MG przed początkiem sesji."
+        }
+      ]
+    },
+    {
       "id": "custom-page-1795958796220-uia8p",
       "title": "Informacje o Świecie: Wprowadzenie do świata gry",
       "pageNumber": 8,
@@ -504,11 +531,6 @@
           "id": "o-imperium-słów-parę",
           "name": "O Imperium słów parę",
           "content": "Imperium (a właściwie protektorat Imperialny) to królestwo o złożonej i różnorodnej strukturze politycznej, społecznej i kulturowej. \n\nJest ono położone daleko na północ - nawet do przez połowę roku jeziora i wybrzeża potrafi skuwać lód. W nocy oprócz Wielkiego Oka i Wielkiego Woalu, często widoczne są spektakularnie mieniące się zorze. Pomimo tego dzięki specyficznemu mikroklimatowi lato jest ciepłe a nawet czasami gorące i trwa około jednego miesiąca (gdzie cykl pór roku trwa pięć miesięcy).\n\nNad całym państwem od ponad tysiąclecia sprawuje władzę nieśmiertelny czarownik zwany Imperatorem. Ma on ostateczne zdanie i całkowitą władzę w każdej dziedzinie, lecz bardzo rzadko wypowiada się na jakiekolwiek tematy, gdyż spełnia on najważniejszą i najświętszą rolę w państwie - chroni je on przed demonami, które ponad tysiąclecie temu zrujnowały wszystkie państwa starego świata oraz przed siłami natury, które chcą rozerwać wulkaniczne wyspy imperium na drobne kawałeczki. By chronić Imperium od demonów Imperator wzniósł Wielki Sztorm okalający wyspy - jest on tak gwałtowny, że żadna łódź ani żywa istota nie jest w stanie przetrwać w nim nawet kilku minut. Stąd, podsumowując Imperium to małe odizolowane od reszty świata państewko z potężnym magiem na czele."
-        },
-        {
-          "id": "magia",
-          "name": "Magia",
-          "content": "Magia na Inddominie praktykowana jest w pięciu podstawowych formach:\n\nMagia Wyższa, zwana często po prostu magią polega na rysowaniu glifów, które działają pasywnie lub po „aktywacji” produkują określony przez ich strukturę magiczny efekt. Osoby praktykujące tą sztukę nawyzane są magami.\n\nCzarodzeijstwo, polegające na rzucaniu czarów poprzez koncentrację, wykonywanie gestów częściami ciała, używanie odpowiednich słów mocy oraz korzystanie z przedmiotów nazywanych magicznymi soczewkami. Osoby praktykujące tę sztukę nazywane są czarodzeijami.\n\nOkultyzm, polegający na „duchowym dostrojemiu” się do odpowiedniego bóstwa. Osoby pratkykujące tą sztukę zwane są okultystami.\n\nFenomenalizm, polegający na użyciu posiadanego przez bardzo niewielu magicznego talentu. Osoby mające dostęp do tej formy magii nazwyane są fenomenami.\n\nZaklinanie polegające na nadawaniu magicznych właściwości materii nieożywionej w sposób inny niż magiczne glify. Osoby praktykujące tą magię nazywa się zaklinaczami.\n\nTradycyjnie obowiązują poniższe nazwy na osoby znające wiele z powyższych sztuk:\nmaga-zaklinacza nazywa się cudotwórcą,\nmaga-czarodzieja nazwya się magodziejem,\nmaga-fenomena nazywa się magikiem,\nmaga-okultystę nazywa się ezoterykiem,\nzaklinacza-okultystę nazywa się mistyfikatorem,\nzaklinacza-czarodzieja nazywa się wróżbiarzem,\nzaklinacza-fenomena nazywa się wróżem,\nczarodzieja-okultystę nazywa się czarownikiem,\nczarodzieja-fenomena nazywa się wieszczem,\nfenomena-okultystę nazywa się czarokletą,\n\nosobę, która potrafi korzystać z każdego typu magii nazywa się zaś sztukmistrzem.\n\nDodatkowo magów korzystających z czarnych ksiąg nazywa się czarnoksiężnikami.\n\nKażdy z omawianych pięciu sposobów korzystania z magii może wywoływać efekty pięciu różnych szkół magii: Kreacji, Projekcji, Transmutacji, Przywoływania i Destrukcji.\n\nEfekty szkoły Kreacji pozwalają tworzyć nieożywioną materię z eteru i nadawanie jej energii ciepła lub ruchu czerpiąc ją z eteru, czyli z pozoru z nikąd. Jest to szkoła uznawana w Imperium za świętą, a osoby specjalizujące się w zaklęciach tej szkoły nazywa się Kreatorami.\n\nEfekty szkoły Projekcji polegają na tworzeniu efemeralnych konstruktów z materii projekcyjnej. Są to efekty bardzo łatwe do stworzenia lecz zwykle nietrwałe i delikatne. Osoby specjalizujące się w zaklęciach tej szkoły nazywa się Projektorami.\n\nEfekty szkoły Transmutacji pozwalają przemieniać formę materii z zachowaniem jej energii. Osoby specjalizujące się w zaklęciach tej szkoły nazywa się Mutantami.\n\nEfekty szkoły Przywoływanie pozwalają przemieszczać żywe istoty i robić zabawne rzeczy z ich istotą bytu. Z racji na możliwość przywoływania demonów za pomocą zaklęć tej szkoły jest ona ściśle zakazana w Imperium, choć praktykantów czy to w postaci ciekawskich użytkowników magii czy w postaci kultystów jest całkiem wielu. Osoby praktykujące zaklęcia tej szkoły nazywane są Prządkami.\n\nEfekty szkoły Destrukcji niszczą materię nieożywioną zamieniając ją w eter. Szkoła ta jest kontrowersyjna, lecz w pełni legalna w Imperium. Osoby praktykujące zaklęcia tej szkoły nazywa się Anihilatorami."
         }
       ]
     },
@@ -561,6 +583,18 @@
           "id": "prowincje-pomniejsze",
           "name": "Prowincje Pomniejsze",
           "content": "Prowincje pomniejsze to mało zamieszkane obszary Imperium, mające mniejsze kulturowe, ekonomiczne oraz polityczne znaczenie. Ich mieszkańcy często czują się zaniedbani i porzuceni przez władzę, w szczególności w czasach kryzysu. Za pomniejsze prowincje Imperium uważa się następujące krainy: Lodowe Wodzostwo, Przeklętą Pustynię, Jałowy Cypel, Puszczę Zachodnią, Białe Klifowisko, Wyspy Wschodnie, Piekielne Wzgórza, Płomienną Strugę, Tarczę Imperatora i Roztrzaskane Wybżerze."
+        }
+      ]
+    },
+    {
+      "id": "custom-page-1795965128003-4a12v",
+      "title": "Informacje o Świecie: Magia",
+      "pageNumber": 9,
+      "sections": [
+        {
+          "id": "magia",
+          "name": "Magia",
+          "content": "Magia na Inddominie praktykowana jest w pięciu podstawowych formach:\n\nMagia Wyższa, zwana często po prostu magią polega na rysowaniu glifów, które działają pasywnie lub po „aktywacji” produkują określony przez ich strukturę magiczny efekt. Osoby praktykujące tą sztukę nawyzane są magami.\n\nCzarodzeijstwo, polegające na rzucaniu czarów poprzez koncentrację, wykonywanie gestów częściami ciała, używanie odpowiednich słów mocy oraz korzystanie z przedmiotów nazywanych magicznymi soczewkami. Osoby praktykujące tę sztukę nazywane są czarodzeijami.\n\nOkultyzm, polegający na „duchowym dostrojemiu” się do odpowiedniego bóstwa. Osoby pratkykujące tą sztukę zwane są okultystami.\n\nFenomenalizm, polegający na użyciu posiadanego przez bardzo niewielu magicznego talentu. Osoby mające dostęp do tej formy magii nazwyane są fenomenami.\n\nZaklinanie polegające na nadawaniu magicznych właściwości materii nieożywionej w sposób inny niż magiczne glify. Osoby praktykujące tą magię nazywa się zaklinaczami.\n\nTradycyjnie obowiązują poniższe nazwy na osoby znające wiele z powyższych sztuk:\nmaga-zaklinacza nazywa się cudotwórcą,\nmaga-czarodzieja nazwya się magodziejem,\nmaga-fenomena nazywa się magikiem,\nmaga-okultystę nazywa się ezoterykiem,\nzaklinacza-okultystę nazywa się mistyfikatorem,\nzaklinacza-czarodzieja nazywa się wróżbiarzem,\nzaklinacza-fenomena nazywa się wróżem,\nczarodzieja-okultystę nazywa się czarownikiem,\nczarodzieja-fenomena nazywa się wieszczem,\nfenomena-okultystę nazywa się czarokletą,\n\nosobę, która potrafi korzystać z każdego typu magii nazywa się zaś sztukmistrzem.\n\nDodatkowo magów korzystających z czarnych ksiąg nazywa się czarnoksiężnikami.\n\nKażdy z omawianych pięciu sposobów korzystania z magii może wywoływać efekty pięciu różnych szkół magii: Kreacji, Projekcji, Transmutacji, Przywoływania i Destrukcji.\n\nEfekty szkoły Kreacji pozwalają tworzyć nieożywioną materię z eteru i nadawanie jej energii ciepła lub ruchu czerpiąc ją z eteru, czyli z pozoru z nikąd. Jest to szkoła uznawana w Imperium za świętą, a osoby specjalizujące się w zaklęciach tej szkoły nazywa się Kreatorami.\n\nEfekty szkoły Projekcji polegają na tworzeniu efemeralnych konstruktów z materii projekcyjnej. Są to efekty bardzo łatwe do stworzenia lecz zwykle nietrwałe i delikatne. Osoby specjalizujące się w zaklęciach tej szkoły nazywa się Projektorami.\n\nEfekty szkoły Transmutacji pozwalają przemieniać formę materii z zachowaniem jej energii. Osoby specjalizujące się w zaklęciach tej szkoły nazywa się Mutantami.\n\nEfekty szkoły Przywoływanie pozwalają przemieszczać żywe istoty i robić zabawne rzeczy z ich istotą bytu. Z racji na możliwość przywoływania demonów za pomocą zaklęć tej szkoły jest ona ściśle zakazana w Imperium, choć praktykantów czy to w postaci ciekawskich użytkowników magii czy w postaci kultystów jest całkiem wielu. Osoby praktykujące zaklęcia tej szkoły nazywane są Prządkami.\n\nEfekty szkoły Destrukcji niszczą materię nieożywioną zamieniając ją w eter. Szkoła ta jest kontrowersyjna, lecz w pełni legalna w Imperium. Osoby praktykujące zaklęcia tej szkoły nazywa się Anihilatorami."
         }
       ]
     },
