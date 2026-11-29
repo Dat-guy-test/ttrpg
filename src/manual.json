@@ -3,6 +3,7 @@
     {
       "id": "jak-korzystac",
       "title": "Jak korzystać z Instrukcji",
+      "pageNumber": 0,
       "sections": [
         {
           "id": "wyszukiwanie",
@@ -14,6 +15,7 @@
     {
       "id": "custom-page-1785421737848-ymfnr",
       "title": "Tworzenie Postaci",
+      "pageNumber": 1,
       "sections": [
         {
           "id": "jak-stowrzyć-postać",
@@ -40,6 +42,7 @@
     {
       "id": "custom-page-1785425526592-1vr5s",
       "title": "Jak obsługiwać drzewko umiejętności",
+      "pageNumber": 1,
       "sections": [
         {
           "id": "poruszanie-się-w-drzewku-umiejętności-kontrolki",
@@ -49,146 +52,91 @@
       ]
     },
     {
-      "id": "custom-page-1786282122568-kvbde",
-      "title": "Informacje o Świecie: Jasny Legion",
+      "id": "custom-page-1788561842924-sxbwf",
+      "title": "Testy i Konkursy",
+      "pageNumber": 2,
       "sections": [
         {
-          "id": "jasny-legion",
-          "name": "Jasny Legion",
-          "content": "Jasny Legion to najbardziej elitarna część armii Imperium, której bezpośrednim zwierzchnikiem jest sam Imperator. Składa się ona z najwybitniejszych fechmistrzów, magów, logistyków, inżynierów i fechmistrzów jakich posiada imperium. Ich charakterystyczną symbolem jest tarcza z symbolem słońca. Jasny legion dzieli się na pięć dywizji: łowców demonów, inkwizytorów, logistyków, inżynierów oraz teoretyków. Wiadomo, iż niektórzy jego członkowie operują poza Imperium, lecz wszystkie ich działania są tajne, stąd niewiele wiadomo o ich poczynaniach."
+          "id": "testy-umiejętności",
+          "name": "Testy Umiejętności",
+          "content": "Gdy wynik działania twojej postaci lub innej istoty nie jest pewny, wynik działania rozstrzygamy wykonując test umiejętności. Wykonanie testu umiejętności polega na rzucie kością improwizacji odpowiadającą danej umiejętności i dodaniu do wyniku rzutu wartości poziomu doświadczenia danej umiejętności. W ten sposób otrzymujemy wynik testu umiejętności.\n\nWynik testu umiejętności porównujemy następnie z poziomem trudności testu, ustalanym przez zasady lub MG.\n\nTest może zakończyć się na cztery różne sposoby:\n\nkrytycznym sukcesem, jeżeli wynik testu jest większy od poziomu trudności o co najmniej 5,\nsukcesem, jeżeli wynik testu jest większy lub równy poziomowi trudności, ale nie jest krytycznym sukcesem,\nkrytyczną porażką, jeżeli wynik testu jest mniejszy od poziomu trudności o 5 lub więcej,\nlub porażką, jeżeli wynik testu jest mniejszy niż poziom trudności, ale nie jest krytyczną porażką.\n\nJeżeli w opisie testu nie jest wyszczególniona różnica między krytycznym sukcesem a sukcesem lub krytyczną porażką a porażką, przyjmij, że stopień sukcesu lub porażki nie ma znaczenia."
         },
         {
-          "id": "łowcy-demonów",
-          "name": "Łowcy Demonów",
-          "content": "Łowcy demonów to najbardziej elitarna dywizja Jasnego Legionu eleminująca najmroczniejsze siły zagrażające Imperium. Znani są także jako wywernii jeźdźcy, gdyż każdy łowca demonów posiada przynajmniej jedną wiwernę. Oprócz odznaki Jasnego Legionu noszą także symbol wiwerny o jaśniejącej poświecie, będący oznaką ramienia wykonawczego Jasnego Legionu. Prawnie, łowcy demonów mają prawo użyć własności każdego obywatela Imperium w celu wykonania swojego zadania, lecz muszą w tym celu okazać takową odznakę."
+          "id": "testy-inne-niż-testy-umiejętności",
+          "name": "Testy inne niż Testy Umiejętności",
+          "content": "Niektóre sytuacje wymagają rozważenia właściwości postaci, które ciężko opisać za pomocą umiejętności. Wtedy zasady proponują test polegający na portównaniu podanej w opisie wartości z poziomem trudności. W ten sposób działają na przykład testy pancerza, ewazji (uniku), blokowania, testy odbicia czy testy celności ataku.\n\nJeżeli, któryś z atrybutów daje bonus do Testów Umiejętności, nie wpływa on na tego typu Testy."
         },
         {
-          "id": "inkwizytorzy",
-          "name": "Inkwizytorzy",
-          "content": "Inkwizytorzy to dywizja Jasnego Legionu zajmująca się wewnętrzymi zagrożeniami w Imperium. Ich zadaniem jest oczyszczanie Imperium z wszelakich istot bratających się z demonami czy najpoważniej łamiącymi imperialne prawo. Inkwizytorzy znani są z swoich przerażającyh i niezwykle wytrzymałych białych pancerzy. Wyżsi rangą inkwizytorzy posiadają czasami wiwerny, lecz większość często używa treplumów. Oprócz odznaki Jasnego Legionu noszą także symbol wiwerny o jaśniejącej poświecie, będący oznaką ramienia wykonawczego Jasnego Legionu. Prawnie, Inkwizytorzy mają prawo użyć własności każdego obywatela Imperium w celu wykonania swojego zadania, lecz muszą w tym celu okazać takową odznakę oraz wydawać natychmiastowe osądy i wymierzać sprawiedliwość na własną rękę."
+          "id": "testy-grupowe",
+          "name": "Testy Grupowe",
+          "content": "Jeżeli więcej niż jedna postać lub istota chce wykonać wspólnie jakąś czynność bardzo często rozwiązuje się taką sytuację testem grupowym.\n\nW sytuacji, gdy sukces jednej postaci jest wystarczający do rozwiązania zadania, aby wykonać test grupowy każda postać uczestnicząca w teście wykonuje test osobno, a za wynik testu uznajemy najwyższy uzyskany wynik. W ten sposób zwykle rozpatruje się Grupowe Testy Umiejętności na Instynkt, Spostrzegawczość, Wiedzę Powszechną i Wiedzę Tajemną.\n\nW przypadku gdy postacie mogą sobie zarówno pomagać jak i przeszkadzać, wykonując test grupowy, każda postać uczestnicząca w teście wykonuje test osobno. Następnie zapisujemy wyniki wszystkich uczestników testu w kolejności od najgorszego do najlepszego. Za wartość środkową uważamy wartość w środku uporządkowanej w ten sposób listy (w przypadku parzystej liczby uczestników mamy dwie środkowe wartości).\nW takich testach określa się, czy test jest wykonany w sprzyjających czy w wrogich warunkach. Jeżeli ciężko jest to określić przyjmujemy, iż warunki są sprzyjające.\nW przypadku parzystej liczby uczestników testu w sprzyjających warunkach wybierz wyższą spośród dwóch środkowych wartości, zaś w niesprzyjających warunkach wybierz niższą wartość (jeżeli dwie środkowe wartości są takie same wybierz dowolną z nich). \nW przypadku nieparzystej liczby uczestników jeżeli jest więcej niż jeden wynik o tej samej wartości co wartość średnia, wartość średnia jest wynikiem testu. W przeciwnym razie, w sprzyjających warunkach wynikiem testu jest najmniejszy wynik wyższy od wartości średniej, zaś w niesprzyjających warunkach jest to największy wynik niższy niż wartość średnia. W ten sposób należy rozstrzygać większość Grupowych Testów Umiejetności Siły, Zręczności, Alchemii, Majsterkowania, Zaklinania, Wiedzy Medycznej, Wykuwania Zaklęć, Kreacji, Projekcji, Transmutacji, Przywoływania i Destrukcji.\n\nW przypadku, gdy porażka jednej istoty kompromituje szanse na sukces całej grupy, każda postać uczestnicząca w teście wykonuje test osobno, a za wynik Testu Grupowego uznajemy najniższy wynik. Taki charakter mają Grupowe Testy Umiejętności Wigoru, Czasu Reakcji, Determinacji i Skradania Się."
         },
         {
-          "id": "logistycy-jasnego-legionu",
-          "name": "Logistycy Jasnego Legionu",
-          "content": "Logistycy Jasnego Legionu, stanowiący jego większość to zaprzysiężeni pracownicy wykonujący prace niezwiązane z walką. Od zwykłych rzemieślników, posłańców, sprzątaczy czy innych robotników różni ich całkowita lojalność Imperatorowi i przysięga zobowiązująca ich do utrzymywania działań Legionu w tajemnicy. Jedynie zwierzchnik tej dywizji posiada wiwernę, choć w wyjątkowych przypadkach dopuszcza się dosiadanie tych rzadkich stworzeń przez przeszkolonych logistyków w celu wykonania ich zadań. Logistycy noszą odznakę z symbolem tarczy z namalowanym nań słońcem i białe szaty."
+          "id": "pomoc-w-testach",
+          "name": "Pomoc w Testach",
+          "content": "Jeżeli jedna istota wykonuje czynność i inne chcą jej pomóc, test zamienia się w test grupowy w sprzyjających warunkach.\n\nAlternatywnie grupa może wybrać jedną osobę, która prowadzi test. Prowadzący test otrzymuje wtedy po jednym przerzuceniu dowolnej kości rzucanej w teście za każdą osobę, która jest w stanie pomóc w realnym stopniu (według oceny MG, na podstawie uzasadnień graczy)."
         },
         {
-          "id": "inżynierowie-jasnego-legionu",
-          "name": "Inżynierowie Jasnego Legionu",
-          "content": "Inżynierowie Jasnego Legionu to dywizja Jasnego Legionu specjalizująca się w katalogowaniu i niszczeniu demonicznych artefaktów oraz wykonywaniu wszelakiej intelektualnej i specjalistycznej rzemieślniczej pracy dla Imperatora. Wśród nich znajduje się wielu magów, uczonych i wybitnych rzemieślników. Nigdy nie dosiadają wiwern poza kilkoma zwierzchnikami działów tej dywizji. Ubierają białe szaty i noszą symbol Jasnego Legionu."
+          "id": "konkursy-konflikt",
+          "name": "Konkursy (Konflikt)",
+          "content": "W momencie kiedy dwie strony próbują uzyskać jakiś wykluczający się, przeciwny lub ten sam cel, możliwy do uzyskania przez tylko jedną stonę i nie ma pewności, która strona wygra dochodzi do konkursu zwanego czasem konfliktem. W każdym konkursie identyfikujemy stronę z przewagą. Strona z przewagą to strona konfliktu, która broni się, próbując utrzymać obecny stan rzeczy. Jeżeli charakter sytuacji nie pozwala określić, tego kto jest tą stroną to strona, która z jakiegoś zewnętrznego powodu ma ułatwienie związane z celem ma przewagę. Następnie obydwie strony konkursu wykonują odpowiedni test. Jako pierwsza test wykonuje strona bez przewagi. Strona z przewagą wykonuje test jako pierwsza i odnosi sukces, jeżeli jej wynik jest taki sam lub wyższy niż strona bez przewagi.\n\nPrzykładowo gdy drużyna skrada się przez patrolowany obszar może dojść do konfliktu patrolu z drużyną (przeciwstawny cel, drużyna prubuje się ukryć, a patrol odszukać drużynę). W takim przypadku drużyna ma przewagę, gdyż próbuje zachować obecny stan rzeczy, czyli sytuacje, gdy drużyna jest ukryta. Patrol wykonuje więc Grupowy Test Umiejętności na Spostrzegawczość, po czym drużyna wykonuje Grupowy Test Umiejętności na Skradanie Się o poziomie trudności równym wynikowi testu. Używając zasad na Testy Grupowe możemy więc stwierdzić, iż by drużyna została ukryta najniższy wynik testu na skradanie się w drużynie musi być taki sam lub wyższy jak najlepszy wynik testu na Spostrzegawczość patrolujących."
         },
         {
-          "id": "teoretycy-jasnego-legionu",
-          "name": "Teoretycy Jasnego Legionu",
-          "content": "Teoretycy Jasnego Legionu to dywizja gromadząca wszyskich zwierzchników pozostałych dywizji Jasnego Legionu oraz najwybitniejszych strategów i uczonych Imperium. To oni odpowiedzialni są za podejmowanie decyzji, tak aby otrzymane od Imperatora rozkazy były wypełnione. Odpowiadają także za komunikację legionu z Imperatorem. Dywizja ta zawiera zwykle od kilku do kilkunastu członków. Noszą jasne szaty, hełmy, wyglądające jak wiwernie czaszki, symbol Jasnego Legionu i symbol wiwerny z jaśniejącą poświatą. Prawnie mają całkowitą władzę nad każdym obywatelem Imperium z wyjątkiem Imperatora i mogą używać własności obywateli w wypadku kiedy jest to konieczne."
-        }
-      ]
-    },
-    {
-      "id": "custom-page-1786288495508-ft5lo",
-      "title": "Informacje o Świecie: Wojownicy Imperium",
-      "sections": [
-        {
-          "id": "armia-imperialna",
-          "name": "Armia Imperialna",
-          "content": "Armia Imperialna to w pełni profesjonalna armia podlegająca Imperatorowi i Radzie Pięciu. Jej zadaniem jest ochrona zdrowia, życia i dobrobytu mieszkańców Imperium oraz ochrona krainy przed demonicznymi wpływami. Istnieje pięć Legionów armii Imperialnej: Legion Ziemi, Legion Ognia, Legion Wody, Legion Powietrza oraz Jasny Legion. Każdy legion ma swojego dowódcę oraz różniące się wyposażeniem, wyszkoleniem i powierzanymi zadaniemi dywizje. Każda dywizja z kolei dzieli się na mniejsze kompanie operujące spójnie w określonym miejscu i czasie. Poniżej znajdziesz krótki opis każdego z legionów."
+          "id": "bonusy-sytuacyjne",
+          "name": "Bonusy Sytuacyjne",
+          "content": "Często podczas testów umiejętności na wynik testu wpływ powinny mieć nieoczysite czynniki takie jak na przykład otoczenie postaci wykonujących test. Używamy wtedy bonusów sytuacyjnych, czyli liczb dodawanych do wyniku testu. O przyznaniu Bonusu Sytuacyjnego decyduje MG."
         },
         {
-          "id": "krótki-opis-legionu-legion-ziemi",
-          "name": "Krótki Opis Legionu: Legion ZIemi",
-          "content": "Legion Ziemi to największy legion armii imperialnej, stanowiący jej znaczącą większość. Skupia on żołnieży szkolonych w walce brońmi białymi, miotanymi, miotającymi, magią, a także inżynierów, strażników i większość kompanii logistycznych całej armii Imperialnej. Początkowo każdy rekrut armii jest częścią tego legionu. Głównymi zadaniami tego legionu jest ochrona struktur państwowych, tłumienie dysydentów, rebeliantów, dezerterów oraz wszystkich oragnizacji, z którymi można prowadzić otwartą wojnę lądową."
+          "id": "lista-bonusów-sytuacyjnych",
+          "name": "Lista Bonusów Sytuacyjnych",
+          "content": "Poniżej znajdziecie listę Bonusów Sytuacyjnyh:"
         },
         {
-          "id": "krótki-opis-legionu-legion-wody",
-          "name": "Krótki Opis Legionu: Legion Wody",
-          "content": "Legion Wody to stosunkowo mały legion, skupiający żeglaży, załogi statków, szkutników oraz członków administracji portów którymi operuje Imperium. Jest on także drugim najmłodszym legionem, mającym zaledwie ponad sześćset lat. Głównymi zadaniami tego legionu jest eradykacja piractwa oraz ściganie przemytników."
+          "id": "bonusy-sytuacyjne-siła",
+          "name": "Bonusy Sytuacyjne: Siła",
+          "content": "Jeżeli do wykonania zadania postać może wykorzystać przewagę mechaniczną (dźwignię, bloczek lub inną formę mechanizmu ułatwiającego przyłożenie siły) postać dodaje 5 do testu."
         },
         {
-          "id": "krótki-opis-legionu-legion-ognia",
-          "name": "Krótki Opis Legionu: Legion Ognia",
-          "content": "Legion Ognia to ramię imperialnej armii skupiające górników, inżynierów oraz specjalistów od walki w ciasnych przestrzeniach, jaskiniach oraz wulkaniczych tunelach Imperium. Ich zadaniem jest walka z pożarami, inżynierskie wspieranie pozostałych legionów w zadaniach takich jak budowa machin wojennych, mostów czy fortyfikacji oraz walka w okolicach wulkanów, jaskiniach i kopalniach."
+          "id": "bonusy-sytuacyjne-wigor",
+          "name": "Bonusy Sytuacyjne: Wigor",
+          "content": "Jeżeli postać inhaluje opary z odpowiednich ziół dodaje ona 5 do wszystkich wykonywanych testów wigoru.\n\nDodatkowo jeżeli postać znajduje się w ciepłym, suchym i wygodnym miejscu (na przykład w łóźku, lub w rozłożonym w namiocie śpiworze, dodaje one 5 do wszystkich wykonywanych testów wigoru."
         },
         {
-          "id": "krótki-opis-legionu-legion-powietrza",
-          "name": "Krótki Opis Legionu: Legion Powietrza",
-          "content": "Legion Powietrza skupia jeźdźców Wywern oraz najwyśmienitszych łuczników, procarzy, oszczepników i innych wojowników władających mistrzowsko bronią dystansową. Ich zadaniem jest ochrona imperialnego nieba przed latającymi stworami takimi jak wygłodniałe czarnogrzywy czy dzikie wiwerny oraz służenie jako mobilna kompania wsparcia innych ramion armii."
+          "id": "bonusy-sytuacyjne-zręczność",
+          "name": "Bonusy Sytuacyjne: Zręczność",
+          "content": "Jeżeli postać używa narzędzi zaprojektowanych w celu wykonywania danego ruchu postać dodaje 5 do odpowiednich testów zręczności."
         },
         {
-          "id": "krótki-opis-legionu-jasny-legion",
-          "name": "Krótki Opis Legionu: Jasny Legion",
-          "content": "W odróżnieniu od pozostałych legionów, które działają w większości na rozkazy ich dowódców lub Rady Pięciu, jasny legion działa bezpośrednio na rozkazy Imperatora. Rzadko liczy on więcej niż sto legionistów. Każdy z nich przed samym Imperatorem złożył przysięgę lojalności i utrzymania działań legionu w sekrecie, której złamanie według plotek i legend wiąże się z losem gorszym od śmierci. Głównym zadaniem Jasnego Legionu jest eksterminacja demonicznych wpływów w granicach Imperium."
+          "id": "bonusy-sytuacyjne-czas-reakcji",
+          "name": "Bonusy Sytuacyjne: Czas Reakcji",
+          "content": "Jeżeli postać wypije pobudzający napój dodaje ona 1 do wszystkich testów na czas reakcji przez następne 15 minut."
         },
         {
-          "id": "demony",
-          "name": "Demony",
-          "content": "Demony są istotami bardzo rzadko spotykanymi w Imperium z racji na wiele środków prewencyjno zaradczych przeciw nim skierowanych - od Wielkiego Sztormu przez czary Impeatora i działania Jasnego Legionu po wyprawy Inkwizytorów - demony nie mają tu łatwo. Stąd większość demonów woli wysługiwać się innymi i pojawia się tu wskutek bycia przywołanym za pomocą „czarnej magii” przywoływania po to by paktować z świadomymi istotami. Z racji na to, iż używanie takiej magii jest zakazane oraz wielkiego przedwsięzięcia Inkwizycji czyli wymazania całej wiedzy na temat owej magii i demonów większość ludzi nie wie nic o demonach poza tym, że istnieją i są śmiertelnie niebezpieczne."
+          "id": "bonusy-sytuacyjne-instyknt",
+          "name": "Bonusy Sytuacyjne: Instyknt",
+          "content": "Jeżeli postać próbuje ocenić intencje innej postaci niezaznajomionej z obecnym społecznym lub kultrowym otoczeniem, albo zna jej kulturę dodaje ona 5 do odpowiednich testów na instynkt."
         },
         {
-          "id": "stworzenia-przeklęte",
-          "name": "Stworzenia Przeklęte",
-          "content": "Pokłosiem istnienia demonów jest istnienie istot przeklętych, czyli istot posiadających w sobie trochę demonicznej esencji. Większość z nich to zwykli ludzie, którzy wskutek kontaktu z chorobami zapadli na nieuleczalne choroby. Malutka mniejszość z nich natomiast to osoby w ten czy w inny sposób przeklęte w sposób, który ich nie zabija. Z nich jeszcze mniejsza część to istoty dla którym przeklęcie dało nowe umiejętności. Do takich właśnie istot zaliczają się np. Wampiry."
+          "id": "bonusy-sytuacyjne-determinacja",
+          "name": "Bonusy Sytuacyjne: Determinacja",
+          "content": "Jeżeli postać jest jeden test od osiągnięcia życiowego celu, dodaje ona 10 do tego testu, jeżeli jest to test na determinacje."
         },
         {
-          "id": "przestępcy",
-          "name": "Przestępcy",
-          "content": "Skupienie Armii Imperialnej na walce z demonami stworzyło świetną okazję do rozwoju dużych organizacji przestępczych w słabiej garnizowanych regionach Imperium. Na Roztrzaskanym Wybrzeżu operują Szare Pleeryny, Wiwerni Jeźdźcy, Gorty Smierci, Krasjanie, Szczury Lądowe i Morskie Widma."
-        }
-      ]
-    },
-    {
-      "id": "custom-page-1786293584327-8pzsg",
-      "title": "Informacje o Świecie: Miejsca",
-      "sections": [
-        {
-          "id": "imperium",
-          "name": "Imperium",
-          "content": "Imperium to główne miejsce akcji naszych opowieści. Dla przybliżenia skali można powiedzieć, iż to duża wulkaniczna wyspa wielkości dużego województwa lub całkiem małego kraju otoczona mniejszymi wysepkami. Całe Imperium jest odizolowane Ścianą Sztormów od reszty świata. Władzę w Imperium sprawuje Imperator, wspomagany przez Radę Pięciu i Parlament Imperialny."
+          "id": "bonusy-sytuacyjne-spostrzegawczość",
+          "name": "Bonusy Sytuacyjne: Spostrzegawczość",
+          "content": "Jeżeli postać znajduje się ponad dwie jednostki nad obserwowanym terenem dodaje ona 5 do testów spostrzegawczości na obserwowanie tego terenu.\n\nDodatkowo jeżeli postać obserwuje płaski teren, zarośnięty na mniej niż 1/3 jednostki dodaje ona 10 do testów spostrzegawczości na obserwowanie tego terenu."
         },
         {
-          "id": "prowincje-imperium",
-          "name": "Prowincje imperium",
-          "content": "Imperium dzieli się na kilka administracyjnych prowincji, w tym Obszar Stołeczny, gęsto zamieszkane prowincje główne oraz rzadko zamieszkane prowincje pomniejsze."
-        },
-        {
-          "id": "prowincje-główne",
-          "name": "Prowincje Główne",
-          "content": "Gęsto zamieszkane prowincje główne, to prowincje o następujących nazwach: Rubinowa Góra, Kaskadowy Gaj, Szafirowa Kraina, Słoneczne Błonie oraz Międzyrzecze."
-        },
-        {
-          "id": "szafirowa-kraina",
-          "name": "Szafirowa kraina",
-          "content": "Szafirowa kraina to region określony jako „Szczyty gór Imperium i tereny przez nie zawarte, z wyłączeniem Rubinowej Góry i terenów jej przyległych, Tarczy Imperatora, Samotnej Góry, Samotnego Wzgórza oraz Stołecznej Grani”. W praktyce jest to region wokół Szafirowego Jeziora, włączając w to podziemia dwóch najbliższych krasnoludzkich miast. Jest to region zamieszkiwany głównie przez Elfy, Krasnoludy i Gnomy, z dwoma typowo krasnoludzkimi i dwoma typowo elfickimi miastami. Formalnie jest to prowincja imperium, której zwierzchnikiem jest Pięciowładza Szafirowej Wody i Szafirowego Kryształu - byt polityczny złożony z dwóch krasnoludzkich, dwóch elfickich oraz jednego sprawiedliwego władcy, którzy w piątkę posiadają absolutną władzę nad krainą z zastrzerzeniem Imperialnych praw oraz warunków Imperialnej dzierżawy. Zwyczajowo jeden z pentarchów jest zawsze właściwym lub młodszym członkiem w Radzie Pięciu."
-        },
-        {
-          "id": "międzyrzecze",
-          "name": "Międzyrzecze",
-          "content": "Międzyrzecze to region w delcie najdłuższej rzeki Imperium. Władzę sprawuje tu rząd reprezentatywnie wybierany przez stałych mieszkańców o formalnej nazwie „Rzecz Wspólna Międzyrzecka” (niekiedy nazwyana Rzeczą Pospolitą Międzyrzecką lub Ludowładzą Międzyrzecką). Jest to kraina wysoce zurbanizowana, będąca siedzibą najbogatszych kupców w Imperium. Krainę tą zamieszkuje mieszanka wszystkich świadomych istot. Tradycyjnie jeden z reprezentantów ludu tego regionu jest w składzie Rady Pięciu jako regularny lub młodszy członek."
-        },
-        {
-          "id": "słoneczne-błonie",
-          "name": "Słoneczne Błonie",
-          "content": "Słoneczne Błonie to region od północy ograniczony Szafirową Krainą, od zachodu przez Tarczę Imperatora, od południa przez Międzyrzecze, od zachodu przez morze i Zielony Bór. Jest on formalnie pod kontrolą Szlachetnego Zjednoczenia Błoni Centralnych - bytu politycznego złożonego z władców ziemskich, spotykających się na walne zgormadzenia podczas których wydają ważniejsze decyzje odnośnie zarządzania całą krainą. Arystokraci mają tu prawie całkowitą władzę z zastrzerzeniem praw Zjednoczenia, praw Imperialnych oraz warunków Imperialnej dzierżawy. Jest to kraina o płaskim, zbiegającym od gór do morza terenie, z wyłączeniem technicznie rzecz biorąc w jej skład wchodzącego, lecz zdewastowanego i opustoszałego Wielkiego Pogorzeliska. W zachodniej części krainy leży jej administracyjna stolica, położona na Samotnym Wzgórzu, będącym kamienną górą o płaskim szczycie, na którym ulokowane jest miasto. Kraina ta jest zamieszkana głównie przez ludzi, półelfy i niziołki. Tradycyjnie najbogatszy arystokrata Słonecznych Błoni jest w Radzie Pięciu jako regularny lub młodszy członek."
-        },
-        {
-          "id": "kaskadowy-gaj",
-          "name": "Kaskadowy Gaj",
-          "content": "Kaskadowy Gaj to piękna kraina o pokryta liściastymi lasami. Niezwykle liczne geotermalne ciepłe źródła w tym regionie zapewniają ciepłą i stabilną pogodę. Jest to rejon zamieszkiwany głownie przez elfy, półelfy i gnomy. Rejonem tym włada Elficka Rada Starszych - organizacja polityczna, w której uzyskanie członkostwa jest bardzo trudne, gdyż decydują o nim istniejący członkowie rady. Rada ta rządzi krainą i ma nad nią wyłączną władzę z zastrzeżeniem Imperialnego prawa oraz warunków Imperialnej dzierżawy ziemi. Tradycyjnie przedwodniczący Rady Starszych jest regularnym lub młodszym członkiem Rady Pięciu."
-        },
-        {
-          "id": "obszar-stołeczny",
-          "name": "Obszar Stołeczny",
-          "content": "Obszar Stołeczny obejmuje teren zamknięty w pięciokątnych murach Srebrnego Miasta oraz przedmieścia miasta. Za jego zachodnią granicę uznaje się Stołeczną Grań, za północną Stołeczny Wał, za wschodnią brzeg wyspy a za południową Płomienną Dolinę. W Srebrnym Mieście i jego przedmieściach żyją inteligentne stworzenia o wszystkich możliwych cechach, choć najwięcej jest ludzi (lecz nie stanowią oni większości). Zgodnie z tradycją ordynator Srebrnego Miasta jest regularnym lub młodszym członkiem Rady Pięciu. Obszar stołeczny dzieli się na jedenaście dystryktów. Pięć z nich to przedmurza znajdujące się poza murami miasta. Północno-zachodnie przedmieście to Wyższe Sanktuarium, zachodnie przedmieście to Barbakan, południowe to Rudnica, wschodnie to Hawen, a północno-wschodnie to Ścierwowisko. Kolejne pięć z nich to rozległe dzielnice wewnątrz miasta: północno-zachodnia to Dworzyszcze, zachodnia to Baszta, południowa nazywana jest Hutą, wschodnia to Faktoria, a północno-wschodnia to Ustronie. W samym środku miasta znajduje się natomiast dystrykt nazywany Iglicą. Więcej o dzielnicach możecie się dowiedzieć na poświęconej Srebrnemu Miastu stronie."
-        },
-        {
-          "id": "prowincje-pomniejsze",
-          "name": "Prowincje Pomniejsze",
-          "content": "Prowincje pomniejsze to mało zamieszkane obszary Imperium, mające mniejsze kulturowe, ekonomiczne oraz polityczne znaczenie. Ich mieszkańcy często czują się zaniedbani i porzuceni przez władzę, w szczególności w czasach kryzysu. Za pomniejsze prowincje Imperium uważa się następujące krainy: Lodowe Wodzostwo, Przeklętą Pustynię, Jałowy Cypel, Puszczę Zachodnią, Białe Klifowisko, Wyspy Wschodnie, Piekielne Wzgórza, Płomienną Strugę, Tarczę Imperatora i Roztrzaskane Wybżerze."
+          "id": "bonusy-sytuacyjne-skradanie-się",
+          "name": "Bonusy Sytuacyjne: Skradanie się",
+          "content": "Jeżeli postać jest zakryta przez roślinność i nie porusza się, nie może ona nie zaliczyć testu na skradanie się, jeżeli teren ten nie jest aktywnie przeczesywany.\n\nJeżeli postać używa roślinności, wody lub innych lekko ruchomych przeszkód jako osłony przy poruszaniu się przez nie, dodaje ona 10 do testów na skradanie się."
         }
       ]
     },
     {
       "id": "custom-page-1786375486848-75rs9",
       "title": "Walka (Tryb Rundowy)",
+      "pageNumber": 3,
       "sections": [
         {
           "id": "tryb-rundowy",
@@ -230,6 +178,7 @@
     {
       "id": "custom-page-1786376596131-iuyrv",
       "title": "Dostępne Akcje",
+      "pageNumber": 4,
       "sections": [
         {
           "id": "akcje",
@@ -351,6 +300,7 @@
     {
       "id": "custom-page-1786377819985-vhjzy",
       "title": "Obrażenia",
+      "pageNumber": 5,
       "sections": [
         {
           "id": "obrażenia",
@@ -407,6 +357,7 @@
     {
       "id": "custom-page-1788543578189-ojwsj",
       "title": "Statusy",
+      "pageNumber": 6,
       "sections": [
         {
           "id": "czym-są-statusy",
@@ -461,89 +412,66 @@
       ]
     },
     {
-      "id": "custom-page-1788561842924-sxbwf",
-      "title": "Testy i Konkursy",
+      "id": "custom-page-1795957780574-mwhfe",
+      "title": "Dyplomacja",
+      "pageNumber": 6,
       "sections": [
         {
-          "id": "testy-umiejętności",
-          "name": "Testy Umiejętności",
-          "content": "Gdy wynik działania twojej postaci lub innej istoty nie jest pewny, wynik działania rozstrzygamy wykonując test umiejętności. Wykonanie testu umiejętności polega na rzucie kością improwizacji odpowiadającą danej umiejętności i dodaniu do wyniku rzutu wartości poziomu doświadczenia danej umiejętności. W ten sposób otrzymujemy wynik testu umiejętności.\n\nWynik testu umiejętności porównujemy następnie z poziomem trudności testu, ustalanym przez zasady lub MG.\n\nTest może zakończyć się na cztery różne sposoby:\n\nkrytycznym sukcesem, jeżeli wynik testu jest większy od poziomu trudności o co najmniej 5,\nsukcesem, jeżeli wynik testu jest większy lub równy poziomowi trudności, ale nie jest krytycznym sukcesem,\nkrytyczną porażką, jeżeli wynik testu jest mniejszy od poziomu trudności o 5 lub więcej,\nlub porażką, jeżeli wynik testu jest mniejszy niż poziom trudności, ale nie jest krytyczną porażką.\n\nJeżeli w opisie testu nie jest wyszczególniona różnica między krytycznym sukcesem a sukcesem lub krytyczną porażką a porażką, przyjmij, że stopień sukcesu lub porażki nie ma znaczenia."
+          "id": "dyplomacja",
+          "name": "Dyplomacja",
+          "content": "Jednym z podstawowych elementów przygody jest spotykanie różnych ciekawych postaci. Często zdarza się, że czegoś od nich potrzebujemy, lub próbujemy je do czegoś przekonać. Wtedy stosujemy zasady przedstawione na tej stronie by określić czy uda się czy nie uda się przekonać danej postaci."
         },
         {
-          "id": "testy-inne-niż-testy-umiejętności",
-          "name": "Testy inne niż Testy Umiejętności",
-          "content": "Niektóre sytuacje wymagają rozważenia właściwości postaci, które ciężko opisać za pomocą umiejętności. Wtedy zasady proponują test polegający na portównaniu podanej w opisie wartości z poziomem trudności. W ten sposób działają na przykład testy pancerza, ewazji (uniku), blokowania, testy odbicia czy testy celności ataku.\n\nJeżeli, któryś z atrybutów daje bonus do Testów Umiejętności, nie wpływa on na tego typu Testy."
+          "id": "drogi-dyplomacji",
+          "name": "Drogi dyplomacji",
+          "content": "Istnieje pięć dróg dyplomacji, którymi można próbować przekonać postać:\nWdzięczność, Strach, Idea, Zysk i Zaufanie.\n\nKażda z postaci niebędących graczami ma od 0 do 5 punktów w odpowiadającej każdej z tyh dróg upartości: Niewdzięczności, Odwadze, Cyniźmie, Szlachetności i Nieufności.\n\nAby przekonać daną istotę należy uzyskać więcej punktów w którejkolwiek z dróg niż dana istota ma poziomów odpowiadającej jej upartości.\n\nCzyli aby przekonać drogą strachu istotę o upartości typu odwaga na poziomie 2, trzeba zebrać trzy punkty w tej drodze."
         },
         {
-          "id": "testy-grupowe",
-          "name": "Testy Grupowe",
-          "content": "Jeżeli więcej niż jedna postać lub istota chce wykonać wspólnie jakąś czynność bardzo często rozwiązuje się taką sytuację testem grupowym.\n\nW sytuacji, gdy sukces jednej postaci jest wystarczający do rozwiązania zadania, aby wykonać test grupowy każda postać uczestnicząca w teście wykonuje test osobno, a za wynik testu uznajemy najwyższy uzyskany wynik. W ten sposób zwykle rozpatruje się Grupowe Testy Umiejętności na Instynkt, Spostrzegawczość, Wiedzę Powszechną i Wiedzę Tajemną.\n\nW przypadku gdy postacie mogą sobie zarówno pomagać jak i przeszkadzać, wykonując test grupowy, każda postać uczestnicząca w teście wykonuje test osobno. Następnie zapisujemy wyniki wszystkich uczestników testu w kolejności od najgorszego do najlepszego. Za wartość środkową uważamy wartość w środku uporządkowanej w ten sposób listy (w przypadku parzystej liczby uczestników mamy dwie środkowe wartości).\nW takich testach określa się, czy test jest wykonany w sprzyjających czy w wrogich warunkach. Jeżeli ciężko jest to określić przyjmujemy, iż warunki są sprzyjające.\nW przypadku parzystej liczby uczestników testu w sprzyjających warunkach wybierz wyższą spośród dwóch środkowych wartości, zaś w niesprzyjających warunkach wybierz niższą wartość (jeżeli dwie środkowe wartości są takie same wybierz dowolną z nich). \nW przypadku nieparzystej liczby uczestników jeżeli jest więcej niż jeden wynik o tej samej wartości co wartość średnia, wartość średnia jest wynikiem testu. W przeciwnym razie, w sprzyjających warunkach wynikiem testu jest najmniejszy wynik wyższy od wartości średniej, zaś w niesprzyjających warunkach jest to największy wynik niższy niż wartość średnia. W ten sposób należy rozstrzygać większość Grupowych Testów Umiejetności Siły, Zręczności, Alchemii, Majsterkowania, Zaklinania, Wiedzy Medycznej, Wykuwania Zaklęć, Kreacji, Projekcji, Transmutacji, Przywoływania i Destrukcji.\n\nW przypadku, gdy porażka jednej istoty kompromituje szanse na sukces całej grupy, każda postać uczestnicząca w teście wykonuje test osobno, a za wynik Testu Grupowego uznajemy najniższy wynik. Taki charakter mają Grupowe Testy Umiejętności Wigoru, Czasu Reakcji, Determinacji i Skradania Się."
+          "id": "zbieranie-punktów-na-drodze-dyplomacji",
+          "name": "Zbieranie punktów na drodze dyplomacji",
+          "content": "Punkty dyplomacji dzielą się na dwie kategorie: ogólne i bonusy do drogi. Punkty przyznaje MG."
         },
         {
-          "id": "pomoc-w-testach",
-          "name": "Pomoc w Testach",
-          "content": "Jeżeli jedna istota wykonuje czynność i inne chcą jej pomóc, test zamienia się w test grupowy w sprzyjających warunkach.\n\nAlternatywnie grupa może wybrać jedną osobę, która prowadzi test. Prowadzący test otrzymuje wtedy po jednym przerzuceniu dowolnej kości rzucanej w teście za każdą osobę, która jest w stanie pomóc w realnym stopniu (według oceny MG, na podstawie uzasadnień graczy)."
+          "id": "punkty-ogólne-propozycji",
+          "name": "Punkty ogólne propozycji",
+          "content": "Punkty ogólne reprezentują to jak bardzo dana istota chce się zgodzić na jakąś propozycję niezależnie od jej cech czy przekonań.\n\nMożna otrzymać od 0 do 3 punktów za konstrukcje argumentu.\nOd tego odejmujemy od 0 do 3 punktów za ryzykowność propozycji oraz dodajemy lub odejmujemy od 0 do 3 punktów z racji na wpływ jaki będzie miał plan na osoby bliskie rozmowcy.\n\nMożna więc uzyskać od -6 do + 6 punktów ogólnych.\n\nCzyli jeżeli skonstruuje się silny argument za propozycją bez ryzyka z bardzo dużą korzyścią dla osób bliskich rozmówcy, rozmówca zawsze się na niego zgodzi (będzie 6 punktów ogólnych a rozmówcy mogą mieć maksymalnie 5 punktów upartości)."
         },
         {
-          "id": "konkursy-konflikt",
-          "name": "Konkursy (Konflikt)",
-          "content": "W momencie kiedy dwie strony próbują uzyskać jakiś wykluczający się, przeciwny lub ten sam cel, możliwy do uzyskania przez tylko jedną stonę i nie ma pewności, która strona wygra dochodzi do konkursu zwanego czasem konfliktem. W każdym konkursie identyfikujemy stronę z przewagą. Strona z przewagą to strona konfliktu, która broni się, próbując utrzymać obecny stan rzeczy. Jeżeli charakter sytuacji nie pozwala określić, tego kto jest tą stroną to strona, która z jakiegoś zewnętrznego powodu ma ułatwienie związane z celem ma przewagę. Następnie obydwie strony konkursu wykonują odpowiedni test. Jako pierwsza test wykonuje strona bez przewagi. Strona z przewagą wykonuje test jako pierwsza i odnosi sukces, jeżeli jej wynik jest taki sam lub wyższy niż strona bez przewagi.\n\nPrzykładowo gdy drużyna skrada się przez patrolowany obszar może dojść do konfliktu patrolu z drużyną (przeciwstawny cel, drużyna prubuje się ukryć, a patrol odszukać drużynę). W takim przypadku drużyna ma przewagę, gdyż próbuje zachować obecny stan rzeczy, czyli sytuacje, gdy drużyna jest ukryta. Patrol wykonuje więc Grupowy Test Umiejętności na Spostrzegawczość, po czym drużyna wykonuje Grupowy Test Umiejętności na Skradanie Się o poziomie trudności równym wynikowi testu. Używając zasad na Testy Grupowe możemy więc stwierdzić, iż by drużyna została ukryta najniższy wynik testu na skradanie się w drużynie musi być taki sam lub wyższy jak najlepszy wynik testu na Spostrzegawczość patrolujących."
+          "id": "punkty-bonusowe-do-dróg-dyplomacji",
+          "name": "Punkty bonusowe do dróg dyplomacji",
+          "content": "Nie zawsze same punkty ogólne starczą, by przekonać rozmówce. Wtedy ściślej rozpatrujemy bonusy do dróg dyplomacji.\n\nKażda z dróg dyplomacji ma swój typ bonusu różniący się naturą i sposobem pozyskiwania. Jednakże każdy bonus może dać maksymalnie 3 punkty, przy czym wiele różnych bonusów może się do siebie dodawać.\n\nW wypadku, gdy rozmówca ma z stroną przedstawiającą propozycję na trzech drogach ujemne bonusy powodujące, że siła propozycji będzie ujemna, nie będzie on rozważał danej propozycji."
         },
         {
-          "id": "bonusy-sytuacyjne",
-          "name": "Bonusy Sytuacyjne",
-          "content": "Często podczas testów umiejętności na wynik testu wpływ powinny mieć nieoczysite czynniki takie jak na przykład otoczenie postaci wykonujących test. Używamy wtedy bonusów sytuacyjnych, czyli liczb dodawanych do wyniku testu. O przyznaniu Bonusu Sytuacyjnego decyduje MG."
+          "id": "droga-wdzięczności",
+          "name": "Droga Wdzięczności",
+          "content": "Bonusy na drodze wdzięczności, nazywane przysługami, reprezentują długi emocjonalne lub materialne, które można wykorzystać by przekonać osobę do rozważenia propozycji.\n\nAby zdobyć przysługę należy pomóc postaci i uzyskać od niej mniejszą rekompensatę za pomoc niż postać myśli, że powinno się otrzymać. \n\nKażda przysługa daje od 1 do 3 punktów bonusowaych na drodze wdzięczności.\n\nPrzysługa za 1 punkt, to drobna niekosztująca nic pomoc lub pomoc, za którą otrzymaliście pełną rekompensatę. Przykładem może tu być doręczenie listu do pobliskiej wioski czy rozwiązanie problemu za ustaloną cenę.\n\nPrzysługa za 3 punkty to duża przysługa, za którą rozmówca albo nie jest w stanie się odwdzięczyć, albo jeszcze tego nie zrobił. Przykładem może tu być uratowanie życia lub zdrowia rozmówcy lub osoby mu bliskiej albo wykonanie zlecenia, za które rozmówca nie mógł nic zapłacić.\n\nJeżeli rozmówca ma przysługi u strony przedstawiającej propozycję są one liczone jako ujemne bonusy na tej drodze."
         },
         {
-          "id": "lista-bonusów-sytuacyjnych",
-          "name": "Lista Bonusów Sytuacyjnych",
-          "content": "Poniżej znajdziecie listę Bonusów Sytuacyjnyh:"
+          "id": "droga-zaufania",
+          "name": "Droga Strachu",
+          "content": "Bonusy na drodze strachu, nazywane hakami, opisują szkody jakimi realistycznie może zagrozić strona proponująca propozycję.\n\nHaki można zdobyć uzyskując kompromitujące informacje na temat rozmówcy, biorąc drogie mu osoby na zakładników czy pokazując przeważającą siłę.\n\nKażdy hak daje od 1 do 3 punktów bonusowaych na drodze strachu.\n\nHak za 1 punkt, reprezentuje potencjalną groźbę, której spełnienie skutkowałoby dużą ilością stresu dla rozmówcy.\nHak za 3 punkty reprezentuje realną i łatwą do spełnienia groźbę, której spełnienie spowodowałoby śmierć rozmówcy, dużą krzywdę na osobie bliskiej rozmówcy, utratę całego majątku i pozycji społecznej przez rozmówcę itp.\n\nJeżeli rozmówca ma podstawy by myśleć, że groźby nie mogą zostać spełnione otrzymujecie ujemny bonus w wysokości -6 punktów na tej ścieżce."
         },
         {
-          "id": "bonusy-sytuacyjne-siła",
-          "name": "Bonusy Sytuacyjne: Siła",
-          "content": "Jeżeli do wykonania zadania postać może wykorzystać przewagę mechaniczną (dźwignię, bloczek lub inną formę mechanizmu ułatwiającego przyłożenie siły) postać dodaje 5 do testu."
+          "id": "droga-idei",
+          "name": "Droga Idei",
+          "content": "Bonusy na drodze idei, nazywane cnotami propozycji, opisują reputację to jak bardzo rozmówca czuje się zobowiązany przystać na propozycje z racji na swoje poglądy.\n\nCnoty można zdobyć dowiadując się o personalnych przekonaniach rozmówcy lub jego powiązaniu z organizacjami wobec których jest fanatycznie lojalny.\n\nKażda cnota daje od 1 do 3 punktów bonusowaych na drodze idei.\n\nCnota za 1 punkt, reprezentuje wykorzystanie znanego poglądu rozmówcy, który nie jest bardzo silny. Przykładem może być tu odwołanie się do poczucia sprawiedliwości.\nCnota za 3 punkty reprezentuje wykorzystanie podstawowej i niezwykle ważnej dla rozmówcy idei. Przykładem może być tu odwołanie się do potrzeby ochrony słabszych rozmówcy, który w podczas najazdu na swoją wieś stracił na swoich oczach bliską osobę.\n\nJeżeli strona przedstawiająca propozycję jest przeciwko jakiejś idei lub stanowi zło wcielone według świetopoglądu rozmówcy otrzymuje ona ujemny bonus w wysokości 6 punktów."
         },
         {
-          "id": "bonusy-sytuacyjne-wigor",
-          "name": "Bonusy Sytuacyjne: Wigor",
-          "content": "Jeżeli postać inhaluje opary z odpowiednich ziół dodaje ona 5 do wszystkich wykonywanych testów wigoru.\n\nDodatkowo jeżeli postać znajduje się w ciepłym, suchym i wygodnym miejscu (na przykład w łóźku, lub w rozłożonym w namiocie śpiworze, dodaje one 5 do wszystkich wykonywanych testów wigoru."
+          "id": "droga",
+          "name": "Droga Zysku",
+          "content": "Bonusy na drodze zysku, nazywane korzyściami, opisują korzyści jakie presonalnie otrzyma rozmówca z racji na przyjęcie propozycji.\n\nKorzyści można zdobyć oferując pieniądzy, cenne przedmioty, tytuły lub pozycje oraz wykonanie określonych zadań dla rozmówcy w zamian za zgodzenie się na propozycję.\n\nKażda korzyść daje od 1 do 3 punktów bonusowaych na drodze zysku.\n\nKorzyść za 1 punkt, reprezentuje zysk nie większy niż to co normalnie rozmóœca mógłby zdobyć w tydzień pracy.\nKorzyść za 3 punkty reprezentuje zysk, który rozmówca niebyłby w stanie zdobyć w ciągu roku pracy i na którym mu zależy.\n\nJeżeli rozmówca jest niekorumpowalny i strona proponująca rozpocznie negocjacje na tej drodze zyskuje ona negatywny bonus na drodze zysku w wysokości 6 punktów i nie może na niej zyskać korzyści."
         },
         {
-          "id": "bonusy-sytuacyjne-zręczność",
-          "name": "Bonusy Sytuacyjne: Zręczność",
-          "content": "Jeżeli postać używa narzędzi zaprojektowanych w celu wykonywania danego ruchu postać dodaje 5 do odpowiednich testów zręczności."
-        },
-        {
-          "id": "bonusy-sytuacyjne-czas-reakcji",
-          "name": "Bonusy Sytuacyjne: Czas Reakcji",
-          "content": "Jeżeli postać wypije pobudzający napój dodaje ona 1 do wszystkich testów na czas reakcji przez następne 15 minut."
-        },
-        {
-          "id": "bonusy-sytuacyjne-instyknt",
-          "name": "Bonusy Sytuacyjne: Instyknt",
-          "content": "Jeżeli postać próbuje ocenić intencje innej postaci niezaznajomionej z obecnym społecznym lub kultrowym otoczeniem, albo zna jej kulturę dodaje ona 5 do odpowiednich testów na instynkt."
-        },
-        {
-          "id": "bonusy-sytuacyjne-determinacja",
-          "name": "Bonusy Sytuacyjne: Determinacja",
-          "content": "Jeżeli postać jest jeden test od osiągnięcia życiowego celu, dodaje ona 10 do tego testu, jeżeli jest to test na determinacje."
-        },
-        {
-          "id": "bonusy-sytuacyjne-spostrzegawczość",
-          "name": "Bonusy Sytuacyjne: Spostrzegawczość",
-          "content": "Jeżeli postać znajduje się ponad dwie jednostki nad obserwowanym terenem dodaje ona 5 do testów spostrzegawczości na obserwowanie tego terenu.\n\nDodatkowo jeżeli postać obserwuje płaski teren, zarośnięty na mniej niż 1/3 jednostki dodaje ona 10 do testów spostrzegawczości na obserwowanie tego terenu."
-        },
-        {
-          "id": "bonusy-sytuacyjne-skradanie-się",
-          "name": "Bonusy Sytuacyjne: Skradanie się",
-          "content": "Jeżeli postać jest zakryta przez roślinność i nie porusza się, nie może ona nie zaliczyć testu na skradanie się, jeżeli teren ten nie jest aktywnie przeczesywany.\n\nJeżeli postać używa roślinności, wody lub innych lekko ruchomych przeszkód jako osłony przy poruszaniu się przez nie, dodaje ona 10 do testów na skradanie się."
+          "id": "droga-zaufania-2",
+          "name": "Droga Zaufania",
+          "content": "Bonusy na drodze zaufania, nazywane renomami, opisują reputację strony przedstawiającej propozycję.\n\nRenomy można zdobyć wykonując zadania dla rozmówcy lub organizacji, z którą jest powiązany.\n\nKażda renoma daje od 1 do 3 punktów bonusowaych na drodze zaufania.\n\nRenoma za 1 punkt, reprezentuje znaczącą, lecz drobną z perspektywy miesięcy życia pozytywną czynność jaką wykonaliście dla rozmówcy lub jego organizacji w przeszłości. Przykładem może być tu odnalezienie zgubionego przedmiotu.\nRenoma za 3 punkty reprezentuje wymagającą znaczącą pozytywną czynność jaką wykonaliście dla rozmówcy lub jego organizacji w przeszłości. Przykładem jest tu uratowanie życia członkowi organizacji czy dotrzymanie tajemnicy, której ujawnienie byloby dla was bardzo korzystne.\n\nJeżeli strona przedstawiająca propozycję dopuściła się czynu łamiącego zaufanie otrzymuje ujemny bonus w wysokości 6 punktów i usuwa wszystkie dotychczas zdobyte renomy."
         }
       ]
     },
     {
       "id": "custom-page-1789044401302-6oqsm",
       "title": "Zwrot, Obroty i Pole Widzenia",
+      "pageNumber": 7,
       "sections": [
         {
           "id": "zwrot",
@@ -563,49 +491,83 @@
       ]
     },
     {
-      "id": "custom-page-1793637513030-s2m6j",
-      "title": "Informacje o Świecie: Sprawy codzienne",
+      "id": "custom-page-1795958796220-uia8p",
+      "title": "Informacje o Świecie: Wprowadzenie do świata gry",
+      "pageNumber": 8,
       "sections": [
         {
-          "id": "czas-i-kalendarz",
-          "name": "Czas i Kalendarz",
-          "content": "W Imperium doba dzieli się na 25 równych godzin. Tydzień (nazywany także pentadą) trwa pięć dób i każdy jego dzień poświęcony jest i nazwany jest od innego Boga. Każdy miesiąc trwa 5 tygodni (czyli 25 dni, lub 625 godzin). Każdy cykl (zima, wiosna, lato, jesień) trwa natomiast 5 miesięcy, czyli 125 dni. Imperialna godzina trwa tyle samo czasu co nasza.\n\nKażdy miesiąc ma swoją nazwę i dedykowany jest innemu bogowi: Magni to drugi miesiąc zimy, uznawany za pierwszy miesiąc w roku. Valmak to drugi miesiąc, w którego połowie, wraz z początkiem wiosny, obchodzone są różnorakie święta urodzaju. Trzeci miesiąc Alysol, przynosi ciepło przechodzące niekiedy nawet w gorąc. W połowie Alysolu obchodzi się święto wiecznego słońca, gdzie w niektórych miejscach w Imperium słońce przez ten jeden dzień nie zachodzi nawet w środku nocy. Czwarty miesiąc, Ritoga to miesiąc walki z ozimniającą się naturą, gdyż przez jego większość zwykle trwa jesień. Jest to miesiąc późnych zbiorów i związanych z nimi uroczystości. Piąty miesiąc, Endri, to pierwszy miesiąc zimy i miesiąc dziękczynienia. W trakcie owego miesiąca obchodzi się wiele świąt związanych z tradycjami opartymi na gościnności i życzliwości.\n\nWiele roślin na Inddominie dojrzewa jednakże dwa cykle i trzeciego daje plony. Stąd trzy cykle nazywane są pełnym rokiem mający 375 dni. Długość życia mierzy się w tych właśnie latach. Według tych lat obchodzi się także uroczyztości osobiste i rocznice."
+          "id": "wprowadzenie",
+          "name": "Wprowadzenie",
+          "content": "Gra, w którą gramy odbywa się w fikcyjnym fantastycznym świecie o nazwie Inddomin. Świat ten różni się od naszego pod kilkoma ważnymi względami: człowiek nie jest jedyną istotą świadomą - istnieją jeszcze elfy, półelfy, niziołki, gnomy, krasnoludy i odmieńcy. Dodatkowo wszystkie te istoty po odpowiednim przeszkoleniu mogą używać magii w kilku formach. Kolejną ważną różnicą jest długość cyklów przyrody - pory roku są tu trzy razy krótsze niż na Ziemi a jeden rok kalendarzowy składa się z trzech cykli pór roku. Kończąc to wprowadzenie do prowadzenia dodam tylko, że na dalekiej północy Inddominu znajduje się stosunkowo niewielkie wyspiarskie państwo zwane Imperium, w którym toczyć będą się nasze przygody."
         },
         {
-          "id": "zwierzęta",
-          "name": "Zwierzęta",
-          "content": "Inddomin zamieszkuje wiele gatunków zwierząt, z czego żaden nie jest identyczny z tymi, które spotykamy w naszym świecie. Stąd warto przybliżyć sobie to z jakimi zwierzętami spotykają się mieszkańcy naszego fantastycznego świata."
+          "id": "o-imperium-słów-parę",
+          "name": "O Imperium słów parę",
+          "content": "Imperium (a właściwie protektorat Imperialny) to królestwo o złożonej i różnorodnej strukturze politycznej, społecznej i kulturowej. \n\nJest ono położone daleko na północ - nawet do przez połowę roku jeziora i wybrzeża potrafi skuwać lód. W nocy oprócz Wielkiego Oka i Wielkiego Woalu, często widoczne są spektakularnie mieniące się zorze. Pomimo tego dzięki specyficznemu mikroklimatowi lato jest ciepłe a nawet czasami gorące i trwa około jednego miesiąca (gdzie cykl pór roku trwa pięć miesięcy).\n\nNad całym państwem od ponad tysiąclecia sprawuje władzę nieśmiertelny czarownik zwany Imperatorem. Ma on ostateczne zdanie i całkowitą władzę w każdej dziedzinie, lecz bardzo rzadko wypowiada się na jakiekolwiek tematy, gdyż spełnia on najważniejszą i najświętszą rolę w państwie - chroni je on przed demonami, które ponad tysiąclecie temu zrujnowały wszystkie państwa starego świata oraz przed siłami natury, które chcą rozerwać wulkaniczne wyspy imperium na drobne kawałeczki. By chronić Imperium od demonów Imperator wzniósł Wielki Sztorm okalający wyspy - jest on tak gwałtowny, że żadna łódź ani żywa istota nie jest w stanie przetrwać w nim nawet kilku minut. Stąd, podsumowując Imperium to małe odizolowane od reszty świata państewko z potężnym magiem na czele."
         },
         {
-          "id": "zwierzęta-codzienne-praktyki",
-          "name": "Zwierzęta: Codzienne Praktyki",
-          "content": "Wszystkie gospodarskie i domowe zwierzęta tradycyjnie obdarowywane są obrożą wykonaną przynajmniej częściowo z konstancujm z wyrytym lub wypisanym imieniem zwierzęcia. Ta sama tradycja mówi także o tym, że zwierzęta nienazwane porywane są przez demony. \n\nWiększość ze zwierząt traktowana jest z poziomem szacunku i troski podobnym to tego okazywanego członkom dalszej rodziny. Stąd też rzadkością jest hodowanie zwierząt pod ubój a mięso dobrej jakości jest towarem luksusowym i w niektórych kręgach kontrowersyjnym.\n\nTaki szacunek dla zwierząt jest ważnym elementem wielu kultur nizołków i elfów."
+          "id": "magia",
+          "name": "Magia",
+          "content": "Magia na Inddominie praktykowana jest w pięciu podstawowych formach:\n\nMagia Wyższa, zwana często po prostu magią polega na rysowaniu glifów, które działają pasywnie lub po „aktywacji” produkują określony przez ich strukturę magiczny efekt. Osoby praktykujące tą sztukę nawyzane są magami.\n\nCzarodzeijstwo, polegające na rzucaniu czarów poprzez koncentrację, wykonywanie gestów częściami ciała, używanie odpowiednich słów mocy oraz korzystanie z przedmiotów nazywanych magicznymi soczewkami. Osoby praktykujące tę sztukę nazywane są czarodzeijami.\n\nOkultyzm, polegający na „duchowym dostrojemiu” się do odpowiedniego bóstwa. Osoby pratkykujące tą sztukę zwane są okultystami.\n\nFenomenalizm, polegający na użyciu posiadanego przez bardzo niewielu magicznego talentu. Osoby mające dostęp do tej formy magii nazwyane są fenomenami.\n\nZaklinanie polegające na nadawaniu magicznych właściwości materii nieożywionej w sposób inny niż magiczne glify. Osoby praktykujące tą magię nazywa się zaklinaczami.\n\nTradycyjnie obowiązują poniższe nazwy na osoby znające wiele z powyższych sztuk:\nmaga-zaklinacza nazywa się cudotwórcą,\nmaga-czarodzieja nazwya się magodziejem,\nmaga-fenomena nazywa się magikiem,\nmaga-okultystę nazywa się ezoterykiem,\nzaklinacza-okultystę nazywa się mistyfikatorem,\nzaklinacza-czarodzieja nazywa się wróżbiarzem,\nzaklinacza-fenomena nazywa się wróżem,\nczarodzieja-okultystę nazywa się czarownikiem,\nczarodzieja-fenomena nazywa się wieszczem,\nfenomena-okultystę nazywa się czarokletą,\n\nosobę, która potrafi korzystać z każdego typu magii nazywa się zaś sztukmistrzem.\n\nDodatkowo magów korzystających z czarnych ksiąg nazywa się czarnoksiężnikami.\n\nKażdy z omawianych pięciu sposobów korzystania z magii może wywoływać efekty pięciu różnych szkół magii: Kreacji, Projekcji, Transmutacji, Przywoływania i Destrukcji.\n\nEfekty szkoły Kreacji pozwalają tworzyć nieożywioną materię z eteru i nadawanie jej energii ciepła lub ruchu czerpiąc ją z eteru, czyli z pozoru z nikąd. Jest to szkoła uznawana w Imperium za świętą, a osoby specjalizujące się w zaklęciach tej szkoły nazywa się Kreatorami.\n\nEfekty szkoły Projekcji polegają na tworzeniu efemeralnych konstruktów z materii projekcyjnej. Są to efekty bardzo łatwe do stworzenia lecz zwykle nietrwałe i delikatne. Osoby specjalizujące się w zaklęciach tej szkoły nazywa się Projektorami.\n\nEfekty szkoły Transmutacji pozwalają przemieniać formę materii z zachowaniem jej energii. Osoby specjalizujące się w zaklęciach tej szkoły nazywa się Mutantami.\n\nEfekty szkoły Przywoływanie pozwalają przemieszczać żywe istoty i robić zabawne rzeczy z ich istotą bytu. Z racji na możliwość przywoływania demonów za pomocą zaklęć tej szkoły jest ona ściśle zakazana w Imperium, choć praktykantów czy to w postaci ciekawskich użytkowników magii czy w postaci kultystów jest całkiem wielu. Osoby praktykujące zaklęcia tej szkoły nazywane są Prządkami.\n\nEfekty szkoły Destrukcji niszczą materię nieożywioną zamieniając ją w eter. Szkoła ta jest kontrowersyjna, lecz w pełni legalna w Imperium. Osoby praktykujące zaklęcia tej szkoły nazywa się Anihilatorami."
+        }
+      ]
+    },
+    {
+      "id": "custom-page-1786293584327-8pzsg",
+      "title": "Informacje o Świecie: Miejsca",
+      "pageNumber": 9,
+      "sections": [
+        {
+          "id": "imperium",
+          "name": "Imperium",
+          "content": "Imperium to główne miejsce akcji naszych opowieści. Dla przybliżenia skali można powiedzieć, iż to duża wulkaniczna wyspa wielkości dużego województwa lub całkiem małego kraju otoczona mniejszymi wysepkami. Całe Imperium jest odizolowane Ścianą Sztormów od reszty świata. Władzę w Imperium sprawuje Imperator, wspomagany przez Radę Pięciu i Parlament Imperialny."
         },
         {
-          "id": "zwierzęta-treplum",
-          "name": "Zwierzęta: Treplum",
-          "content": "Treplumy zwane także „biegaczami” to ogromne dwunogie nielotne ptaki używane jako wierzchowce oraz do ciągnięcia lub noszenia lekkich ładunków i maszyn. Podróżując na Treplumie można pokonywać dwie staje w ciągu godziny bez przemęczania wierzchowca.\n\nSą one zaskakująco zwinne, szybkie i są w stanie bez większego problemu pokonać słabo przygotowanego wojownika celnymi ciosami pazurami."
+          "id": "prowincje-imperium",
+          "name": "Prowincje imperium",
+          "content": "Imperium dzieli się na kilka administracyjnych prowincji, w tym Obszar Stołeczny, gęsto zamieszkane prowincje główne oraz rzadko zamieszkane prowincje pomniejsze."
         },
         {
-          "id": "zwierzęta-squama",
-          "name": "Zwierzęta: Squama",
-          "content": "Squamy zwane także „Jaszczurami” to ogromne czworonożne pokryte twardymi jak stal łuskami zwierzęta gadowate. Oprócz opancerzenia w postaci łusek posiadają one także pokryty łuską wachlarz chroniący szyje, który mogą doborwolnie rozkładać w celu odstraszenia przeciwników. Jakby tego było mało są to także zwierzęta jadowite i posiadające grube wypustki na ogonie zamieniające go w potężną broń obuchową.\n\nSquamy są stosowane powszechnie w armiach z racji na swoją potęgę fizyczną i naturalny pancerz. Formacje rycerzy dosiadających squam z długimi brońmi są jednymi z najbardziej przerażających na świecie."
+          "id": "prowincje-główne",
+          "name": "Prowincje Główne",
+          "content": "Gęsto zamieszkane prowincje główne, to prowincje o następujących nazwach: Rubinowa Góra, Kaskadowy Gaj, Szafirowa Kraina, Słoneczne Błonie oraz Międzyrzecze."
         },
         {
-          "id": "zwierzętal-wiwerna",
-          "name": "Zwierzęta: Wiwerna",
-          "content": "Wiwerny omylnie nazywane przez niektórych smokami, choć nie mające z nimi niczego wspólnego to duże gadowate stworzenia o twardych, lecz putsych w środku łuskach, ogromnych rozmiarach i przekształconych w skrzydła przednimi kończynami. Są one także znane ze swojej nadelfiej zręczności i zaskakująco dużej inteligencji.\n\nWiwerny są niezwykle trudne i kosztowne w utrzymaniu i tresurze, dlatego w Imperium używane są jedynie jako wierzchowce dla najelitarniejszej formacji armii zwanej Jasnym Legionem."
+          "id": "szafirowa-kraina",
+          "name": "Szafirowa kraina",
+          "content": "Szafirowa kraina to region określony jako „Szczyty gór Imperium i tereny przez nie zawarte, z wyłączeniem Rubinowej Góry i terenów jej przyległych, Tarczy Imperatora, Samotnej Góry, Samotnego Wzgórza oraz Stołecznej Grani”. W praktyce jest to region wokół Szafirowego Jeziora, włączając w to podziemia dwóch najbliższych krasnoludzkich miast. Jest to region zamieszkiwany głównie przez Elfy, Krasnoludy i Gnomy, z dwoma typowo krasnoludzkimi i dwoma typowo elfickimi miastami. Formalnie jest to prowincja imperium, której zwierzchnikiem jest Pięciowładza Szafirowej Wody i Szafirowego Kryształu - byt polityczny złożony z dwóch krasnoludzkich, dwóch elfickich oraz jednego sprawiedliwego władcy, którzy w piątkę posiadają absolutną władzę nad krainą z zastrzerzeniem Imperialnych praw oraz warunków Imperialnej dzierżawy. Zwyczajowo jeden z pentarchów jest zawsze właściwym lub młodszym członkiem w Radzie Pięciu."
         },
         {
-          "id": "cyfry-i-liczby",
-          "name": "Cyfry i Liczby",
-          "content": "W Imperium do zapisów ilości, czasu i rachunków używa się systemu piątkowego tzn. takiego posiadającego tylko 5 cyfr:\n\n0: ⴵ (Na codzień pisane jako \"ⴴ\" lub \"γ\")\n\n1: ‎– (Na codzień pisane jako \"‒\" lub \"~\")\n\n2: ‎̵̲ (Na codzień pisane jako \"⊃\" lub \"Ↄ\")\n \n3: Ξ (Na codzień pisane jako \"∋\" lub \"Ȝ\")\n\n4: 𖫤 (Na codzień pisane jako \"∌\" lub \"δ\")\n\nPrzykładowy zapis liczb:\n\n0 - ⴵ \n\n1 - -\n\n2 - ‎̵̲ \n\n3 - Ξ \n\n4 - 𖫤\n\n5 - ‎̲ⴵ [liczba bogów - liczba dni w tygodniu (nazywanego pentadą) - liczba tygodni w miesiącu - liczba nitek w pierścieniu konstancjum - pierwsza święta liczba]\n\n6 - --[pierwsza przeklęta liczba]\n\n7 - - ‎̵̲ [pierwsza fortunna liczba]\n\n8 - -‎Ξ\n\n9 - -‎𖫤\n\n10 -  ‎̵̲ ⴵ \n\n25 - -‎ⴵⴵ [liczba godzin w dniu - liczba dni w miesiącu - w wielu kulturach wiek dojrzałości - druga święta liczba]\n\n36 - - ‎̵̲ -[w niektórych kulturach liczba lat uważana za koniec okresu młodości - druga przeklęta liczba]\n\n100 - 𖫤ⴵⴵ [liczba pierścieni konstancjum odpowiadająca wartości jednej sztuki kontancjum]\n\n125 - -ⴵⴵⴵ [liczba dni w cyklu na Inddominie - liczba lat w wieku - trzecia święta liczba]\n\n375 - Ξⴵⴵⴵ [liczba dni w roku na Inddominie]\n\n625 - -ⴵⴵⴵⴵ [liczba lat w erze - liczba sztuk konstancjum odpowiadających jednej uncji konstancjum - czwarta święta liczba]\n\n3125  - -ⴵⴵⴵⴵⴵ [ilość jednostek imperialnych w staji - liczba lat w eonie - piąta święta liczba]\n\nW zastosowaniach estetycznych dla liczb świętych często pomija się poprzedzającą jedynkę (\"-\") i zamiast tego stosuje się zmianę koloru dolnej kreski symbolu \"ⴵ\" lub jej pogrubienie.\n\nDodatkowo stosuje się następujące operatory:\nI - dodawanie\nƗ - odejmowanie\nV - mnożenie\nΛ - dzielenie"
+          "id": "międzyrzecze",
+          "name": "Międzyrzecze",
+          "content": "Międzyrzecze to region w delcie najdłuższej rzeki Imperium. Władzę sprawuje tu rząd reprezentatywnie wybierany przez stałych mieszkańców o formalnej nazwie „Rzecz Wspólna Międzyrzecka” (niekiedy nazwyana Rzeczą Pospolitą Międzyrzecką lub Ludowładzą Międzyrzecką). Jest to kraina wysoce zurbanizowana, będąca siedzibą najbogatszych kupców w Imperium. Krainę tą zamieszkuje mieszanka wszystkich świadomych istot. Tradycyjnie jeden z reprezentantów ludu tego regionu jest w składzie Rady Pięciu jako regularny lub młodszy członek."
+        },
+        {
+          "id": "słoneczne-błonie",
+          "name": "Słoneczne Błonie",
+          "content": "Słoneczne Błonie to region od północy ograniczony Szafirową Krainą, od zachodu przez Tarczę Imperatora, od południa przez Międzyrzecze, od zachodu przez morze i Zielony Bór. Jest on formalnie pod kontrolą Szlachetnego Zjednoczenia Błoni Centralnych - bytu politycznego złożonego z władców ziemskich, spotykających się na walne zgormadzenia podczas których wydają ważniejsze decyzje odnośnie zarządzania całą krainą. Arystokraci mają tu prawie całkowitą władzę z zastrzerzeniem praw Zjednoczenia, praw Imperialnych oraz warunków Imperialnej dzierżawy. Jest to kraina o płaskim, zbiegającym od gór do morza terenie, z wyłączeniem technicznie rzecz biorąc w jej skład wchodzącego, lecz zdewastowanego i opustoszałego Wielkiego Pogorzeliska. W zachodniej części krainy leży jej administracyjna stolica, położona na Samotnym Wzgórzu, będącym kamienną górą o płaskim szczycie, na którym ulokowane jest miasto. Kraina ta jest zamieszkana głównie przez ludzi, półelfy i niziołki. Tradycyjnie najbogatszy arystokrata Słonecznych Błoni jest w Radzie Pięciu jako regularny lub młodszy członek."
+        },
+        {
+          "id": "kaskadowy-gaj",
+          "name": "Kaskadowy Gaj",
+          "content": "Kaskadowy Gaj to piękna kraina o pokryta liściastymi lasami. Niezwykle liczne geotermalne ciepłe źródła w tym regionie zapewniają ciepłą i stabilną pogodę. Jest to rejon zamieszkiwany głownie przez elfy, półelfy i gnomy. Rejonem tym włada Elficka Rada Starszych - organizacja polityczna, w której uzyskanie członkostwa jest bardzo trudne, gdyż decydują o nim istniejący członkowie rady. Rada ta rządzi krainą i ma nad nią wyłączną władzę z zastrzeżeniem Imperialnego prawa oraz warunków Imperialnej dzierżawy ziemi. Tradycyjnie przedwodniczący Rady Starszych jest regularnym lub młodszym członkiem Rady Pięciu."
+        },
+        {
+          "id": "obszar-stołeczny",
+          "name": "Obszar Stołeczny",
+          "content": "Obszar Stołeczny obejmuje teren zamknięty w pięciokątnych murach Srebrnego Miasta oraz przedmieścia miasta. Za jego zachodnią granicę uznaje się Stołeczną Grań, za północną Stołeczny Wał, za wschodnią brzeg wyspy a za południową Płomienną Dolinę. W Srebrnym Mieście i jego przedmieściach żyją inteligentne stworzenia o wszystkich możliwych cechach, choć najwięcej jest ludzi (lecz nie stanowią oni większości). Zgodnie z tradycją ordynator Srebrnego Miasta jest regularnym lub młodszym członkiem Rady Pięciu. Obszar stołeczny dzieli się na jedenaście dystryktów. Pięć z nich to przedmurza znajdujące się poza murami miasta. Północno-zachodnie przedmieście to Wyższe Sanktuarium, zachodnie przedmieście to Barbakan, południowe to Rudnica, wschodnie to Hawen, a północno-wschodnie to Ścierwowisko. Kolejne pięć z nich to rozległe dzielnice wewnątrz miasta: północno-zachodnia to Dworzyszcze, zachodnia to Baszta, południowa nazywana jest Hutą, wschodnia to Faktoria, a północno-wschodnia to Ustronie. W samym środku miasta znajduje się natomiast dystrykt nazywany Iglicą. Więcej o dzielnicach możecie się dowiedzieć na poświęconej Srebrnemu Miastu stronie."
+        },
+        {
+          "id": "prowincje-pomniejsze",
+          "name": "Prowincje Pomniejsze",
+          "content": "Prowincje pomniejsze to mało zamieszkane obszary Imperium, mające mniejsze kulturowe, ekonomiczne oraz polityczne znaczenie. Ich mieszkańcy często czują się zaniedbani i porzuceni przez władzę, w szczególności w czasach kryzysu. Za pomniejsze prowincje Imperium uważa się następujące krainy: Lodowe Wodzostwo, Przeklętą Pustynię, Jałowy Cypel, Puszczę Zachodnią, Białe Klifowisko, Wyspy Wschodnie, Piekielne Wzgórza, Płomienną Strugę, Tarczę Imperatora i Roztrzaskane Wybżerze."
         }
       ]
     },
     {
       "id": "custom-page-1795211144707-92xew",
       "title": "Informacje o Świecie: Srebrne Miasto (Obszar Stołeczny)",
+      "pageNumber": 10,
       "sections": [
         {
           "id": "srebrne-miasto",
@@ -680,8 +642,51 @@
       ]
     },
     {
+      "id": "custom-page-1793637513030-s2m6j",
+      "title": "Informacje o Świecie: Sprawy codzienne",
+      "pageNumber": 11,
+      "sections": [
+        {
+          "id": "czas-i-kalendarz",
+          "name": "Czas i Kalendarz",
+          "content": "W Imperium doba dzieli się na 25 równych godzin. Tydzień (nazywany także pentadą) trwa pięć dób i każdy jego dzień poświęcony jest i nazwany jest od innego Boga. Każdy miesiąc trwa 5 tygodni (czyli 25 dni, lub 625 godzin). Każdy cykl (zima, wiosna, lato, jesień) trwa natomiast 5 miesięcy, czyli 125 dni. Imperialna godzina trwa tyle samo czasu co nasza.\n\nKażdy miesiąc ma swoją nazwę i dedykowany jest innemu bogowi: Magni to drugi miesiąc zimy, uznawany za pierwszy miesiąc w roku. Valmak to drugi miesiąc, w którego połowie, wraz z początkiem wiosny, obchodzone są różnorakie święta urodzaju. Trzeci miesiąc Alysol, przynosi ciepło przechodzące niekiedy nawet w gorąc. W połowie Alysolu obchodzi się święto wiecznego słońca, gdzie w niektórych miejscach w Imperium słońce przez ten jeden dzień nie zachodzi nawet w środku nocy. Czwarty miesiąc, Ritoga to miesiąc walki z ozimniającą się naturą, gdyż przez jego większość zwykle trwa jesień. Jest to miesiąc późnych zbiorów i związanych z nimi uroczystości. Piąty miesiąc, Endri, to pierwszy miesiąc zimy i miesiąc dziękczynienia. W trakcie owego miesiąca obchodzi się wiele świąt związanych z tradycjami opartymi na gościnności i życzliwości.\n\nWiele roślin na Inddominie dojrzewa jednakże dwa cykle i trzeciego daje plony. Stąd trzy cykle nazywane są pełnym rokiem mający 375 dni. Długość życia mierzy się w tych właśnie latach. Według tych lat obchodzi się także uroczyztości osobiste i rocznice."
+        },
+        {
+          "id": "zwierzęta",
+          "name": "Zwierzęta",
+          "content": "Inddomin zamieszkuje wiele gatunków zwierząt, z czego żaden nie jest identyczny z tymi, które spotykamy w naszym świecie. Stąd warto przybliżyć sobie to z jakimi zwierzętami spotykają się mieszkańcy naszego fantastycznego świata."
+        },
+        {
+          "id": "zwierzęta-codzienne-praktyki",
+          "name": "Zwierzęta: Codzienne Praktyki",
+          "content": "Wszystkie gospodarskie i domowe zwierzęta tradycyjnie obdarowywane są obrożą wykonaną przynajmniej częściowo z konstancujm z wyrytym lub wypisanym imieniem zwierzęcia. Ta sama tradycja mówi także o tym, że zwierzęta nienazwane porywane są przez demony. \n\nWiększość ze zwierząt traktowana jest z poziomem szacunku i troski podobnym to tego okazywanego członkom dalszej rodziny. Stąd też rzadkością jest hodowanie zwierząt pod ubój a mięso dobrej jakości jest towarem luksusowym i w niektórych kręgach kontrowersyjnym.\n\nTaki szacunek dla zwierząt jest ważnym elementem wielu kultur nizołków i elfów."
+        },
+        {
+          "id": "zwierzęta-treplum",
+          "name": "Zwierzęta: Treplum",
+          "content": "Treplumy zwane także „biegaczami” to ogromne dwunogie nielotne ptaki używane jako wierzchowce oraz do ciągnięcia lub noszenia lekkich ładunków i maszyn. Podróżując na Treplumie można pokonywać dwie staje w ciągu godziny bez przemęczania wierzchowca.\n\nSą one zaskakująco zwinne, szybkie i są w stanie bez większego problemu pokonać słabo przygotowanego wojownika celnymi ciosami pazurami."
+        },
+        {
+          "id": "zwierzęta-squama",
+          "name": "Zwierzęta: Squama",
+          "content": "Squamy zwane także „Jaszczurami” to ogromne czworonożne pokryte twardymi jak stal łuskami zwierzęta gadowate. Oprócz opancerzenia w postaci łusek posiadają one także pokryty łuską wachlarz chroniący szyje, który mogą doborwolnie rozkładać w celu odstraszenia przeciwników. Jakby tego było mało są to także zwierzęta jadowite i posiadające grube wypustki na ogonie zamieniające go w potężną broń obuchową.\n\nSquamy są stosowane powszechnie w armiach z racji na swoją potęgę fizyczną i naturalny pancerz. Formacje rycerzy dosiadających squam z długimi brońmi są jednymi z najbardziej przerażających na świecie."
+        },
+        {
+          "id": "zwierzętal-wiwerna",
+          "name": "Zwierzęta: Wiwerna",
+          "content": "Wiwerny omylnie nazywane przez niektórych smokami, choć nie mające z nimi niczego wspólnego to duże gadowate stworzenia o twardych, lecz putsych w środku łuskach, ogromnych rozmiarach i przekształconych w skrzydła przednimi kończynami. Są one także znane ze swojej nadelfiej zręczności i zaskakująco dużej inteligencji.\n\nWiwerny są niezwykle trudne i kosztowne w utrzymaniu i tresurze, dlatego w Imperium używane są jedynie jako wierzchowce dla najelitarniejszej formacji armii zwanej Jasnym Legionem."
+        },
+        {
+          "id": "cyfry-i-liczby",
+          "name": "Cyfry i Liczby",
+          "content": "W Imperium do zapisów ilości, czasu i rachunków używa się systemu piątkowego tzn. takiego posiadającego tylko 5 cyfr:\n\n0: ⴵ (Na codzień pisane jako \"ⴴ\" lub \"γ\")\n\n1: ‎– (Na codzień pisane jako \"‒\" lub \"~\")\n\n2: ‎̵̲ (Na codzień pisane jako \"⊃\" lub \"Ↄ\")\n \n3: Ξ (Na codzień pisane jako \"∋\" lub \"Ȝ\")\n\n4: 𖫤 (Na codzień pisane jako \"∌\" lub \"δ\")\n\nPrzykładowy zapis liczb:\n\n0 - ⴵ \n\n1 - -\n\n2 - ‎̵̲ \n\n3 - Ξ \n\n4 - 𖫤\n\n5 - ‎̲ⴵ [liczba bogów - liczba dni w tygodniu (nazywanego pentadą) - liczba tygodni w miesiącu - liczba nitek w pierścieniu konstancjum - pierwsza święta liczba]\n\n6 - --[pierwsza przeklęta liczba]\n\n7 - - ‎̵̲ [pierwsza fortunna liczba]\n\n8 - -‎Ξ\n\n9 - -‎𖫤\n\n10 -  ‎̵̲ ⴵ \n\n25 - -‎ⴵⴵ [liczba godzin w dniu - liczba dni w miesiącu - w wielu kulturach wiek dojrzałości - druga święta liczba]\n\n36 - - ‎̵̲ -[w niektórych kulturach liczba lat uważana za koniec okresu młodości - druga przeklęta liczba]\n\n100 - 𖫤ⴵⴵ [liczba pierścieni konstancjum odpowiadająca wartości jednej sztuki kontancjum]\n\n125 - -ⴵⴵⴵ [liczba dni w cyklu na Inddominie - liczba lat w wieku - trzecia święta liczba]\n\n375 - Ξⴵⴵⴵ [liczba dni w roku na Inddominie]\n\n625 - -ⴵⴵⴵⴵ [liczba lat w erze - liczba sztuk konstancjum odpowiadających jednej uncji konstancjum - czwarta święta liczba]\n\n3125  - -ⴵⴵⴵⴵⴵ [ilość jednostek imperialnych w staji - liczba lat w eonie - piąta święta liczba]\n\nW zastosowaniach estetycznych dla liczb świętych często pomija się poprzedzającą jedynkę (\"-\") i zamiast tego stosuje się zmianę koloru dolnej kreski symbolu \"ⴵ\" lub jej pogrubienie.\n\nDodatkowo stosuje się następujące operatory:\nI - dodawanie\nƗ - odejmowanie\nV - mnożenie\nΛ - dzielenie"
+        }
+      ]
+    },
+    {
       "id": "custom-page-1795896645731-lsuum",
       "title": "Informacje o Świecie: Bogowie",
+      "pageNumber": 12,
       "sections": [
         {
           "id": "bogowie",
@@ -716,58 +721,91 @@
       ]
     },
     {
-      "id": "custom-page-1795957780574-mwhfe",
-      "title": "Dyplomacja",
+      "id": "custom-page-1786288495508-ft5lo",
+      "title": "Informacje o Świecie: Wojownicy Imperium",
+      "pageNumber": 13,
       "sections": [
         {
-          "id": "dyplomacja",
-          "name": "Dyplomacja",
-          "content": "Jednym z podstawowych elementów przygody jest spotykanie różnych ciekawych postaci. Często zdarza się, że czegoś od nich potrzebujemy, lub próbujemy je do czegoś przekonać. Wtedy stosujemy zasady przedstawione na tej stronie by określić czy uda się czy nie uda się przekonać danej postaci."
+          "id": "armia-imperialna",
+          "name": "Armia Imperialna",
+          "content": "Armia Imperialna to w pełni profesjonalna armia podlegająca Imperatorowi i Radzie Pięciu. Jej zadaniem jest ochrona zdrowia, życia i dobrobytu mieszkańców Imperium oraz ochrona krainy przed demonicznymi wpływami. Istnieje pięć Legionów armii Imperialnej: Legion Ziemi, Legion Ognia, Legion Wody, Legion Powietrza oraz Jasny Legion. Każdy legion ma swojego dowódcę oraz różniące się wyposażeniem, wyszkoleniem i powierzanymi zadaniemi dywizje. Każda dywizja z kolei dzieli się na mniejsze kompanie operujące spójnie w określonym miejscu i czasie. Poniżej znajdziesz krótki opis każdego z legionów."
         },
         {
-          "id": "drogi-dyplomacji",
-          "name": "Drogi dyplomacji",
-          "content": "Istnieje pięć dróg dyplomacji, którymi można próbować przekonać postać:\nWdzięczność, Strach, Idea, Zysk i Zaufanie.\n\nKażda z postaci niebędących graczami ma od 0 do 5 punktów w odpowiadającej każdej z tyh dróg upartości: Niewdzięczności, Odwadze, Cyniźmie, Szlachetności i Nieufności.\n\nAby przekonać daną istotę należy uzyskać więcej punktów w którejkolwiek z dróg niż dana istota ma poziomów odpowiadającej jej upartości.\n\nCzyli aby przekonać drogą strachu istotę o upartości typu odwaga na poziomie 2, trzeba zebrać trzy punkty w tej drodze."
+          "id": "krótki-opis-legionu-legion-ziemi",
+          "name": "Krótki Opis Legionu: Legion ZIemi",
+          "content": "Legion Ziemi to największy legion armii imperialnej, stanowiący jej znaczącą większość. Skupia on żołnieży szkolonych w walce brońmi białymi, miotanymi, miotającymi, magią, a także inżynierów, strażników i większość kompanii logistycznych całej armii Imperialnej. Początkowo każdy rekrut armii jest częścią tego legionu. Głównymi zadaniami tego legionu jest ochrona struktur państwowych, tłumienie dysydentów, rebeliantów, dezerterów oraz wszystkich oragnizacji, z którymi można prowadzić otwartą wojnę lądową."
         },
         {
-          "id": "zbieranie-punktów-na-drodze-dyplomacji",
-          "name": "Zbieranie punktów na drodze dyplomacji",
-          "content": "Punkty dyplomacji dzielą się na dwie kategorie: ogólne i bonusy do drogi. Punkty przyznaje MG."
+          "id": "krótki-opis-legionu-legion-wody",
+          "name": "Krótki Opis Legionu: Legion Wody",
+          "content": "Legion Wody to stosunkowo mały legion, skupiający żeglaży, załogi statków, szkutników oraz członków administracji portów którymi operuje Imperium. Jest on także drugim najmłodszym legionem, mającym zaledwie ponad sześćset lat. Głównymi zadaniami tego legionu jest eradykacja piractwa oraz ściganie przemytników."
         },
         {
-          "id": "punkty-ogólne-propozycji",
-          "name": "Punkty ogólne propozycji",
-          "content": "Punkty ogólne reprezentują to jak bardzo dana istota chce się zgodzić na jakąś propozycję niezależnie od jej cech czy przekonań.\n\nMożna otrzymać od 0 do 3 punktów za konstrukcje argumentu.\nOd tego odejmujemy od 0 do 3 punktów za ryzykowność propozycji oraz dodajemy lub odejmujemy od 0 do 3 punktów z racji na wpływ jaki będzie miał plan na osoby bliskie rozmowcy.\n\nMożna więc uzyskać od -6 do + 6 punktów ogólnych.\n\nCzyli jeżeli skonstruuje się silny argument za propozycją bez ryzyka z bardzo dużą korzyścią dla osób bliskich rozmówcy, rozmówca zawsze się na niego zgodzi (będzie 6 punktów ogólnych a rozmówcy mogą mieć maksymalnie 5 punktów upartości)."
+          "id": "krótki-opis-legionu-legion-ognia",
+          "name": "Krótki Opis Legionu: Legion Ognia",
+          "content": "Legion Ognia to ramię imperialnej armii skupiające górników, inżynierów oraz specjalistów od walki w ciasnych przestrzeniach, jaskiniach oraz wulkaniczych tunelach Imperium. Ich zadaniem jest walka z pożarami, inżynierskie wspieranie pozostałych legionów w zadaniach takich jak budowa machin wojennych, mostów czy fortyfikacji oraz walka w okolicach wulkanów, jaskiniach i kopalniach."
         },
         {
-          "id": "punkty-bonusowe-do-dróg-dyplomacji",
-          "name": "Punkty bonusowe do dróg dyplomacji",
-          "content": "Nie zawsze same punkty ogólne starczą, by przekonać rozmówce. Wtedy ściślej rozpatrujemy bonusy do dróg dyplomacji.\n\nKażda z dróg dyplomacji ma swój typ bonusu różniący się naturą i sposobem pozyskiwania. Jednakże każdy bonus może dać maksymalnie 3 punkty, przy czym wiele różnych bonusów może się do siebie dodawać.\n\nW wypadku, gdy rozmówca ma z stroną przedstawiającą propozycję na trzech drogach ujemne bonusy powodujące, że siła propozycji będzie ujemna, nie będzie on rozważał danej propozycji."
+          "id": "krótki-opis-legionu-legion-powietrza",
+          "name": "Krótki Opis Legionu: Legion Powietrza",
+          "content": "Legion Powietrza skupia jeźdźców Wywern oraz najwyśmienitszych łuczników, procarzy, oszczepników i innych wojowników władających mistrzowsko bronią dystansową. Ich zadaniem jest ochrona imperialnego nieba przed latającymi stworami takimi jak wygłodniałe czarnogrzywy czy dzikie wiwerny oraz służenie jako mobilna kompania wsparcia innych ramion armii."
         },
         {
-          "id": "droga-wdzięczności",
-          "name": "Droga Wdzięczności",
-          "content": "Bonusy na drodze wdzięczności, nazywane przysługami, reprezentują długi emocjonalne lub materialne, które można wykorzystać by przekonać osobę do rozważenia propozycji.\n\nAby zdobyć przysługę należy pomóc postaci i uzyskać od niej mniejszą rekompensatę za pomoc niż postać myśli, że powinno się otrzymać. \n\nKażda przysługa daje od 1 do 3 punktów bonusowaych na drodze wdzięczności.\n\nPrzysługa za 1 punkt, to drobna niekosztująca nic pomoc lub pomoc, za którą otrzymaliście pełną rekompensatę. Przykładem może tu być doręczenie listu do pobliskiej wioski czy rozwiązanie problemu za ustaloną cenę.\n\nPrzysługa za 3 punkty to duża przysługa, za którą rozmówca albo nie jest w stanie się odwdzięczyć, albo jeszcze tego nie zrobił. Przykładem może tu być uratowanie życia lub zdrowia rozmówcy lub osoby mu bliskiej albo wykonanie zlecenia, za które rozmówca nie mógł nic zapłacić.\n\nJeżeli rozmówca ma przysługi u strony przedstawiającej propozycję są one liczone jako ujemne bonusy na tej drodze."
+          "id": "krótki-opis-legionu-jasny-legion",
+          "name": "Krótki Opis Legionu: Jasny Legion",
+          "content": "W odróżnieniu od pozostałych legionów, które działają w większości na rozkazy ich dowódców lub Rady Pięciu, jasny legion działa bezpośrednio na rozkazy Imperatora. Rzadko liczy on więcej niż sto legionistów. Każdy z nich przed samym Imperatorem złożył przysięgę lojalności i utrzymania działań legionu w sekrecie, której złamanie według plotek i legend wiąże się z losem gorszym od śmierci. Głównym zadaniem Jasnego Legionu jest eksterminacja demonicznych wpływów w granicach Imperium."
         },
         {
-          "id": "droga-zaufania",
-          "name": "Droga Strachu",
-          "content": "Bonusy na drodze strachu, nazywane hakami, opisują szkody jakimi realistycznie może zagrozić strona proponująca propozycję.\n\nHaki można zdobyć uzyskując kompromitujące informacje na temat rozmówcy, biorąc drogie mu osoby na zakładników czy pokazując przeważającą siłę.\n\nKażdy hak daje od 1 do 3 punktów bonusowaych na drodze strachu.\n\nHak za 1 punkt, reprezentuje potencjalną groźbę, której spełnienie skutkowałoby dużą ilością stresu dla rozmówcy.\nHak za 3 punkty reprezentuje realną i łatwą do spełnienia groźbę, której spełnienie spowodowałoby śmierć rozmówcy, dużą krzywdę na osobie bliskiej rozmówcy, utratę całego majątku i pozycji społecznej przez rozmówcę itp.\n\nJeżeli rozmówca ma podstawy by myśleć, że groźby nie mogą zostać spełnione otrzymujecie ujemny bonus w wysokości -6 punktów na tej ścieżce."
+          "id": "demony",
+          "name": "Demony",
+          "content": "Demony są istotami bardzo rzadko spotykanymi w Imperium z racji na wiele środków prewencyjno zaradczych przeciw nim skierowanych - od Wielkiego Sztormu przez czary Impeatora i działania Jasnego Legionu po wyprawy Inkwizytorów - demony nie mają tu łatwo. Stąd większość demonów woli wysługiwać się innymi i pojawia się tu wskutek bycia przywołanym za pomocą „czarnej magii” przywoływania po to by paktować z świadomymi istotami. Z racji na to, iż używanie takiej magii jest zakazane oraz wielkiego przedwsięzięcia Inkwizycji czyli wymazania całej wiedzy na temat owej magii i demonów większość ludzi nie wie nic o demonach poza tym, że istnieją i są śmiertelnie niebezpieczne."
         },
         {
-          "id": "droga-idei",
-          "name": "Droga Idei",
-          "content": "Bonusy na drodze idei, nazywane cnotami propozycji, opisują reputację to jak bardzo rozmówca czuje się zobowiązany przystać na propozycje z racji na swoje poglądy.\n\nCnoty można zdobyć dowiadując się o personalnych przekonaniach rozmówcy lub jego powiązaniu z organizacjami wobec których jest fanatycznie lojalny.\n\nKażda cnota daje od 1 do 3 punktów bonusowaych na drodze idei.\n\nCnota za 1 punkt, reprezentuje wykorzystanie znanego poglądu rozmówcy, który nie jest bardzo silny. Przykładem może być tu odwołanie się do poczucia sprawiedliwości.\nCnota za 3 punkty reprezentuje wykorzystanie podstawowej i niezwykle ważnej dla rozmówcy idei. Przykładem może być tu odwołanie się do potrzeby ochrony słabszych rozmówcy, który w podczas najazdu na swoją wieś stracił na swoich oczach bliską osobę.\n\nJeżeli strona przedstawiająca propozycję jest przeciwko jakiejś idei lub stanowi zło wcielone według świetopoglądu rozmówcy otrzymuje ona ujemny bonus w wysokości 6 punktów."
+          "id": "stworzenia-przeklęte",
+          "name": "Stworzenia Przeklęte",
+          "content": "Pokłosiem istnienia demonów jest istnienie istot przeklętych, czyli istot posiadających w sobie trochę demonicznej esencji. Większość z nich to zwykli ludzie, którzy wskutek kontaktu z chorobami zapadli na nieuleczalne choroby. Malutka mniejszość z nich natomiast to osoby w ten czy w inny sposób przeklęte w sposób, który ich nie zabija. Z nich jeszcze mniejsza część to istoty dla którym przeklęcie dało nowe umiejętności. Do takich właśnie istot zaliczają się np. Wampiry."
         },
         {
-          "id": "droga",
-          "name": "Droga Zysku",
-          "content": "Bonusy na drodze zysku, nazywane korzyściami, opisują korzyści jakie presonalnie otrzyma rozmówca z racji na przyjęcie propozycji.\n\nKorzyści można zdobyć oferując pieniądzy, cenne przedmioty, tytuły lub pozycje oraz wykonanie określonych zadań dla rozmówcy w zamian za zgodzenie się na propozycję.\n\nKażda korzyść daje od 1 do 3 punktów bonusowaych na drodze zysku.\n\nKorzyść za 1 punkt, reprezentuje zysk nie większy niż to co normalnie rozmóœca mógłby zdobyć w tydzień pracy.\nKorzyść za 3 punkty reprezentuje zysk, który rozmówca niebyłby w stanie zdobyć w ciągu roku pracy i na którym mu zależy.\n\nJeżeli rozmówca jest niekorumpowalny i strona proponująca rozpocznie negocjacje na tej drodze zyskuje ona negatywny bonus na drodze zysku w wysokości 6 punktów i nie może na niej zyskać korzyści."
+          "id": "przestępcy",
+          "name": "Przestępcy",
+          "content": "Skupienie Armii Imperialnej na walce z demonami stworzyło świetną okazję do rozwoju dużych organizacji przestępczych w słabiej garnizowanych regionach Imperium. Na Roztrzaskanym Wybrzeżu operują Szare Pleeryny, Wiwerni Jeźdźcy, Gorty Smierci, Krasjanie, Szczury Lądowe i Morskie Widma."
+        }
+      ]
+    },
+    {
+      "id": "custom-page-1786282122568-kvbde",
+      "title": "Informacje o Świecie: Jasny Legion",
+      "pageNumber": 14,
+      "sections": [
+        {
+          "id": "jasny-legion",
+          "name": "Jasny Legion",
+          "content": "Jasny Legion to najbardziej elitarna część armii Imperium, której bezpośrednim zwierzchnikiem jest sam Imperator. Składa się ona z najwybitniejszych fechmistrzów, magów, logistyków, inżynierów i fechmistrzów jakich posiada imperium. Ich charakterystyczną symbolem jest tarcza z symbolem słońca. Jasny legion dzieli się na pięć dywizji: łowców demonów, inkwizytorów, logistyków, inżynierów oraz teoretyków. Wiadomo, iż niektórzy jego członkowie operują poza Imperium, lecz wszystkie ich działania są tajne, stąd niewiele wiadomo o ich poczynaniach."
         },
         {
-          "id": "droga-zaufania-2",
-          "name": "Droga Zaufania",
-          "content": "Bonusy na drodze zaufania, nazywane renomami, opisują reputację strony przedstawiającej propozycję.\n\nRenomy można zdobyć wykonując zadania dla rozmówcy lub organizacji, z którą jest powiązany.\n\nKażda renoma daje od 1 do 3 punktów bonusowaych na drodze zaufania.\n\nRenoma za 1 punkt, reprezentuje znaczącą, lecz drobną z perspektywy miesięcy życia pozytywną czynność jaką wykonaliście dla rozmówcy lub jego organizacji w przeszłości. Przykładem może być tu odnalezienie zgubionego przedmiotu.\nRenoma za 3 punkty reprezentuje wymagającą znaczącą pozytywną czynność jaką wykonaliście dla rozmówcy lub jego organizacji w przeszłości. Przykładem jest tu uratowanie życia członkowi organizacji czy dotrzymanie tajemnicy, której ujawnienie byloby dla was bardzo korzystne.\n\nJeżeli strona przedstawiająca propozycję dopuściła się czynu łamiącego zaufanie otrzymuje ujemny bonus w wysokości 6 punktów i usuwa wszystkie dotychczas zdobyte renomy."
+          "id": "łowcy-demonów",
+          "name": "Łowcy Demonów",
+          "content": "Łowcy demonów to najbardziej elitarna dywizja Jasnego Legionu eleminująca najmroczniejsze siły zagrażające Imperium. Znani są także jako wywernii jeźdźcy, gdyż każdy łowca demonów posiada przynajmniej jedną wiwernę. Oprócz odznaki Jasnego Legionu noszą także symbol wiwerny o jaśniejącej poświecie, będący oznaką ramienia wykonawczego Jasnego Legionu. Prawnie, łowcy demonów mają prawo użyć własności każdego obywatela Imperium w celu wykonania swojego zadania, lecz muszą w tym celu okazać takową odznakę."
+        },
+        {
+          "id": "inkwizytorzy",
+          "name": "Inkwizytorzy",
+          "content": "Inkwizytorzy to dywizja Jasnego Legionu zajmująca się wewnętrzymi zagrożeniami w Imperium. Ich zadaniem jest oczyszczanie Imperium z wszelakich istot bratających się z demonami czy najpoważniej łamiącymi imperialne prawo. Inkwizytorzy znani są z swoich przerażającyh i niezwykle wytrzymałych białych pancerzy. Wyżsi rangą inkwizytorzy posiadają czasami wiwerny, lecz większość często używa treplumów. Oprócz odznaki Jasnego Legionu noszą także symbol wiwerny o jaśniejącej poświecie, będący oznaką ramienia wykonawczego Jasnego Legionu. Prawnie, Inkwizytorzy mają prawo użyć własności każdego obywatela Imperium w celu wykonania swojego zadania, lecz muszą w tym celu okazać takową odznakę oraz wydawać natychmiastowe osądy i wymierzać sprawiedliwość na własną rękę."
+        },
+        {
+          "id": "logistycy-jasnego-legionu",
+          "name": "Logistycy Jasnego Legionu",
+          "content": "Logistycy Jasnego Legionu, stanowiący jego większość to zaprzysiężeni pracownicy wykonujący prace niezwiązane z walką. Od zwykłych rzemieślników, posłańców, sprzątaczy czy innych robotników różni ich całkowita lojalność Imperatorowi i przysięga zobowiązująca ich do utrzymywania działań Legionu w tajemnicy. Jedynie zwierzchnik tej dywizji posiada wiwernę, choć w wyjątkowych przypadkach dopuszcza się dosiadanie tych rzadkich stworzeń przez przeszkolonych logistyków w celu wykonania ich zadań. Logistycy noszą odznakę z symbolem tarczy z namalowanym nań słońcem i białe szaty."
+        },
+        {
+          "id": "inżynierowie-jasnego-legionu",
+          "name": "Inżynierowie Jasnego Legionu",
+          "content": "Inżynierowie Jasnego Legionu to dywizja Jasnego Legionu specjalizująca się w katalogowaniu i niszczeniu demonicznych artefaktów oraz wykonywaniu wszelakiej intelektualnej i specjalistycznej rzemieślniczej pracy dla Imperatora. Wśród nich znajduje się wielu magów, uczonych i wybitnych rzemieślników. Nigdy nie dosiadają wiwern poza kilkoma zwierzchnikami działów tej dywizji. Ubierają białe szaty i noszą symbol Jasnego Legionu."
+        },
+        {
+          "id": "teoretycy-jasnego-legionu",
+          "name": "Teoretycy Jasnego Legionu",
+          "content": "Teoretycy Jasnego Legionu to dywizja gromadząca wszyskich zwierzchników pozostałych dywizji Jasnego Legionu oraz najwybitniejszych strategów i uczonych Imperium. To oni odpowiedzialni są za podejmowanie decyzji, tak aby otrzymane od Imperatora rozkazy były wypełnione. Odpowiadają także za komunikację legionu z Imperatorem. Dywizja ta zawiera zwykle od kilku do kilkunastu członków. Noszą jasne szaty, hełmy, wyglądające jak wiwernie czaszki, symbol Jasnego Legionu i symbol wiwerny z jaśniejącą poświatą. Prawnie mają całkowitą władzę nad każdym obywatelem Imperium z wyjątkiem Imperatora i mogą używać własności obywateli w wypadku kiedy jest to konieczne."
         }
       ]
     }

@@ -7,9 +7,14 @@
 // manualState.js's persistence layer both agree on the same shape.
 //
 // A page is:
-//   { id, title, sections: [{ id, name, content }] }
+//   { id, title, pageNumber, sections: [{ id, name, content }] }
 //
 // `title` is shown big at the top of the page AND is a search key.
+// `pageNumber` is an optional number controlling display order: the
+// LOWER the number, the HIGHER the page appears in lists/search
+// results (see manualState.js's getAllPages()). null/missing = no
+// number; such pages are listed after all numbered ones, in the
+// order they were added.
 // Each section's `name` is shown bigger than its `content` AND is
 // ALSO its own search key — searching a section name jumps straight
 // to that section (see manualState.js's searchManual() and
@@ -30,6 +35,7 @@ export function makeDefaultPage() {
     return {
         id: '',
         title: '',
+        pageNumber: null, // optional; lower = higher on the list
         sections: [],
     };
 }

@@ -10,6 +10,15 @@
 //     rather than mutating manual.json.
 //   - "Deleting" a built-in page soft-hides it instead.
 //
+// PAGE ORDER
+// ------------------------------------------------------------
+// Each page may carry an optional numeric `pageNumber`. getAllPages()
+// sorts by it ascending — the HIGHER the number, the LOWER the page
+// appears. Pages without a number come after every numbered page, and
+// pages with equal (or no) numbers keep their original order
+// (built-ins first, then custom, in the order they were added).
+// Search results (searchManual()) inherit this order.
+//
 // SEARCH
 // ------------------------------------------------------------
 // searchManual(query) looks across every current page's title AND
@@ -37,6 +46,27 @@ if (!Array.isArray(manualData) && !Array.isArray(manualData?.pages)) {
 const CUSTOM_PAGES_STORAGE_KEY   = 'ttrpgCustomManualPages.v1';
 const PAGE_OVERRIDES_STORAGE_KEY = 'ttrpgManualPageOverrides.v1';
 const PAGE_DELETIONS_STORAGE_KEY = 'ttrpgDeletedBuiltInManualPages.v1';
+
+// ------------------------------------------------------------
+// PAGE ORDER
+// ------------------------------------------------------------
+
+/** Sort key for a page: its numeric pageNumber, or Infinity when it has none (sorts last). */
+function pageOrderKey(page) {
+    const raw = page ? page.pageNumber : null;
+    if (raw === null || raw === undefined || raw === '') return Infinity;
+    const n = Number(raw);
+    return Number.isFinite(n) ? n : Infinity;
+}
+
+/** Returns a copy of `pages` sorted by pageNumber ascending (stable — ties keep their original order). */
+function sortByPageNumber(pages) {
+    return [...pages].sort((a, b) => {
+        const ka = pageOrderKey(a), kb = pageOrderKey(b);
+        if (ka === kb) return 0;
+        return ka < kb ? -1 : 1;
+    });
+}
 
 // ------------------------------------------------------------
 // CUSTOM PAGES  (created via the manual tab's Tryb Edycji)
@@ -229,12 +259,17 @@ export function getDeletedBuiltInPages() {
 // Reads
 // ------------------------------------------------------------
 
-/** @returns {object[]} every page currently known — built-in (overrides applied, minus soft-deleted) + custom. */
+/**
+ * @returns {object[]} every page currently known — built-in
+ * (overrides applied, minus soft-deleted) + custom — sorted by
+ * `pageNumber` ascending (higher number = lower on the list; pages
+ * with no number come last, in their original order).
+ */
 export function getAllPages() {
     const builtIns = PAGES
         .filter(p => !deletedBuiltInIds.has(p.id))
         .map(p => pageOverrides[p.id] || p);
-    return [...builtIns, ...customPages];
+    return sortByPageNumber([...builtIns, ...customPages]);
 }
 
 export function getPageById(id) {
@@ -302,8 +337,8 @@ export function removeCustomPage(id) {
  * title and every section's name. Returns a flat list of hits, each
  * { page, section } — `section` is null for a page-title hit, or
  * the matched section object for a section-name hit. Title hits are
- * listed before section hits; within each group, results keep the
- * pages' natural order (built-in first, then custom).
+ * listed before section hits; within each group, results follow
+ * getAllPages()'s order (by page number, then original order).
  * @param {string} query
  * @returns {{page:object, section:object|null}[]}
  */

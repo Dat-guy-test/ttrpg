@@ -5,6 +5,12 @@
 // an existing one (built-in or custom). Mirrors spellEditor.js's
 // structure:
 //
+//   - Numer strony (pageNumber) is an optional number controlling
+//     display order: the HIGHER the number, the LOWER the page
+//     appears in the manual's lists and search results. Leave blank
+//     for "no number" (listed after all numbered pages). See
+//     manualState.js's getAllPages().
+//
 //   - Sekcje (sections) is a small staged sub-list (draft.sections),
 //     same pattern as itemEditor.js's Tryby Ataku / spellEditor.js's
 //     Efekty Zaklęcia: a mini-form (Nazwa Sekcji + Treść) that gets
@@ -53,6 +59,7 @@ export function renderManualEditorHTML() {
     const p = editingPage;
     const editingBuiltIn = !!(p && isBuiltInPageId(p.id));
     const titleSuffix = editingBuiltIn ? ' (strona wbudowana)' : '';
+    const pageNumberValue = (p && p.pageNumber !== null && p.pageNumber !== undefined) ? p.pageNumber : '';
 
     return `
         <section class="charSection">
@@ -62,6 +69,10 @@ export function renderManualEditorHTML() {
 
             <label class="charField-label" for="me-title">Tytuł (widoczny na górze strony, też klucz wyszukiwania)</label>
             <input id="me-title" type="text" value="${escapeHtml(p?.title || '')}" placeholder="np. Tworzenie Postaci" />
+
+            <label class="charField-label" for="me-pagenumber">Numer strony (opcjonalny)</label>
+            <input id="me-pagenumber" type="number" step="1" value="${escapeHtml(pageNumberValue)}" placeholder="np. 1" />
+            <p class="charSection-hint">Im wyższy numer, tym niżej strona pojawia się na liście i w wynikach wyszukiwania. Strony bez numeru są wyświetlane po wszystkich ponumerowanych, w kolejności dodania.</p>
 
             <label class="charField-label">Sekcje</label>
             <div id="manual-editor-sections-list">${renderSectionsList()}</div>
@@ -195,9 +206,18 @@ export function wireManualEditorHandlers(rootEl, onSaved) {
         if (!title) { setStatus('Tytuł nie może być pusty.', true); return; }
         if (draft.sections.length === 0) { setStatus('Dodaj przynajmniej jedną sekcję.', true); return; }
 
+        // Numer strony: blank = no number (null); otherwise must be a finite number.
+        const rawPageNumber = rootEl.querySelector('#me-pagenumber').value.trim();
+        let pageNumber = null;
+        if (rawPageNumber !== '') {
+            pageNumber = Number(rawPageNumber);
+            if (!Number.isFinite(pageNumber)) { setStatus('Numer strony musi być liczbą.', true); return; }
+        }
+
         const page = {
             ...makeDefaultPage(),
             title,
+            pageNumber,
             sections: draft.sections.map(s => ({ ...s })),
         };
 
