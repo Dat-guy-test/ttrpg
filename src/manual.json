@@ -714,6 +714,62 @@
           "content": "Endri Zmienny to bóg zmiany, konkretniej utożsamiany z zmianą na lepsze. Jest on patronem wędrownych trubadurów, innych muzyków, aktorów, łotrów, wyjętych spod prawa, alkoholików, chorych, kupców i ubogich.\n\nJego kult jest kultem akcentującym podstawową wartość świadomej istoty niezaleźnie od jej stanu, potencjał do czynienia dobra przez każdego.\n\nJego świątynie są zwykle bogate i fundowane przez kupców i nie mają nic wspólnego z czczeniem jakiegokolwiek boga, choć istnieje kilka uboższych świątyni, których kapłąni często działając nielegalnie próbują rehabilitować najgorszych z najgorszych. Dodatkowo według Imperialnego prawa na terenie świątyni Endriego nie można dokonywać aresztowań ani wykonywać wyroków, choć nierzadko zdarza się, iż ścigani chowający się w tych świątycniach są z nich wyrzucani siłą.\n\nJest on krytykowany za krycie przestępców przed imperialną sprawiedliwością oraz za udział kupców w kulcie wierzących w to, iż oddawanie czci Endriemu da im szczęście w prowadzeniu biznesów.\n\nJego symbolem są fale wody a utożsamiany z nim kolor to miedziany. Często jego wyznawcy nie noszą żadnych symboli, ale jeżeli tak się już zdarza są to miedziane powyginane branzolety."
         }
       ]
+    },
+    {
+      "id": "custom-page-1795957780574-mwhfe",
+      "title": "Dyplomacja",
+      "sections": [
+        {
+          "id": "dyplomacja",
+          "name": "Dyplomacja",
+          "content": "Jednym z podstawowych elementów przygody jest spotykanie różnych ciekawych postaci. Często zdarza się, że czegoś od nich potrzebujemy, lub próbujemy je do czegoś przekonać. Wtedy stosujemy zasady przedstawione na tej stronie by określić czy uda się czy nie uda się przekonać danej postaci."
+        },
+        {
+          "id": "drogi-dyplomacji",
+          "name": "Drogi dyplomacji",
+          "content": "Istnieje pięć dróg dyplomacji, którymi można próbować przekonać postać:\nWdzięczność, Strach, Idea, Zysk i Zaufanie.\n\nKażda z postaci niebędących graczami ma od 0 do 5 punktów w odpowiadającej każdej z tyh dróg upartości: Niewdzięczności, Odwadze, Cyniźmie, Szlachetności i Nieufności.\n\nAby przekonać daną istotę należy uzyskać więcej punktów w którejkolwiek z dróg niż dana istota ma poziomów odpowiadającej jej upartości.\n\nCzyli aby przekonać drogą strachu istotę o upartości typu odwaga na poziomie 2, trzeba zebrać trzy punkty w tej drodze."
+        },
+        {
+          "id": "zbieranie-punktów-na-drodze-dyplomacji",
+          "name": "Zbieranie punktów na drodze dyplomacji",
+          "content": "Punkty dyplomacji dzielą się na dwie kategorie: ogólne i bonusy do drogi. Punkty przyznaje MG."
+        },
+        {
+          "id": "punkty-ogólne-propozycji",
+          "name": "Punkty ogólne propozycji",
+          "content": "Punkty ogólne reprezentują to jak bardzo dana istota chce się zgodzić na jakąś propozycję niezależnie od jej cech czy przekonań.\n\nMożna otrzymać od 0 do 3 punktów za konstrukcje argumentu.\nOd tego odejmujemy od 0 do 3 punktów za ryzykowność propozycji oraz dodajemy lub odejmujemy od 0 do 3 punktów z racji na wpływ jaki będzie miał plan na osoby bliskie rozmowcy.\n\nMożna więc uzyskać od -6 do + 6 punktów ogólnych.\n\nCzyli jeżeli skonstruuje się silny argument za propozycją bez ryzyka z bardzo dużą korzyścią dla osób bliskich rozmówcy, rozmówca zawsze się na niego zgodzi (będzie 6 punktów ogólnych a rozmówcy mogą mieć maksymalnie 5 punktów upartości)."
+        },
+        {
+          "id": "punkty-bonusowe-do-dróg-dyplomacji",
+          "name": "Punkty bonusowe do dróg dyplomacji",
+          "content": "Nie zawsze same punkty ogólne starczą, by przekonać rozmówce. Wtedy ściślej rozpatrujemy bonusy do dróg dyplomacji.\n\nKażda z dróg dyplomacji ma swój typ bonusu różniący się naturą i sposobem pozyskiwania. Jednakże każdy bonus może dać maksymalnie 3 punkty, przy czym wiele różnych bonusów może się do siebie dodawać.\n\nW wypadku, gdy rozmówca ma z stroną przedstawiającą propozycję na trzech drogach ujemne bonusy powodujące, że siła propozycji będzie ujemna, nie będzie on rozważał danej propozycji."
+        },
+        {
+          "id": "droga-wdzięczności",
+          "name": "Droga Wdzięczności",
+          "content": "Bonusy na drodze wdzięczności, nazywane przysługami, reprezentują długi emocjonalne lub materialne, które można wykorzystać by przekonać osobę do rozważenia propozycji.\n\nAby zdobyć przysługę należy pomóc postaci i uzyskać od niej mniejszą rekompensatę za pomoc niż postać myśli, że powinno się otrzymać. \n\nKażda przysługa daje od 1 do 3 punktów bonusowaych na drodze wdzięczności.\n\nPrzysługa za 1 punkt, to drobna niekosztująca nic pomoc lub pomoc, za którą otrzymaliście pełną rekompensatę. Przykładem może tu być doręczenie listu do pobliskiej wioski czy rozwiązanie problemu za ustaloną cenę.\n\nPrzysługa za 3 punkty to duża przysługa, za którą rozmówca albo nie jest w stanie się odwdzięczyć, albo jeszcze tego nie zrobił. Przykładem może tu być uratowanie życia lub zdrowia rozmówcy lub osoby mu bliskiej albo wykonanie zlecenia, za które rozmówca nie mógł nic zapłacić.\n\nJeżeli rozmówca ma przysługi u strony przedstawiającej propozycję są one liczone jako ujemne bonusy na tej drodze."
+        },
+        {
+          "id": "droga-zaufania",
+          "name": "Droga Strachu",
+          "content": "Bonusy na drodze strachu, nazywane hakami, opisują szkody jakimi realistycznie może zagrozić strona proponująca propozycję.\n\nHaki można zdobyć uzyskując kompromitujące informacje na temat rozmówcy, biorąc drogie mu osoby na zakładników czy pokazując przeważającą siłę.\n\nKażdy hak daje od 1 do 3 punktów bonusowaych na drodze strachu.\n\nHak za 1 punkt, reprezentuje potencjalną groźbę, której spełnienie skutkowałoby dużą ilością stresu dla rozmówcy.\nHak za 3 punkty reprezentuje realną i łatwą do spełnienia groźbę, której spełnienie spowodowałoby śmierć rozmówcy, dużą krzywdę na osobie bliskiej rozmówcy, utratę całego majątku i pozycji społecznej przez rozmówcę itp.\n\nJeżeli rozmówca ma podstawy by myśleć, że groźby nie mogą zostać spełnione otrzymujecie ujemny bonus w wysokości -6 punktów na tej ścieżce."
+        },
+        {
+          "id": "droga-idei",
+          "name": "Droga Idei",
+          "content": "Bonusy na drodze idei, nazywane cnotami propozycji, opisują reputację to jak bardzo rozmówca czuje się zobowiązany przystać na propozycje z racji na swoje poglądy.\n\nCnoty można zdobyć dowiadując się o personalnych przekonaniach rozmówcy lub jego powiązaniu z organizacjami wobec których jest fanatycznie lojalny.\n\nKażda cnota daje od 1 do 3 punktów bonusowaych na drodze idei.\n\nCnota za 1 punkt, reprezentuje wykorzystanie znanego poglądu rozmówcy, który nie jest bardzo silny. Przykładem może być tu odwołanie się do poczucia sprawiedliwości.\nCnota za 3 punkty reprezentuje wykorzystanie podstawowej i niezwykle ważnej dla rozmówcy idei. Przykładem może być tu odwołanie się do potrzeby ochrony słabszych rozmówcy, który w podczas najazdu na swoją wieś stracił na swoich oczach bliską osobę.\n\nJeżeli strona przedstawiająca propozycję jest przeciwko jakiejś idei lub stanowi zło wcielone według świetopoglądu rozmówcy otrzymuje ona ujemny bonus w wysokości 6 punktów."
+        },
+        {
+          "id": "droga",
+          "name": "Droga Zysku",
+          "content": "Bonusy na drodze zysku, nazywane korzyściami, opisują korzyści jakie presonalnie otrzyma rozmówca z racji na przyjęcie propozycji.\n\nKorzyści można zdobyć oferując pieniądzy, cenne przedmioty, tytuły lub pozycje oraz wykonanie określonych zadań dla rozmówcy w zamian za zgodzenie się na propozycję.\n\nKażda korzyść daje od 1 do 3 punktów bonusowaych na drodze zysku.\n\nKorzyść za 1 punkt, reprezentuje zysk nie większy niż to co normalnie rozmóœca mógłby zdobyć w tydzień pracy.\nKorzyść za 3 punkty reprezentuje zysk, który rozmówca niebyłby w stanie zdobyć w ciągu roku pracy i na którym mu zależy.\n\nJeżeli rozmówca jest niekorumpowalny i strona proponująca rozpocznie negocjacje na tej drodze zyskuje ona negatywny bonus na drodze zysku w wysokości 6 punktów i nie może na niej zyskać korzyści."
+        },
+        {
+          "id": "droga-zaufania-2",
+          "name": "Droga Zaufania",
+          "content": "Bonusy na drodze zaufania, nazywane renomami, opisują reputację strony przedstawiającej propozycję.\n\nRenomy można zdobyć wykonując zadania dla rozmówcy lub organizacji, z którą jest powiązany.\n\nKażda renoma daje od 1 do 3 punktów bonusowaych na drodze zaufania.\n\nRenoma za 1 punkt, reprezentuje znaczącą, lecz drobną z perspektywy miesięcy życia pozytywną czynność jaką wykonaliście dla rozmówcy lub jego organizacji w przeszłości. Przykładem może być tu odnalezienie zgubionego przedmiotu.\nRenoma za 3 punkty reprezentuje wymagającą znaczącą pozytywną czynność jaką wykonaliście dla rozmówcy lub jego organizacji w przeszłości. Przykładem jest tu uratowanie życia członkowi organizacji czy dotrzymanie tajemnicy, której ujawnienie byloby dla was bardzo korzystne.\n\nJeżeli strona przedstawiająca propozycję dopuściła się czynu łamiącego zaufanie otrzymuje ujemny bonus w wysokości 6 punktów i usuwa wszystkie dotychczas zdobyte renomy."
+        }
+      ]
     }
   ]
 }
