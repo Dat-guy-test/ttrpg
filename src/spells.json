@@ -585,6 +585,185 @@
       "materialCost": 0,
       "otherPrerequisites": "",
       "effects": []
+    },
+    {
+      "id": "custom-spell-1795974409932-9w7pe",
+      "name": "Przywołaj Szarogrzywa",
+      "desc": "Przywołujesz wygłodniałego dziekiego szarogrzywa - całkiem sporego wygłodniałego inteligentnego ptaka. \n\n1.) Wybierz miejsce przywołania Szarogrzywa.\n2.) Jeżeli szarogrzyw zostanie przywołany w walce zacznie on atakować najbliższą istotę. Przywołany poza walką może zostać nakarmiony pokarmem wartym co najmniej jedną nitkę konstancjum lub jedną racją i wykonać bardzo podstawowy zwiad, bądź dostarczyć mały przedmiot w widoczne miejsce.\n3.) Wykonaj test na rzucanie zaklęcia będący testem przywoływania.\nPoziom trudności testu określa się następująco: podstawowy poziom trudności wynosi 5. Zwiększa się on o 1 za każdą jednostkę między tobą a miejscem gdzie chcesz przywołać szarogrzywa.\n\n4.) Rozpatrz wynik testu:\nW przypadku krytycznego sukcesu przywołujesz szarogrzywa i ptak nie zaatakuje cię zanim nie zaatakujesz jego nawet jeżeli jesteś najbliższą do niego istotą i został przywołany w trakcie walki.\n\nW przypadku sukcesu przywołujesz szarogrzywa.\n\nW przypadku porażki nie przywołujesz szarogrzywa.\n\nW przypadku krytycznej porażki przywołujesz szarogrzywa zaraz koło ciebie. Jako reakcję na bycie przywołanym treplum wykonuje przeciw tobie jedną akcje ataku, następnie znika.\n\nPrzywołany szarogrzyw ma 12 Punktów Akcji, 3 Punkty Wytrzymałości i 2 Punkty Energii. Posiada 0 punktów doświadczenia i improwizacji we wszystkich umiejętnościach z wyjątkiem wigoru (1 p.D. 1 p.I.), Siły (0 p.D., 1 p.I.), Zręczności (3 p.D., 3 p.I.) oraz Spostrzegawczości (3 p.D. 4 p.I.). Gdy wykonuje akcje ataku może korzystać z swojego dzioba, zadając 1d4 obrażeń kłótych z celnością równą 1d10 + 1. Gdy szarogrzyw otrzyma 1 punkt obrażeń zaczyna próbować uciekać z pola walki.",
+      "schools": [
+        "summoning"
+      ],
+      "complexity": 1,
+      "castingMethods": [
+        "thought",
+        "gesture",
+        "arcaneLens"
+      ],
+      "channeling": false,
+      "channelingMethods": [],
+      "actionPointCost": 2,
+      "channelingActionPointCost": 0,
+      "invocationCost": 4,
+      "channelingCost": 0,
+      "requiresTransmutativeMaterial": false,
+      "materialCost": 0,
+      "otherPrerequisites": "",
+      "effects": []
+    },
+    {
+      "id": "custom-spell-1795975913440-p0w1c",
+      "name": "Promień Dezintegracji",
+      "desc": "Wystrzeliwujesz z okolic swoich dłoni promień eteru anihilujący nieożywioną materię, którą napotka.\n\nRzucanie i efekty zaklęcia:\n1.) W momencie tworzenia promienia wykonaj test na rzucanie zaklęcia będący testem destrukcji. Promień ma zasięg 6-ciu jednostek. Przestrzeń między twoimi dłońmi a uszkadzanym przedmiotem musi być pusta {tj. promień jest prosty i nie zakrzywia się}. Póki podtrzymujesz zaklęcie nie możesz wykonywać innych akcji, które wymagają użycia twoich rąk i możesz przeznaczyć dowolną ilość Punktów Akcji na poruszanie promieniem. Za każde 6 Punktów Akcji wydane na korzystanie z tego zaklęcia (w tym punkty akcji zużyte na jego rzucenie i podtrzymanie) możesz użyć promienia by usunąć do 1 kg przedmiotów lub elementów przedmiotów w ciągu tury niebędących częścią żywej istoty i niewykonanych z konstancjum. Usuwanie drewna i innych materiałów organicznych trwa pięciokrotnie dłużej.\n\n2.) Jeżeli przedmiot jest trzymany przez istotę lub do niej przytwierdzony wykonaj test jej zręczności lub czasu reakcji o poziomie trudnosci równym testowi na rzucanie zaklęcia.\n\nW przypadku krytycznego sukcesu promień nie trafia.\n\nW przypadku sukcesu przomień muska przedmiot zadając nieznaczącą, lecz rozpoznawalną ilość obrażeń.\n\nW przypadku porażki promień uszkadza przedmiot. Jeżeli celem jest broń zostaje ona przecięta na pół i staje się bezużyteczna. Jeżeli celem jest pancerz powstaje w nim dziura, co powoduje, że pancerz nie zmienia obrażeń od trafień krytycznych.\n\nW przypadku krytycznej porażki zachodzą efekty porażki oraz istota trzymająca przedmiot otrzymuje 1d4 zwykłych obrażeń.\n\n\n3.) Jeżeli chcesz możesz spróbować trafić odsłoniętą skórę istoty (jeżeli są widoczne jej fragmenty lub jeżeli pancerz istoty został uszkodzony tym zaklęciem). Próbujesz wtedy zadać powierzchowne obrażenia zdzierając zewnętrzne warstwy skóry. Jeżeli próbujesz to zrobić cel wykonuje test swojej zręczności lub czasu reakcji celu przeciw poziomie trudności równym wynikowi twojego testu na rzucenie zaklęcia:\n\nW przypadku krytycznego sukcesu zaklęcie odbija się zadając ci 1d4 zwykłych obrażeń, następnie promień destabilizuje się, a zaklęcie się kończy.\n\nW przypadku sukcesu zadajesz nie zadajesz obrażeń trafiając powierzchnię za celem, jeżeli takowa istnieje w odległości 6-ciu jednotek od Ciebie.\n\nW przypadku porażki 1d6+3 zwykłych obrażeń.\n\nW przypadku krytycznej porażki zadajesz 1d6+3 zwykłych obrażen i 1d6 obrażeń krytycznych typu głębkie rany.",
+      "schools": [
+        "destruction"
+      ],
+      "complexity": 1,
+      "castingMethods": [
+        "thought",
+        "wordsOfPower",
+        "gesture"
+      ],
+      "channeling": true,
+      "channelingMethods": [
+        "thought",
+        "gesture"
+      ],
+      "actionPointCost": 6,
+      "channelingActionPointCost": 2,
+      "invocationCost": 6,
+      "channelingCost": 2,
+      "requiresTransmutativeMaterial": false,
+      "materialCost": 0,
+      "otherPrerequisites": "",
+      "effects": []
+    },
+    {
+      "id": "custom-spell-1795976000453-rb57l",
+      "name": "Sfera Anihilacji",
+      "desc": "Otaczasz się kopułą efektu anihilującego wszystkie przedmioty.\n\nRzucanie i efekty zaklęcia:\n1.) Gdy rzucasz to zaklęcie wykonaj test destrukcji będący testem na rzucanie zaklęcia. Po czym otaczasz obszar w odelgłości do jednej jednostki od ciebie elipsoidalną kopułą o średnicy 1 jednostki i wysokości minimalnie wyższej od twojej. Bariera ta ma Wytrzymałość równą twojemu wynikowi testu destrukcji.\n\n2.) Istota przechodząca przez barierę posiadająca pełne opancerzenie z konstancjum natychmiastowo niszczy barierę. Jeżeli istota nie ma takowego pancerza traci wszystkie przedmioty niewykonane z konstancjum (łącznie z pancerzem i ubraniami) i otrzymuje 1d6 obrażeń krytycznych od głębokich ran.\n\n3.) Każde przejście przedmiotu przez barierę jest traktowane jako atak w barierę zadający minimalną możliwość ilosć Punktów Obrażeń. Przedmioty przechodzący przez barierę ulegają destrukcji. Przedmioty wykonane z konstancjum zadają maksymalną ilość obrażeń barierze i nie ulegają destrukcji przy przejściu przez nią. Efekt ten zachodzi także gdy próbujesz wyjść z kopuły lub gdy poruszając się wraz z tobą kopuła zahaczy o inną istotę.\n\n4.) Będąc w środku bariery nie możesz magicznie wpływać na otoczenie poza nią, ani osoby na jej zewnątrz nie mogą magicznie wpływać na ciebie póki jesteś w środku bariery.\n\n5.) Efekty obszarowe niemodyfikujące gruntu nie mają efektu w środku kopuły.\n\n6.) Możesz zużyć 1 Punkt Akcji by poruszyć kopułę lub zakotwiczyć ją o siebie. Zakotwiczona kopuła porusza się wraz z tobą.\n\n7.) Możesz w dowolnym momencie znieść barierę, bez wydawania Punktów Akcji.\n\n8.) Po trzech turach przebywania w kopule dowolna postać zaczyna się dusić tracąc przytomność oraz otrzymując 2 punkty krytycznych obrażeń wewnętrznych na turę.",
+      "schools": [
+        "destruction"
+      ],
+      "complexity": 2,
+      "castingMethods": [
+        "thought",
+        "wordsOfPower",
+        "gesture"
+      ],
+      "channeling": true,
+      "channelingMethods": [
+        "thought",
+        "wordsOfPower",
+        "gesture"
+      ],
+      "actionPointCost": 10,
+      "channelingActionPointCost": 3,
+      "invocationCost": 6,
+      "channelingCost": 1,
+      "requiresTransmutativeMaterial": false,
+      "materialCost": 0,
+      "otherPrerequisites": "",
+      "effects": []
+    },
+    {
+      "id": "custom-spell-1795978714108-doghy",
+      "name": "Ostrze Zniszczenia",
+      "desc": "Tworzysz pole anihilacji w krztałcie ostrza unoszące się w okolicach twoich rąk.\n\nRzucanie i efekty zaklęcia:\n1.) Wybierz typ broni",
+      "schools": [
+        "destruction"
+      ],
+      "complexity": 3,
+      "castingMethods": [
+        "thought",
+        "wordsOfPower",
+        "gesture"
+      ],
+      "channeling": false,
+      "channelingMethods": [],
+      "actionPointCost": 1,
+      "channelingActionPointCost": 0,
+      "invocationCost": 0,
+      "channelingCost": 0,
+      "requiresTransmutativeMaterial": false,
+      "materialCost": 0,
+      "otherPrerequisites": "",
+      "effects": []
+    },
+    {
+      "id": "custom-spell-1795980093187-j4zju",
+      "name": "Implozyjna Anihilacja",
+      "desc": "Używasz magii destrukcji by usunąć powietrze z obszaru powodując ogłuszającą implozję.\n\nRzucanie i efekty zaklęcia:\n1.) Wybierz moc efektu czyli liczbę między 1 a 35. \n2.) Następnie wybierz cel efektu będący pustym punktem w przestrzeni oddalonym od ciebie o maksymalnie tyle jednostek ile wynosi moc efektu.\n\n3.) Podstawowe obrażenia zadawane przez zaklęcie to zwykłe obrażenia w wysokości jego mocy podzielonej przez 2 (zaokrąglamy w dół). Za każdą jednostkę oddalenia od celu obrażenia spadają o 2.\n\n4.) Wykonaj test na rzucanie zaklęcia będący testem destrukcji o poziomie trudności równym mocy efektu:\nW przypadku krytycznego sukcesu udaje ci się wywołać kontrolowaną implozję, zmniejszając obrażenia przyjaznych istot o 5.\n\nW przypadku sukcesu wywołujesz implozję zadając podstawowe obrażenia.\n\nW przypadku porażki nie dochodzi do niebezpiecznej implozji, generujesz jednynie głośny huk.\n\nW przypadku krytycznej porażki generujesz implozję zmieniając cel na swoje położenie.",
+      "schools": [
+        "destruction"
+      ],
+      "complexity": 1,
+      "castingMethods": [],
+      "channeling": false,
+      "channelingMethods": [],
+      "actionPointCost": 6,
+      "channelingActionPointCost": 0,
+      "invocationCost": 8,
+      "channelingCost": 0,
+      "requiresTransmutativeMaterial": false,
+      "materialCost": 0,
+      "otherPrerequisites": "",
+      "effects": []
+    },
+    {
+      "id": "custom-spell-1795980534836-km23n",
+      "name": "Anihilacja Powierzchni",
+      "desc": "Czyścisz powierzchnię nieożywionej materii niezawierającej konstancjum odzierając ją z wrstwy brudu.\n\nRzucanie i efekty zaklęcia:\n1.) Wykonaj test na rzucenie zaklęcia będący testem destrukcji.\n2.) Wynik testu to ilość jednostek kwadratowych powierzchni którą jesteś w stanie wyczyścić w ten sposób.\n3.) Wyczyszczona broń i amunicja zyskuje +1 do zadawanych obrażeń zwykłych, a wyczyszczony pancerz zyskuje +1 do poziomu pancerza na następne 25 godzin. \n4.) Możesz podtrzymywać to zaklęcie by czyścić większą powierzchnię lub zabezpieczyć powierzchnię przed opadami pyłu, deszczu, śniegu, gradu lub burzą piaskową.\n",
+      "schools": [
+        "destruction"
+      ],
+      "complexity": 1,
+      "castingMethods": [
+        "thought",
+        "wordsOfPower",
+        "gesture"
+      ],
+      "channeling": true,
+      "channelingMethods": [
+        "thought",
+        "wordsOfPower",
+        "gesture"
+      ],
+      "actionPointCost": 1,
+      "channelingActionPointCost": 8,
+      "invocationCost": 1,
+      "channelingCost": 0,
+      "requiresTransmutativeMaterial": false,
+      "materialCost": 0,
+      "otherPrerequisites": "",
+      "effects": []
+    },
+    {
+      "id": "custom-spell-1795981788799-bih58",
+      "name": "Magiczne Wiertło",
+      "desc": "Tworzysz powoli poruszający się magiczny wir zdolny powoli niszczyć duże masywne struktury takie jak grube kamienne ściany.\n\nRzucanie i efekty zaklęcia:\n1.) Wykonaj test na rzucanie zaklęcia będący testem destrukcji.\n2.) Tworzysz wir magii o śrdenicy od 0.5 do 1 jednostki (twój wybór) powoli przesuwający się przez przestrzeń w określonym kierunku.\n3.) Żywa istota lub inny materiał organiczny, który znajdzie się na drodze wiertła otrzymuje 1d6 obrażeń krytycznych od głębkich ran, traci wszyskie nie konstantanow przedmioty (łącznie z pancerzem i ubraniem) oraz kończy działanie zaklęcia.\n4.) Jeżeli wiertło może spenetrować materiał bezdźwięcznie usuwa go z rzeczywistości posuwając się o 0.5 jednostki na turę. Jeżeli wiertło nie może spenetrować materiału zaklęcie 5.) W zależności od wyniku testu na rzuacanie zaklęcia jest on w stanie spenetrować następujące materiały:\n\n1-powietrze, śnieg\n2-luźno upakowana ziemia i powyższe\n3-piasek, zbita ziema i powyższe\n4-lód i powyższe\n5-gruz i powyższe\n6-piaskowiec i powyższe\n7-zbita mieszana skala i powyższe\n8-cegły i powyższe\n9-twardsze skały i powyższe\n10-drewno i powyższe\n11-zardzewiałe metale i powyższe\n12-miedź i inne miękkie metale oraz powyższe\n13-żelazo i powyższe\n14-brąz i powyższe\n15-granit i powyższe\n16-stal i powyższe\n17-Transmutatium (ołów) i powyższe\n18-Ciężkie metale, kompozyty metali i skał i powyższe\n19-Illusmortium i powyższe\n20-Wszystkie materiały nieorganiczne z wyjątkiem konstancjum",
+      "schools": [
+        "destruction"
+      ],
+      "complexity": 1,
+      "castingMethods": [
+        "thought",
+        "wordsOfPower",
+        "arcaneLens"
+      ],
+      "channeling": true,
+      "channelingMethods": [
+        "thought",
+        "wordsOfPower",
+        "arcaneLens"
+      ],
+      "actionPointCost": 8,
+      "channelingActionPointCost": 8,
+      "invocationCost": 3,
+      "channelingCost": 1,
+      "requiresTransmutativeMaterial": false,
+      "materialCost": 0,
+      "otherPrerequisites": "",
+      "effects": []
     }
   ]
 }
