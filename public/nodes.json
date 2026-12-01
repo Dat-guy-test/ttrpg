@@ -1912,7 +1912,7 @@
       "name": "Siódmy Zmysł",
       "desc": "Pakując się w kolejne tarapaty zaczynasz mieć pojęcie kiedy coś zaczyna iść nie tak.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności instynkt oraz poziom improwizacji w umiejętności czas reakcji.\n\nCo więcej zyskujesz atrybut: „Szybka Odskocznia” lub jeden poziom doświadczenia w umiejętności „Czas Reakcji”:\n\nSzybka Odskocznia (T. Czas Reakcji):\nMożesz raz wykonać akcję uniku nie zużywając Punktów Akcji. Odzyskujesz możliwość wykorzystania tej umiejętności na początku następnej twojej tury.",
       "hoverText": "",
-      "fi": 28.5,
+      "fi": 28.500000000000004,
       "theta": 33,
       "requires": [
         "123"
@@ -2209,7 +2209,7 @@
       "name": "Zawsze w Cel",
       "desc": "Twoja nauka stzelania doprowadziła Cię do momentu gdy prawie zawsze jesteś w stanie trafić w nieruchomy cel.\n\nZyskujesz jeden poziom wprawy w używaniu broni miotającej.\n\nDodatkowo zyskujesz atrybut „Celny Strzelec” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nCelny Strzelec (T. Zręczność):\nGdy wykonujesz ataki dystansowe za pomocą broni miotającej, zamiast losować część ciała, w którą trafisz możesz ją wybrać.\n\nDodatkowo zawsze jesteś w stanie trafić w nieruchomy cel z broni miotającej, jeżeli jest on w jej efektywnym zasięgu.",
       "hoverText": "",
-      "fi": 103,
+      "fi": 103.00000000000001,
       "theta": 32,
       "requires": [
         "100011"
@@ -2267,7 +2267,7 @@
       "name": "Wiecznia Czujność",
       "desc": "Dzięki twojemu treningowi jesteś w stanie dostrzec i przewidzieć gdzie poruszy się twój cel w walce.\n\nZyskujesz poziom doświadczenia w umiejętności spostrzegawczość.\n\nZyskujesz poziom wprawy w używaniu broni miotających.\n\nDodatkowo zyskujesz atrybut „Wieczna Czujność” lub jeden poziom doświadczenia w umiejętności „Spostrzegawczość”:\n\nWieczna Czujność (T. Spostrzegawczość):\nPrzeciwnicy nie mogą się przed tobą ukryć w walce, chyba, że są w pełni zasłonięci przed tobą. W takim wypadku zawsze pamietasz, gdzie ostatnio widziana była dana istota. Dodatkowo widzisz i możesz reagować na wszystkie ataki wykonane przez istoty w odległości nie większej niż 5 jednostek od ciebie.",
       "hoverText": "",
-      "fi": 103,
+      "fi": 103.00000000000001,
       "theta": 38,
       "requires": [
         "567"
@@ -4128,7 +4128,7 @@
       "name": "Kat",
       "desc": "Uczysz się precyzyjnie kontrolować trejetorię lostu głowicy twojej broni.\n\nZyskujesz poziom wprawy w długich broniach drzewcowych.\n\nZyskujesz atrybut „Kat” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nKat (T. Zręczność):\n\nDzięki swojemu doświadczeniu zamiast losować część ciała, w którą trafi akat wykonany długą bronią drzewcową, możesz ją wybrać.\n\nDodatkowo, jeżeli zadasz obrażenia krytyczne równe połowie wytrzymałości istoty i istota jest pochwycona przez twojego sojusznika lub unieruchomiona, możesz zdecydować, iż trafiona przez ciebie kończyna lub głowa została odrąbana. W przypadku odrąbania głowy oznacza to natychmiastową śmierć celu.",
       "hoverText": "",
-      "fi": 43,
+      "fi": 43.00000000000001,
       "theta": 42,
       "requires": [
         "129",
@@ -4158,7 +4158,7 @@
       "name": "Żniwiarz",
       "desc": "Dzięki swojemu treningowi możesz z łatwością jesteś w stanie przerzynać się przez duże ilości słabych przeciwników.\n\nZyskujesz poziom wprawy w używaniu długich broni drzewcowych.\n\nZyskujesz atrybut „Żniwiarz” lub jeden poziom doświadczenia w umiejętności „Siła”:\n\nŻniwiarz (T. Siła):\nGdy zabijesz istotę atakiem wykonanym długą bronią drzewcową, lub dowolną inną bronią białą o zasięgu większym niż 1 jednostka, możesz zużyć 2 Punkty Energii by wykonać darmową akcję ataku w znajdujący się w zasięgu broni inny cel. Jednakże celność drugiego ataku jest mniejsza o 1d4.",
       "hoverText": "",
-      "fi": 43,
+      "fi": 43.00000000000001,
       "theta": 35,
       "requires": [
         "130"
@@ -6042,7 +6042,7 @@
       "name": "Szybko i Sprawnie",
       "desc": "Uczysz się szybkiego nakreślania glifów.\n\nUczysz się jednego zaklęcia o maksymalnej złożoności równej 2.\n\nZyskujesz także atrybut: „Szybko i sprawnie” lub jeden poziom doświadczenia w umiejętności „Wykuwanie Zaklęć”:\n\nSzybko i sprawnie (T. Wykuwanie Zaklęć):\nZmniejsza czas nakreślania glifów (w Punktach Akcji) oraz ich koszt (w fiolkach krwi) o połowę (zaokrąglamy w górę).",
       "hoverText": "",
-      "fi": -88.77,
+      "fi": -88.77000000000001,
       "theta": 46.05,
       "requires": [
         [
@@ -6236,7 +6236,7 @@
       "desc": "Poznajesz zaklęcie szkoły kreacji o złożoności nie większej niż 4.",
       "hoverText": "",
       "fi": -14.999999999999998,
-      "theta": 52.00000000000001,
+      "theta": 52.000000000000014,
       "requires": [
         "43636"
       ],
@@ -6282,7 +6282,7 @@
       "desc": "",
       "hoverText": "",
       "fi": -25,
-      "theta": 52.00000000000001,
+      "theta": 52.000000000000014,
       "requires": [
         "14634"
       ],
@@ -6320,7 +6320,7 @@
       "desc": "",
       "hoverText": "",
       "fi": -35,
-      "theta": 52.00000000000001,
+      "theta": 52.000000000000014,
       "requires": [
         "45322"
       ],
@@ -6366,7 +6366,7 @@
       "desc": "",
       "hoverText": "",
       "fi": -45,
-      "theta": 52.00000000000001,
+      "theta": 52.000000000000014,
       "requires": [
         "96699"
       ],
@@ -6412,7 +6412,7 @@
       "desc": "",
       "hoverText": "",
       "fi": -55,
-      "theta": 52.00000000000001,
+      "theta": 52.000000000000014,
       "requires": [
         "78356"
       ],
@@ -6792,8 +6792,8 @@
     {
       "id": "Czarownictwo",
       "center": {
-        "fi": -47.5,
-        "theta": 48.5
+        "fi": -35,
+        "theta": 51.5
       },
       "label": {
         "text": "Czarownictwo",
