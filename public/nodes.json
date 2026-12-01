@@ -2548,9 +2548,9 @@
     {
       "id": "55555",
       "name": "Szkoła Kreacji",
-      "desc": "Skupiasz się na rozwijaniu swoich umiejętności w badaniu i rzucaniu czarów należących do „Szkoły Kreacji”. Są to czary pozwalające tworzyć proste materiały z eteru. Czary te pozwalają na przykład na tworzenie kul ognia, przywoływanie wody czy lepu oraz nadawanie niebezpiecznych prędości tworzonym obiektom. \n\nUczysz się jednego zaklęcia o maksymalnej złożoności równej 1 z szkoły kreacji.\n\nZyskujesz poziom doświadczenia i improwizaji w umiejętności kreacja.",
+      "desc": "Skupiasz się na rozwijaniu swoich umiejętności w badaniu i rzucaniu czarów należących do „Szkoły Kreacji”. Są to czary pozwalające tworzyć proste materiały z eteru. Czary te pozwalają na przykład na tworzenie kul ognia, przywoływanie wody czy lepu oraz nadawanie niebezpiecznych prędości tworzonym obiektom. \n\nUczysz się jednego zaklęcia o maksymalnej złożoności równej maksymalnie 2 z szkoły kreacji.\n\nZyskujesz poziom doświadczenia i improwizaji w umiejętności kreacja.",
       "hoverText": "",
-      "fi": -40,
+      "fi": -14.999999999999998,
       "theta": 48,
       "requires": [
         "666"
@@ -2565,25 +2565,25 @@
           "amount": 1
         },
         {
+          "type": "skillImprovisation",
+          "key": "kreacja",
+          "amount": 1
+        },
+        {
           "type": "spellSchoolUnlock",
           "schools": [
             "creation"
           ],
-          "maxComplexity": 1
-        },
-        {
-          "type": "skillImprovisation",
-          "key": "kreacja",
-          "amount": 1
+          "maxComplexity": 2
         }
       ]
     },
     {
       "id": "43636",
       "name": "Adept Kreacji",
-      "desc": "Pogłębiając swoją wiedzę na temat magii kreacji uczysz się kolejnego zaklęcia o maksymalnej złożoności równej 2..\n\nDodatkowo zyskujesz poziom doświadczenia i improwizacji w umiejętności kreacja.",
+      "desc": "Pogłębiając swoją wiedzę na temat magii kreacji uczysz się kolejnego zaklęcia o maksymalnej złożoności równej 2.\n\nDodatkowo zyskujesz poziom doświadczenia i improwizacji w umiejętności kreacja.",
       "hoverText": "",
-      "fi": -40,
+      "fi": -14.999999999999998,
       "theta": 50,
       "requires": [
         "55555"
@@ -2614,9 +2614,9 @@
     {
       "id": "5236",
       "name": "Szkoła Projekcji",
-      "desc": "Pogłębiasz swoją wiedzę na temat ezoterycznej magii projekcji. Czary te potrafią niewielkim kosztem tworzyć oszukujące zmysły projekcje bardzo niewielkim wysiłkiem. Za pomocą takich czarów możesz na przykład udawać potężniejszego niż jesteś, szybko się ukryć lub zmylić porzeciwników.\n\nUczysz się jednego zaklęcia z tej szkoły o złożoności równej 1.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności Projekcja.",
+      "desc": "Pogłębiasz swoją wiedzę na temat ezoterycznej magii projekcji. Czary te potrafią niewielkim kosztem tworzyć oszukujące zmysły projekcje bardzo niewielkim wysiłkiem. Za pomocą takich czarów możesz na przykład udawać potężniejszego niż jesteś, szybko się ukryć lub zmylić porzeciwników.\n\nUczysz się jednego zaklęcia z tej szkoły o złożoności równej maksymalnie 2.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności Projekcja.",
       "hoverText": "",
-      "fi": -45,
+      "fi": -25,
       "theta": 48,
       "requires": [
         "666"
@@ -2641,6 +2641,13 @@
           "type": "skillImprovisation",
           "key": "projekcja",
           "amount": 1
+        },
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "projection"
+          ],
+          "maxComplexity": 2
         }
       ]
     },
@@ -2649,7 +2656,7 @@
       "name": "Adept Projekcji",
       "desc": "Pogłębiając swoją wiedzę na temat magii projekcji uczysz się kolejnego zaklęcia o maksymalnej złożoności równej 2. \n\nDodatkowo zyskujesz poziom doświadczenia i improwizacji w umiejętności Projekcja.",
       "hoverText": "",
-      "fi": -45,
+      "fi": -25,
       "theta": 50,
       "requires": [
         "5236"
@@ -2682,7 +2689,7 @@
       "name": "Szkoła Transmutacji",
       "desc": "Pogłębiasz swoją wiedzę na temat potężnej magii transmutacji. Czary tej szkoły skupiają się na przemianie prostych strukturalnie materiałów w inne materiały. Możesz na przykład zamienić kulę ołowiu transmutacyjnego w kulę ognia, wybuchającą masę powietrza czy pasujący do dziurki w drzwiach kluczyk.\n\nUczysz się jednego zaklęcia z tej szkoły o złożoności równej 1.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności Transmutacja.\n\nZyskujesz także jedną jednostkę ołowiu transmutacyjnego.",
       "hoverText": "",
-      "fi": -50,
+      "fi": -35,
       "theta": 48,
       "requires": [
         "666"
@@ -2712,6 +2719,13 @@
           "type": "skillImprovisation",
           "key": "transmutacja",
           "amount": 1
+        },
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "transmutation"
+          ],
+          "maxComplexity": 2
         }
       ]
     },
@@ -2720,7 +2734,7 @@
       "name": "Adept Transmutacji",
       "desc": "Pogłębiając swoją wiedzę na temat magii Transmutacji uczysz się kolejnego zaklęcia o maksymalnej złożoności równej 2. \n\nDodatkowo zyskujesz poziom doświadczenia i improwizacji w umiejętności Transmutacja.",
       "hoverText": "",
-      "fi": -50,
+      "fi": -35,
       "theta": 50,
       "requires": [
         "12314"
@@ -4534,15 +4548,21 @@
     },
     {
       "id": "793",
-      "name": "Doświadczony Czarodziej",
-      "desc": "Uczysz się dokładniejszego szkicowania i odtwarzania zaklęć.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętnościach: kreacja, projekcja, transmutacja, przywoływanie, destrukcja oraz wiedza tajemna.\n\nDodatkowo poznajesz jedno zaklęcie o złożoności równej 1 oraz jedno zaklęcie o złożoności równej 2.",
+      "name": "Arcyczarodziejstwo",
+      "desc": "Opanowując jedną z pięciu szkół magii na mistrzowskim poziomie przymierzasz się do zostania arcyczarodziejem. Sięgając do starych manuskryptów, czy metodą bardzo wielu prób i błędów uczysz się dokładniejszego szkicowania i odtwarzania zaklęć.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętnościach: kreacja, projekcja, transmutacja, przywoływanie, destrukcja oraz wiedza tajemna.\n\nDodatkowo poznajesz jedno zaklęcie o złożoności równej 1 oraz jedno zaklęcie o złożoności równej 2 z dowolnej szkoły magii.",
       "hoverText": "",
       "fi": -35,
-      "theta": 52.000000000000014,
+      "theta": 56,
       "requires": [
-        "666"
+        [
+          "19842",
+          "23198",
+          "82736",
+          "37482",
+          "8971"
+        ]
       ],
-      "cost": 6,
+      "cost": 5,
       "temperature": 6000,
       "exclGroup": null,
       "effects": [
@@ -5728,9 +5748,9 @@
     {
       "id": "63463",
       "name": "Szkoła Przywoływania",
-      "desc": "Pogłębiasz swoją wiedzę na temat mistycznej i zakazanej magii przywoływania. Magia ta pozwala w tajemniczy sposób przemieszczać, lokalizować i manipulować żywe istoty.\n\nUczysz się jednego zaklęcia z tej szkoły o złożoności równej 1.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności Przywoływanie.",
+      "desc": "Pogłębiasz swoją wiedzę na temat mistycznej i zakazanej magii przywoływania. Magia ta pozwala w tajemniczy sposób przemieszczać, lokalizować i manipulować żywe istoty.\n\nUczysz się jednego zaklęcia z tej szkoły o złożoności równej maksymalnie 2.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności Przywoływanie.",
       "hoverText": "",
-      "fi": -55,
+      "fi": -45,
       "theta": 48,
       "requires": [
         "666"
@@ -5740,13 +5760,6 @@
       "exclGroup": null,
       "effects": [
         {
-          "type": "spellSchoolUnlock",
-          "schools": [
-            "summoning"
-          ],
-          "maxComplexity": 1
-        },
-        {
           "type": "skillImprovisation",
           "key": "przywolywanie",
           "amount": 1
@@ -5755,15 +5768,22 @@
           "type": "skillExperience",
           "key": "przywolywanie",
           "amount": 1
+        },
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "summoning"
+          ],
+          "maxComplexity": 2
         }
       ]
     },
     {
       "id": "52543",
       "name": "Szkoła Destrukcji",
-      "desc": "Pogłębiasz swoją wiedzę w dewastujących i kontrowersyjnych czarach szkoły destrukcji pozwalających na przemienianie nieożywianej materii w eteryczną energię. Czary te pozwolą ci permamentnie uszkodzić lub zniszczyć broń i opancerzenie przeciwnika.\n\nUczysz się jednego zaklęcia z tej szkoły o złożoności równej 1.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności Destrukcja.",
+      "desc": "Pogłębiasz swoją wiedzę w dewastujących i kontrowersyjnych czarach szkoły destrukcji pozwalających na przemienianie nieożywianej materii w eteryczną energię. Czary te pozwolą ci permamentnie uszkodzić lub zniszczyć broń i opancerzenie przeciwnika.\n\nUczysz się jednego zaklęcia z tej szkoły o złożoności równej maksymalnie 2.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności Destrukcja.",
       "hoverText": "",
-      "fi": -59.99999999999999,
+      "fi": -55,
       "theta": 48,
       "requires": [
         "666"
@@ -5787,7 +5807,7 @@
           "schools": [
             "destruction"
           ],
-          "maxComplexity": 1
+          "maxComplexity": 2
         }
       ]
     },
@@ -5796,7 +5816,7 @@
       "name": "Adept Przywoływania",
       "desc": "Pogłębiając swoją wiedzę na temat magii Przywoływania uczysz się kolejnego zaklęcia o maksymalnej złożoności równej 2. \n\nDodatkowo zyskujesz poziom doświadczenia i improwizacji w umiejętności Przywoływanie.",
       "hoverText": "",
-      "fi": -55,
+      "fi": -45,
       "theta": 50,
       "requires": [
         "63463"
@@ -5829,7 +5849,7 @@
       "name": "Adept Destrukcji",
       "desc": "Pogłębiając swoją wiedzę na temat magii Destrukcji uczysz się kolejnego zaklęcia o maksymalnej złożoności równej 2. \n\nDodatkowo zyskujesz poziom doświadczenia i improwizacji w umiejętności Destrukcja.",
       "hoverText": "",
-      "fi": -59.99999999999999,
+      "fi": -55,
       "theta": 50,
       "requires": [
         "52543"
@@ -6209,6 +6229,228 @@
           "bonuses": []
         }
       ]
+    },
+    {
+      "id": "24197",
+      "name": "Biegłość w Kreacji",
+      "desc": "Poznajesz zaklęcie szkoły kreacji o złożoności nie większej niż 4.",
+      "hoverText": "",
+      "fi": -14.999999999999998,
+      "theta": 52.00000000000001,
+      "requires": [
+        "43636"
+      ],
+      "cost": 4,
+      "temperature": 6000,
+      "exclGroup": null,
+      "effects": [
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "creation"
+          ],
+          "maxComplexity": 4
+        }
+      ]
+    },
+    {
+      "id": "8971",
+      "name": "Mistrzostwo Kreacji",
+      "desc": "",
+      "hoverText": "",
+      "fi": -14.999999999999998,
+      "theta": 54,
+      "requires": [
+        "24197"
+      ],
+      "cost": 5,
+      "temperature": 6000,
+      "exclGroup": null,
+      "effects": [
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "creation"
+          ],
+          "maxComplexity": 5
+        }
+      ]
+    },
+    {
+      "id": "49672",
+      "name": "Biegłość w Projekcji",
+      "desc": "",
+      "hoverText": "",
+      "fi": -25,
+      "theta": 52.00000000000001,
+      "requires": [
+        "14634"
+      ],
+      "cost": 5,
+      "temperature": 6000,
+      "exclGroup": null,
+      "effects": []
+    },
+    {
+      "id": "37482",
+      "name": "Mistrzostwo Projekcji",
+      "desc": "",
+      "hoverText": "",
+      "fi": -25,
+      "theta": 54,
+      "requires": [
+        "49672"
+      ],
+      "cost": 4,
+      "temperature": 6000,
+      "exclGroup": null,
+      "effects": [
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "projection"
+          ],
+          "maxComplexity": 4
+        }
+      ]
+    },
+    {
+      "id": "33214",
+      "name": "Biegłość w Transmutacji",
+      "desc": "",
+      "hoverText": "",
+      "fi": -35,
+      "theta": 52.00000000000001,
+      "requires": [
+        "45322"
+      ],
+      "cost": 5,
+      "temperature": 6000,
+      "exclGroup": null,
+      "effects": [
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "transmutation"
+          ],
+          "maxComplexity": 4
+        }
+      ]
+    },
+    {
+      "id": "82736",
+      "name": "Mistrzostwo w Transmutacji",
+      "desc": "",
+      "hoverText": "",
+      "fi": -35,
+      "theta": 54,
+      "requires": [
+        "33214"
+      ],
+      "cost": 5,
+      "temperature": 6000,
+      "exclGroup": null,
+      "effects": [
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "transmutation"
+          ],
+          "maxComplexity": 5
+        }
+      ]
+    },
+    {
+      "id": "42123",
+      "name": "Biegłość w Przywoływaniu",
+      "desc": "",
+      "hoverText": "",
+      "fi": -45,
+      "theta": 52.00000000000001,
+      "requires": [
+        "96699"
+      ],
+      "cost": 5,
+      "temperature": 6000,
+      "exclGroup": null,
+      "effects": [
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "summoning"
+          ],
+          "maxComplexity": 4
+        }
+      ]
+    },
+    {
+      "id": "23198",
+      "name": "Mistrzostwo w Przywoływaniu",
+      "desc": "",
+      "hoverText": "",
+      "fi": -45,
+      "theta": 54,
+      "requires": [
+        "42123"
+      ],
+      "cost": 5,
+      "temperature": 6000,
+      "exclGroup": null,
+      "effects": [
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "summoning"
+          ],
+          "maxComplexity": 5
+        }
+      ]
+    },
+    {
+      "id": "30841",
+      "name": "Biegłość w Destrukcji",
+      "desc": "",
+      "hoverText": "",
+      "fi": -55,
+      "theta": 52.00000000000001,
+      "requires": [
+        "78356"
+      ],
+      "cost": 5,
+      "temperature": 6000,
+      "exclGroup": null,
+      "effects": [
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "destruction"
+          ],
+          "maxComplexity": 4
+        }
+      ]
+    },
+    {
+      "id": "19842",
+      "name": "Mistrzostwo w Destrukcji",
+      "desc": "",
+      "hoverText": "",
+      "fi": -55,
+      "theta": 54,
+      "requires": [
+        "30841"
+      ],
+      "cost": 5,
+      "temperature": 6000,
+      "exclGroup": null,
+      "effects": [
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "destruction"
+          ],
+          "maxComplexity": 5
+        }
+      ]
     }
   ],
   "mutuallyExclusive": [
@@ -6555,15 +6797,15 @@
       },
       "label": {
         "text": "Czarownictwo",
-        "fi": -47.5,
-        "theta": 45
+        "fi": -35,
+        "theta": 57
       },
       "clickArea": [
         {
-          "fiMin": -62,
-          "fiMax": -33,
+          "fiMin": -57,
+          "fiMax": -13,
           "thetaMin": 43,
-          "thetaMax": 54
+          "thetaMax": 60
         }
       ]
     },
