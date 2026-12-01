@@ -1289,7 +1289,7 @@
     {
       "id": "100014",
       "name": "Potężne Uderzenie",
-      "desc": "Wojownicy specjalizujący się w Szkole Squamy uczą się wkładać maksymalną ilość siły w każdy atak.\n\nZyskujesz atrybut:\n\nPotężny cios:\nDeklarując atak możesz wydać 2 punkty energii. Jeżeli trafisz i zadasz obrażenia, możesz przerzucić jedną kość używaną do określenia ilości zadawanych obrażeń.",
+      "desc": "Wojownicy specjalizujący się w Szkole Squamy uczą się wkładać maksymalną ilość siły w każdy atak.\n\nZyskujesz atrybut „Potężny Cios” lub poziom doświadczenia w umiejętności „Sila”:\n\nPotężny cios (T. Siła):\nDeklarując atak możesz wydać 2 punkty energii. Jeżeli trafisz i zadasz obrażenia, możesz przerzucić jedną kość używaną do określenia ilości zadawanych obrażeń.",
       "hoverText": "",
       "fi": 72,
       "theta": 35,
@@ -1299,12 +1299,21 @@
       "cost": 5,
       "temperature": 5000,
       "exclGroup": null,
-      "effects": []
+      "effects": [
+        {
+          "type": "attribute",
+          "key": "Potężny cios",
+          "description": "Deklarując atak możesz wydać 2 punkty energii. Jeżeli trafisz i zadasz obrażenia, możesz przerzucić jedną kość używaną do określenia ilości zadawanych obrażeń.",
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "sila"
+        }
+      ]
     },
     {
       "id": "100015",
       "name": "Technika Drwala",
-      "desc": "Jedną z pierwszych technik, do których dochodzą istoty uczące się fechtunku zgodnie z myślami Szkoły Squamy jest technika drwala. Jest ona tożsama z naturalnym pojęciem gdzie znajduje się i jak szybko porusza się głownia dzierżonej broni.\n\nZyskujesz jeden poziom wprawy w krótkich broniach drzewcowych.\n\nZyskujesz atrybut:\n\nSilny cios:\nDeklarując atak możesz zadeklarować wykonanie silnego coisu. Wydajesz wtedy 1 punkt energii. Jeżeli trafisz i zadasz obrażenia, zadajesz o jedno więcej obrażenie każdego zadanego typu.",
+      "desc": "Jedną z pierwszych technik, do których dochodzą istoty uczące się fechtunku zgodnie z myślami Szkoły Squamy jest technika drwala. Jest ona tożsama z naturalnym pojęciem gdzie znajduje się i jak szybko porusza się głownia dzierżonej broni.\n\nZyskujesz jeden poziom wprawy w krótkich broniach drzewcowych.\n\nZyskujesz atrybut „Silny Cios” lub jeden poziom doświadczenia w umiejętności „Siła”:\n\nSilny cios (T. Siłowy):\nDeklarując atak możesz zadeklarować wykonanie silnego ciosu. Wydajesz wtedy 1 punkt energii. Jeżeli trafisz i zadasz obrażenia, zadajesz o jedno więcej obrażenie każdego zadanego typu.",
       "hoverText": "",
       "fi": 75.00000000000001,
       "theta": 32,
@@ -1323,15 +1332,17 @@
         {
           "type": "attribute",
           "key": "Silny Cios",
-          "description": "Deklarując atak możesz zadeklarować wykonanie silnego coisu. Wydajesz wtedy 1 punkt energii. Jeżeli trafisz i zadasz obrażenia, zadajesz o jedno więcej obrażenie każdego zadanego typu.",
-          "bonuses": []
+          "description": "Deklarując atak możesz zadeklarować wykonanie silnego ciosu. Wydajesz wtedy 1 punkt energii. Jeżeli trafisz i zadasz obrażenia, zadajesz o jedno więcej obrażenie każdego zadanego typu.",
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "sila"
         }
       ]
     },
     {
       "id": "100016",
       "name": "Mistrz Boleści",
-      "desc": "Uczysz się panować nad zadanym ci bólem, dzięki czemu staje się on dla ciebie bardziej motywacją niż przeszkodą.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności determinacja.\n\nZyskujesz Atrybut:\n\nMistrz Boleści:\nMożesz zadeklarować wykonanie kontry do następnej akcji atakującego lub zakończenia jego tury jeśli nie wykona w niej kolejnej akcji w momencie otrzymania od niego obrażeń. Atak bronią białą wykonany w ramach tej kontry zadaje o tyle punktów obrażeń każdego typu więcej ile w sumie otrzymała twoja postać w ostatnim otrzymanym ataklu lub maksimum możliwych do zadania obrażeń ‒ przy czym wybierasz mniejszą z tych dwóch wartości.",
+      "desc": "Uczysz się panować nad zadanym ci bólem, dzięki czemu staje się on dla ciebie bardziej motywacją niż przeszkodą.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności determinacja.\n\nZyskujesz Atrybut „Mistrz Boleści” lub poziom doświadczenia w umiejętności „Wigor”:\n\nMistrz Boleści (T. Wigor):\nW momencie otrzymania obrażeń od istoty możesz zadeklarować wykonanie kontry do następnej akcji atakującego lub zakończenia jego tury jeśli nie wykona w niej kolejnej akcji. Atak bronią białą wykonany w ramach tej kontry zadaje o tyle punktów obrażeń każdego typu więcej ile w sumie otrzymała twoja postać w ostatnim otrzymanym ataku lub maksimum możliwych do zadania obrażeń ‒ przy czym wybierasz mniejszą z tych dwóch wartości.",
       "hoverText": "",
       "fi": 78,
       "theta": 35,
@@ -1345,7 +1356,10 @@
         {
           "type": "attribute",
           "key": "Mistrz Boleści",
-          "description": "Możesz zadeklarować wykonanie kontry do następnej akcji atakującego lub zakończenia jego tury jeśli nie wykona w niej kolejnej akcji w momencie otrzymania od niego obrażeń. Atak bronią białą wykonany w ramach tej kontry zadaje o tyle punktów obrażeń każdego typu więcej ile w sumie otrzymała twoja postać w ostatnim otrzymanym ataklu lub maksimum możliwych do zadania obrażeń ‒ przy czym wybierasz mniejszą z tych dwóch wartości."
+          "description": "W momencie otrzymania obrażeń od istoty możesz zadeklarować wykonanie kontry do następnej akcji atakującego lub zakończenia jego tury jeśli nie wykona w niej kolejnej akcji. Atak bronią białą wykonany w ramach tej kontry zadaje o tyle punktów obrażeń każdego typu więcej ile w sumie otrzymała twoja postać w ostatnim otrzymanym ataku lub maksimum możliwych do zadania obrażeń ‒ przy czym wybierasz mniejszą z tych dwóch wartości.",
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "wigor"
         },
         {
           "type": "skillExperience",
@@ -1362,7 +1376,7 @@
     {
       "id": "100017",
       "name": "Technika Kowala",
-      "desc": "Technika Kowala mówi o skupieniu się na utrzymaniu stałego tępa walki, tak jak kowal utrzymuje stałe tępo uderzeń młota. Pozwala to na zmniejszenie zmęczenia ciała i pomaga rozwijać kontrolę nad własnymi ruchami, co przekłada się na większą celność ataków w dłuższych starciach.\n\nPoziom twojej wprawy w krótkich broniach drzewcowych zwiększa się o 1.\n\nDodatkowo zyskujesz atrybut \"Metodyczne Uderzenia\":\n\nMetodyczne Uderzenia:\nUczysz się walki w stałym, rytmicznym tępie. Wykonanie akcji typu „Atak” nie zwiększa ich kosztu.",
+      "desc": "Technika Kowala mówi o skupieniu się na utrzymaniu stałego tępa walki, tak jak kowal utrzymuje stałe tępo uderzeń młota. Pozwala to na zmniejszenie zmęczenia ciała i pomaga rozwijać kontrolę nad własnymi ruchami, co przekłada się na większą celność ataków w dłuższych starciach.\n\nPoziom twojej wprawy w krótkich broniach drzewcowych zwiększa się o 1.\n\nDodatkowo zyskujesz atrybut \"Metodyczne Uderzenia\" lub jeden poziom doświadczenia w umiejętności „Wigor”:\n\nMetodyczne Uderzenia (T. Wigor):\nUczysz się walki w stałym, rytmicznym tępie. Wykonanie akcji typu „Atak” nie zwiększa ich kosztu.",
       "hoverText": "",
       "fi": 75.00000000000001,
       "theta": 34,
@@ -1382,14 +1396,16 @@
           "type": "attribute",
           "key": "Metodyczne Uderzenia",
           "description": "Uczysz się walki w stałym, rytmicznym tępie. Wykonanie kolejnych akcji w tej samej turze nie zwiększa ich kosztu.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "wigor"
         }
       ]
     },
     {
       "id": "100018",
       "name": "Technika Cieśli",
-      "desc": "Technika Cieśli skupia się na opanowaniu trejektorii głowni. \n\nRozwijając swoją kontrolę nad bronią zyskujesz jeden poziom wprawy w używaniu krótkiej broni drzewcowej.\n\nDodatkowo zyskujesz atrybut \"Celne Uderzenia\":\n\nCelne Uderzenia:\nZamiast losować, w którą część ciała przeciwnika trafisz, możesz wybrać gdzie dokładnie trafiasz.",
+      "desc": "Technika Cieśli skupia się na opanowaniu trejektorii głowni. \n\nRozwijając swoją kontrolę nad bronią zyskujesz jeden poziom wprawy w używaniu krótkiej broni drzewcowej.\n\nDodatkowo zyskujesz atrybut \"Celne Uderzenia\" lub zyskujesz poziom doświadczenia w umiejętności „Zręczność”:\n\nCelne Uderzenia (T. Zręczność):\nZamiast losować, w którą część ciała przeciwnika trafisz, możesz wybrać gdzie dokładnie trafiasz.",
       "hoverText": "",
       "fi": 75.00000000000001,
       "theta": 36,
@@ -1409,14 +1425,16 @@
           "type": "attribute",
           "key": "Celne Uderzenia",
           "description": "Zamiast losować, w którą część ciała przeciwnika trafisz, możesz wybrać gdzie dokładnie trafiasz.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         }
       ]
     },
     {
       "id": "100019",
       "name": "Władca Cierpienia",
-      "desc": "Rozwijając swoją kontrolę nad bólem jesteś w stanie walczyć w sytuacjach, gdy inni stracili by już przytomność. Dodatkowo pomaga ci to w kontrolowaniu swojej broni gdy otrzymasz obrażenai w walce.\n\nZyskujesz poziom wprawy w używaniu krótkich broni drzewcowych.\n\nDodatkowo zyskujesz atrybut „Władca Cierpienia”:\n\nWładca Cierpienia:\nGdy łączna ilość posiadanych przez twoją postać punktów obrażeń staje się równa lub większa od twojej wytrzymałości zamiast natychmiastowego stracenia przytomności możesz walczyć dalej. W takiej sytuacji w momencie zadeklarowania chęci skorzystania z tego atrybutu i na początku każdej twojej tury tracisz Punkty Energii w ilości równej Łącznej Ilości Obrażeń – Wytrzymałość + 1. W momencie, w którym ilość twoich Punktów Energii osiągnie 0 tracisz ptzytomność i zyskujesz jeden punkt zaleczonych krytycznych obrażeń wewnętrznych, będących skutkiem tak wycieńczającego manewru.",
+      "desc": "Rozwijając swoją kontrolę nad bólem jesteś w stanie walczyć w sytuacjach, gdy inni stracili by już przytomność. Dodatkowo pomaga ci to w kontrolowaniu swojej broni gdy otrzymasz obrażenai w walce.\n\nZyskujesz poziom wprawy w używaniu krótkich broni drzewcowych.\n\nDodatkowo zyskujesz atrybut „Władca Cierpienia” lub poziom doświadczenia w umiejętności „Wigor”:\n\nWładca Cierpienia (T. Wigor):\nGdy łączna ilość posiadanych przez twoją postać punktów obrażeń staje się równa lub większa od twojej wytrzymałości zamiast natychmiastowego stracenia przytomności możesz walczyć dalej. W takiej sytuacji w momencie zadeklarowania chęci skorzystania z tego atrybutu i na początku każdej twojej tury tracisz Punkty Energii w ilości równej Łącznej Ilości Obrażeń – Wytrzymałość + 1. W momencie, w którym ilość twoich Punktów Energii osiągnie 0 tracisz ptzytomność i zyskujesz jeden punkt zaleczonych krytycznych obrażeń wewnętrznych, będących skutkiem tak wycieńczającego manewru.",
       "hoverText": "",
       "fi": 78,
       "theta": 37,
@@ -1442,14 +1460,16 @@
           "type": "attribute",
           "key": "Władca Cierpienia",
           "description": "Gdy łączna ilość posiadanych przez twoją postać punktów obrażeń staje się równa lub większa od twojej wytrzymałości zamiast natychmiastowego stracenia przytomności możesz walczyć dalej. W takiej sytuacji w momencie zadeklarowania chęci skorzystania z tego atrybutu i na początku każdej twojej tury tracisz Punkty Energii w ilości równej Łącznej Ilości Obrażeń – Wytrzymałość + 1. W momencie, w którym ilość twoich Punktów Energii osiągnie 0 tracisz ptzytomność i zyskujesz jeden punkt zaleczonych krytycznych obrażeń wewnętrznych, będących skutkiem tak wycieńczającego manewru.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "wigor"
         }
       ]
     },
     {
       "id": "100020",
       "name": "Adept Dam-hu",
-      "desc": "Opanowywujesz sztukę przekierowywania ataków własnymi rękoma i zwiększasz swoje zrozumienie sztuki walki nieuzbrojonej.\n\nZyskujesz jeden poziom wprawy w atakach wykonywanych bez broni oraz w używaniu Tarcz.\n\nZdobywasz atrybut:\n\nAdept Dam‒hu:\nUczysz się bezpiecznie przekierowywać ataki własnymi dłońmi. Każda z twoich dłoni zyskuje +3 bonusu do odbicia i +1 bonusu do blokowania.\nDodatkowo wykonywane przez ciebie ataki bez broni zadają 1d6 obrażeń obuchowych.",
+      "desc": "Opanowywujesz sztukę przekierowywania ataków własnymi rękoma i zwiększasz swoje zrozumienie sztuki walki nieuzbrojonej.\n\nZyskujesz jeden poziom wprawy w atakach wykonywanych bez broni oraz w używaniu Tarcz.\n\nZdobywasz atrybut „Adept Dam‒hu” lub jeden poziom doświadczenia w umiejętności „Czas Reakcji”:\n\nAdept Dam‒hu (T. Czas Reakcji):\nUczysz się bezpiecznie przekierowywać ataki własnymi dłońmi. Każda z twoich dłoni zyskuje +3 bonusu do odbicia i +1 bonusu do blokowania.\nDodatkowo wykonywane przez ciebie ataki bez broni zadają 1d6 obrażeń obuchowych.",
       "hoverText": "",
       "fi": 90,
       "theta": 34,
@@ -1469,7 +1489,9 @@
           "type": "attribute",
           "key": "Adept Dam‒hu",
           "description": "Uczysz się bezpiecznie przekierowywać ataki własnymi dłońmi. Każda z twoich dłoni zyskuje +3 bonusu do odbicia i +1 bonusu do blokowania.\nDodatkowo wykonywane przez ciebie ataki bez broni zadają 1d6 obrażeń obuchowych.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "czasReakcji"
         },
         {
           "type": "proficiency",
@@ -1481,7 +1503,7 @@
     {
       "id": "100021",
       "name": "Sztuka Dobrego Przygotowania",
-      "desc": "Dobrze zaplanowana obrona zaczyna się daleko przed walką i składa się z ćwiczeń ciała, umysłu i ducha.\n\nZyskujesz poziom wprawy w atakach bez broni.\n\nZyskujesz dwa poziomy improwizacji w dowolnych umiejętnościach.\n\nDodatkowo zyskujesz atrybut „Przygotowanie do Walki”:\n\nPrzygotowanie do Walki:\nNigdy nie tracisz czujności. Jeżeli dołączasz do walki jako istota zaskoczona otrzymujesz Punkty Akcji w momencie rozstrzygnięcia kolejności swojej tury.",
+      "desc": "Dobrze zaplanowana obrona zaczyna się daleko przed walką i składa się z ćwiczeń ciała, umysłu i ducha.\n\nZyskujesz poziom wprawy w atakach bez broni.\n\nZyskujesz dwa poziomy improwizacji w dowolnych umiejętnościach.\n\nDodatkowo zyskujesz atrybut „Przygotowanie do Walki” lub jeden poziom doświadczenia w umiejętności „Spostrzegawczość”:\n\nPrzygotowanie do Walki (T. Spostrzegawczość):\nNigdy nie tracisz czujności. Jeżeli dołączasz do walki jako istota zaskoczona otrzymujesz Punkty Akcji w momencie rozstrzygnięcia kolejności swojej tury.",
       "hoverText": "",
       "fi": 90,
       "theta": 38,
@@ -1506,14 +1528,16 @@
           "type": "attribute",
           "key": "Przygotowanie do Walki",
           "description": "Nigdy nie tracisz czujności. Jeżeli dołączasz do walki jako istota zaskoczona otrzymujesz Punkty Akcji w momencie rozstrzygnięcia kolejności swojej tury.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "spostrzegawczosc"
         }
       ]
     },
     {
       "id": "100023",
       "name": "Oszałamiające Uderzenie",
-      "desc": "Czasami najlepszą obroną jest atak, w szczególności jeżeli spowoduje on, iż nie staniesz się celem kolejnego ataku.\n\nZyskujesz poziom wprawy w atakach  bez broni oraz w używaniu tarcz.\n\nZyskujesz Atrybut:\n\nOszałamiające uderzenie:\nGdy wykonujesz akcję ataku bez wykorzystania broni, możesz zużyć 5 Punktów Energii i zadeklarować wykonanie Oszałamiającego Uderzenia. Jeżeli zadasz obrażenia atakiem przeciwnik traci wszystkie posiadane Punkt Akcji teraz oraz następnym razem, gdy jego liczba Punktów Akcji się zwiększy.",
+      "desc": "Czasami najlepszą obroną jest atak, w szczególności jeżeli spowoduje on, iż nie staniesz się celem kolejnego ataku.\n\nZyskujesz poziom wprawy w atakach  bez broni oraz w używaniu tarcz.\n\nZyskujesz Atrybut „Oszałamiające uderzenie” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nOszałamiające uderzenie (T. Zręczność):\nGdy wykonujesz akcję ataku bez wykorzystania broni, możesz zużyć 5 Punktów Energii i zadeklarować wykonanie Oszałamiającego Uderzenia. Jeżeli zadasz obrażenia atakiem przeciwnik traci wszystkie posiadane Punkt Akcji teraz oraz następnym razem, gdy jego liczba Punktów Akcji się zwiększy.",
       "hoverText": "",
       "fi": 92,
       "theta": 35.5,
@@ -1538,14 +1562,16 @@
           "type": "attribute",
           "key": "Oszałamiające uderzenie",
           "description": "Gdy wykonujesz akcję ataku bez wykorzystania broni, możesz zużyć 5 Punktów Energii i zadeklarować wykonanie Oszałamiającego Uderzenia. Jeżeli zadasz obrażenia atakiem przeciwnik traci wszystkie posiadane Punkt Akcji teraz oraz następnym razem, gdy jego liczba Punktów Akcji się zwiększy.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         }
       ]
     },
     {
       "id": "100024",
       "name": "Sztuka Obrony",
-      "desc": "Jak mówi starożytne powiedzenie: najlepszą obroną jest... yyy... ...obrona.\n\nZyskujesz poziom wprawy w używaniu tarcz.\n\nZyskujesz atrybut: „Tarczownik”\n\nTarczownik:\nGdy użyawsz tarcz jako broni podczas wykonywania ataku zwiększ zadawane obrażenia o 1d4 obrażeń obuchowych.\n\nDodatkowo gdy wykonujesz atak tarczą możesz wybrać, w którą część ciała próbujesz trafić atakiem zamiast wybierać jej losowo.",
+      "desc": "Jak mówi starożytne powiedzenie: najlepszą obroną jest... yyy... ...obrona.\n\nZyskujesz poziom wprawy w używaniu tarcz.\n\nZyskujesz atrybut: „Tarczownik” lub jeden poziom doświadczenia w umiejętności „Siła”:\n\nTarczownik (T. Siła):\nGdy użyawsz tarcz jako broni podczas wykonywania ataku zwiększ zadawane obrażenia o 1d4 obrażeń obuchowych.\n\nDodatkowo gdy wykonujesz atak tarczą możesz wybrać, w którą część ciała próbujesz trafić atakiem zamiast wybierać jej losowo.",
       "hoverText": "",
       "fi": 91,
       "theta": 37,
@@ -1565,14 +1591,16 @@
           "type": "attribute",
           "key": "Tarczownik",
           "description": "Gdy użyawsz tarcz jako broni podczas wykonywania ataku zwiększ zadawane obrażenia o 1d4 obrażeń obuchowych.\n\nDodatkowo gdy wykonujesz atak tarczą możesz wybrać, w którą część ciała próbujesz trafić atakiem zamiast wybierać jej losowo.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "sila"
         }
       ]
     },
     {
       "id": "100025",
       "name": "Szutka Nietykalności",
-      "desc": "Jeżeli przeciwnik nie jest cię w stanie trafić wygrasz każdą walkę.\n\nZyskujesz poziom wprawy w używaniu tarcz,\n\nDodatkowo zyskujesz atrybut: „Nie do trafienia”\n\nNie do trafienia:\nMożesz wykorzystywać Punkty Enegrii zamiast Punktów Akcji do wykonywania akcji Uniku, Kontry, Blokowania i Odbicia ataku. Gdy wykorzystujesz Punkty Energii w ten sposób, nie bierzesz pod uwagę wzrostu kosztu akcji z racji na wielokrotne jej użycie.",
+      "desc": "Jeżeli przeciwnik nie jest cię w stanie trafić wygrasz każdą walkę.\n\nZyskujesz poziom wprawy w używaniu tarcz,\n\nDodatkowo zyskujesz atrybut: „Nie do trafienia” lub poziom doświadczenia w umiejętności „Czas Reakcji”:\n\nNie do trafienia (T. Czas Reakcji):\nMożesz wykorzystywać Punkty Enegrii zamiast Punktów Akcji do wykonywania akcji Uniku, Kontry, Blokowania i Odbicia ataku. Gdy wykorzystujesz Punkty Energii w ten sposób, nie bierzesz pod uwagę wzrostu kosztu akcji z racji na wielokrotne jej użycie.",
       "hoverText": "",
       "fi": 89,
       "theta": 37.50000000000001,
@@ -1592,14 +1620,16 @@
           "type": "attribute",
           "key": "Nie do trafienia",
           "description": "Możesz wykorzystywać Punkty Enegrii zamiast Punktów Akcji do wykonywania akcji Uniku, Kontry, Blokowania i Odbicia ataku. Gdy wykorzystujesz Punkty Energii w ten sposób, nie bierzesz pod uwagę wzrostu kosztu akcji z racji na wielokrotne jej użycie.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "czasReakcji"
         }
       ]
     },
     {
       "id": "100026",
       "name": "Sztuka Repozycjonowania",
-      "desc": "Nie każde wycofanie się musi oznaczać ucieczkę. Czasami najlepszą obroną jest wybranie innej walki.\n\nZyskujesz poziom wprawy w atakach bez broni.\n\nZyskujesz trzy poziomy szybkości.\n\nZyskujesz atrybut „Szybkość Mnicha”:\n\nSzybkość Mnicha:\nUczysz się technik używania energii do przyspieszania własnych ruchów. Możesz wydać jeden Punkt Energii by zwiększyć swoją szybkość o 1 na jedną minutę.",
+      "desc": "Nie każde wycofanie się musi oznaczać ucieczkę. Czasami najlepszą obroną jest wybranie innej walki.\n\nZyskujesz poziom wprawy w atakach bez broni.\n\nZyskujesz trzy poziomy szybkości.\n\nZyskujesz atrybut „Szybkość Mnicha” lub jeden poziom doświadczenia w umiejętności „Determinacja”:\n\nSzybkość Mnicha (T. Determinacja):\nUczysz się technik używania energii do przyspieszania własnych ruchów. Możesz wydać jeden Punkt Energii by zwiększyć swoją szybkość o 1 na jedną minutę.",
       "hoverText": "",
       "fi": 87.99999999999999,
       "theta": 36,
@@ -1624,7 +1654,9 @@
           "type": "attribute",
           "key": "Szybkość Mnicha",
           "description": "Uczysz się technik używania energii do przyspieszania własnych ruchów. Możesz wydać jeden Punkt Energii by zwiększyć swoją szybkość o 1 na jedną minutę.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "determinacja"
         }
       ]
     },
@@ -1665,7 +1697,7 @@
     {
       "id": "103",
       "name": "Postawa Defensywna",
-      "desc": "Blokowanie ciosów przeciwników i umiejętność sprawnego kontratakowania jest kluczowym elementem walki mieczem.\n\nZyskujesz atrybut „Postawa Defensywna”:\n\nPostawa Defensywna:\nZużywając jeden Punkt Akcji możesz przybrać Postawę Defensywną. W Postawie Defensywnej:\nAkcja Blokowania i Akcja Kontrakcji zużywa o 1 Punkt Akcji mniej.\nZyskujesz bonus do blokowania równy poziomowi wprawy w jednej trzymanej broni (wybierasz przy każdej akcji blokowania).\nTwoja szybkość spada o 2.\n\nNa końcu każdej swojej tury tracisz 1 Punkt Energii.\nJeżeli ilosć twoich Punktów Energii osiągnie 0 wychodzisz z Postawy Defensywnej.\nMożesz wyjść z Postawy Defensywnej w dowolnym momencie.\n\nBez atrybutu Zaawansowane Postawy Bojowe możesz być tylko w jednej postawie jednocześnie!",
+      "desc": "Blokowanie ciosów przeciwników i umiejętność sprawnego kontratakowania jest kluczowym elementem walki mieczem.\n\nZyskujesz atrybut „Postawa Defensywna” lub zyskujesz poziom doświadczenia w umiejętności „Czas Reakcji”:\n\nPostawa Defensywna (T. Czas Reakcji):\nZużywając jeden Punkt Akcji możesz przybrać Postawę Defensywną. W Postawie Defensywnej:\nAkcja Blokowania i Akcja Kontrakcji zużywa o 1 Punkt Akcji mniej.\nZyskujesz bonus do blokowania równy poziomowi wprawy w jednej trzymanej broni (wybierasz przy każdej akcji blokowania).\nTwoja szybkość spada o 2.\n\nNa końcu każdej swojej tury tracisz 1 Punkt Energii.\nJeżeli ilosć twoich Punktów Energii osiągnie 0 wychodzisz z Postawy Defensywnej.\nMożesz wyjść z Postawy Defensywnej w dowolnym momencie.\n\nBez atrybutu Zaawansowane Postawy Bojowe możesz być tylko w jednej postawie jednocześnie!",
       "hoverText": "",
       "fi": 59.99999999999999,
       "theta": 32,
@@ -1680,14 +1712,16 @@
           "type": "attribute",
           "key": "Postawa Defensywna",
           "description": "Zużywając jeden Punkt Akcji możesz przybrać Postawę Defensywną. W Postawie Defensywnej:\nAkcja Blokowania i Akcja Kontrakcji zużywa o 1 Punkt Akcji mniej.\nZyskujesz bonus do blokowania równy poziomowi wprawy w jednej trzymanej broni (wybierasz przy każdej akcji blokowania).\nTwoja szybkość spada o 2.\n\nNa końcu każdej swojej tury tracisz 1 Punkt Energii.\nJeżeli ilosć twoich Punktów Energii osiągnie 0 wychodzisz z Postawy Defensywnej.\nMożesz wyjść z Postawy Defensywnej w dowolnym momencie.\n\nBez atrybutu Zaawansowane Postawy Bojowe możesz być tylko w jednej postawie jednocześnie!",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "czasReakcji"
         }
       ]
     },
     {
       "id": "104",
       "name": "Postawa Ofensywna",
-      "desc": "Najlepszą obroną jest atak, a jeszcze lepszą obroną jest szybko i sprawnie wykonany atak.\n\nZyskujesz atrybut „Postawa Ofensywna”:\n\nPostawa Ofensywna:\nZużywając jeden Punkt Akcji możesz przybrać Postawę Ofensywną. W Postawie Ofensywnej:\nAkcja Blokowania i Akcja Kontrakcji zużywa o 1 Punkt Akcji więcej.\nZyskujesz bonus do obrażeń równy poziomowi wprawy w jednej trzymanej broni (wybierasz przy każdej akcji ataku).\nTwoja szybkość wzrasta o 2.\n\nNa końcu każdej swojej tury tracisz 1 Punkt Energii.\nJeżeli ilosć twoich Punktów Energii osiągnie 0 wychodzisz z Postawy Ofensywnej.\nMożesz wyjść z Postawy Ofensywnej w dowolnym momencie.",
+      "desc": "Najlepszą obroną jest atak, a jeszcze lepszą obroną jest szybko i sprawnie wykonany atak.\n\nZyskujesz atrybut „Postawa Ofensywna” lub zyskujesz poziom doświadczenia w umiejętności „Siła”:\n\nPostawa Ofensywna (T. Siła):\nZużywając jeden Punkt Akcji możesz przybrać Postawę Ofensywną. W Postawie Ofensywnej:\nAkcja Blokowania i Akcja Kontrakcji zużywa o 1 Punkt Akcji więcej.\nZyskujesz bonus do obrażeń równy poziomowi wprawy w jednej trzymanej broni (wybierasz przy każdej akcji ataku).\nTwoja szybkość wzrasta o 2.\n\nNa końcu każdej swojej tury tracisz 1 Punkt Energii.\nJeżeli ilosć twoich Punktów Energii osiągnie 0 wychodzisz z Postawy Ofensywnej.\nMożesz wyjść z Postawy Ofensywnej w dowolnym momencie.",
       "hoverText": "",
       "fi": 59.99999999999999,
       "theta": 36,
@@ -1702,14 +1736,16 @@
           "type": "attribute",
           "key": "Postawa Ofensywna",
           "description": "Zużywając jeden Punkt Akcji możesz przybrać Postawę Ofensywną. W Postawie Ofensywnej:\nAkcja Blokowania i Akcja Kontrakcji zużywa o 1 Punkt Akcji więcej.\nZyskujesz bonus do obrażeń równy poziomowi wprawy w jednej trzymanej broni (wybierasz przy każdej akcji ataku).\nTwoja szybkość wzrasta o 2.\n\nNa końcu każdej swojej tury tracisz 1 Punkt Energii.\nJeżeli ilosć twoich Punktów Energii osiągnie 0 wychodzisz z Postawy Ofensywnej.\nMożesz wyjść z Postawy Ofensywnej w dowolnym momencie.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "sila"
         }
       ]
     },
     {
       "id": "106",
       "name": "Trening Walki Mieczem",
-      "desc": "Przykładając się do regularnych treningów udało Ci się pogłębić swoją wiedzę o walce mieczem. Treningi pozwoliły Ci także rozwinąć się fizycznie.\n\nZyskujesz poziom wprawy w walce mieczami oraz poziom doświadczenia w umiejętnościach: Siła i Zręczność.\n\nDodatkowo zyskujesz atrybut „Treningi walki”:\n\nTreningi Walki:\nPo każdym pełnym odpoczynku możesz otrzymać tymczasowy bonus równy jednemu poziomowi improwizacji w umiejętności siła, zręczność, czas reakcji lub dowolnej jednej wprawie w typie broni lub ataku bez broni. Bonus ten znika po 25 godzinach oraz po zakończneiu kolejnego pełnego odpoczynku.",
+      "desc": "Przykładając się do regularnych treningów udało Ci się pogłębić swoją wiedzę o walce mieczem. Treningi pozwoliły Ci także rozwinąć się fizycznie.\n\nZyskujesz poziom wprawy w walce mieczami oraz poziom doświadczenia w umiejętnościach: Siła i Zręczność.\n\nDodatkowo zyskujesz atrybut „Treningi walki” lub otrzymujesz poziom doświadczenia w umiejętności „Zręczność”:\n\nTreningi Walki (T. Zręczności):\nPo każdym pełnym odpoczynku możesz otrzymać tymczasowy bonus równy jednemu poziomowi improwizacji w umiejętności siła, zręczność, czas reakcji lub dowolnej jednej wprawie w typie broni lub ataku bez broni. Bonus ten znika po 25 godzinach oraz po zakończneiu kolejnego pełnego odpoczynku.",
       "hoverText": "",
       "fi": 56,
       "theta": 33,
@@ -1739,14 +1775,16 @@
           "type": "attribute",
           "key": "Treningi Walki",
           "description": "Po każdym pełnym odpoczynku możesz otrzymać tymczasowy bonus równy jednemu poziomowi improwizacji w umiejętności siła, zręczność, czas reakcji lub dowolnej jednej wprawie w typie broni lub ataku bez broni. Bonus ten znika po 25 godzinach oraz po zakończneiu kolejnego pełnego odpoczynku.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         }
       ]
     },
     {
       "id": "116",
       "name": "Postawa Mnicha",
-      "desc": "Uczysz się postawy mnicha opierającej się na przemiennemu stosowaniu „medytacji” w środku bitwy oraz druzgocących faz szybiej aktywności.\n\nZyskujesz poziom wprawy w walce mieczem.\n\nZyskujesz atrybut „Postawa Mnicha”:\n\nPostawa Mnicha:\nZużywając jeden Punkt Akcji możesz przybrać Postawę Mnicha. W Postawie Mnicha:\nTracisz 1 Punkt Energii gdy przybierasz Postawę Mnicha i na początku każdej następnej tury, do momentu wyjścia z Postawy Mnicha.\n\nNa początku każdej tury, po zyskaniu punktów akcji na początku tury zyskujesz ilość Punktów Akcji równą ilości Punktów Akcji, które Twoja postać posiadała przed otrzymaniem Punktów Akcji w tej turze.\n\nJeżeli zyskanie Punktów Akcji spowodowałoby, że masz więcej Punktów Akcji niż dwukrotność Twojej Biegłości, ilość twoich Punktów Akcji jest równa dwukrotności Twojej bystrości.",
+      "desc": "Uczysz się postawy mnicha opierającej się na przemiennemu stosowaniu „medytacji” w środku bitwy oraz druzgocących faz szybiej aktywności.\n\nZyskujesz poziom wprawy w walce mieczem.\n\nZyskujesz atrybut „Postawa Mnicha” lub zyskujesz poziom doświadczenia w umiejętności „Zręczność”:\n\nPostawa Mnicha (T. Zręczność):\nZużywając jeden Punkt Akcji możesz przybrać Postawę Mnicha. W Postawie Mnicha:\nTracisz 1 Punkt Energii gdy przybierasz Postawę Mnicha i na początku każdej następnej tury, do momentu wyjścia z Postawy Mnicha.\n\nNa początku każdej tury, po zyskaniu punktów akcji na początku tury zyskujesz ilość Punktów Akcji równą ilości Punktów Akcji, które Twoja postać posiadała przed otrzymaniem Punktów Akcji w tej turze.\n\nJeżeli zyskanie Punktów Akcji spowodowałoby, że masz więcej Punktów Akcji niż dwukrotność Twojej Biegłości, ilość twoich Punktów Akcji jest równa dwukrotności Twojej bystrości.",
       "hoverText": "",
       "fi": 59.99999999999999,
       "theta": 34,
@@ -1766,14 +1804,16 @@
           "type": "attribute",
           "key": "Postawa Mnicha",
           "description": "Zużywając jeden Punkt Akcji możesz przybrać Postawę Mnicha. W Postawie Mnicha:\nTracisz 1 Punkt Energii gdy przybierasz Postawę Mnicha i na początku każdej następnej tury, do momentu wyjścia z Postawy Mnicha.\n\nNa początku każdej tury, po zyskaniu punktów akcji na początku tury zyskujesz ilość Punktów Akcji równą ilości Punktów Akcji, które Twoja postać posiadała przed otrzymaniem Punktów Akcji w tej turze.\n\nJeżeli zyskanie Punktów Akcji spowodowałoby, że masz więcej Punktów Akcji niż dwukrotność Twojej Biegłości, ilość twoich Punktów Akcji jest równa dwukrotności Twojej bystrości.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         }
       ]
     },
     {
       "id": "117",
       "name": "Zaawansowane Postawy Bojowe",
-      "desc": "Uczysz się łączyć różne postawy bojowe, tak, aby móc operować w kilku postawach jednocześnie.\n\nZyskujesz poziom wprawy w używaniu mieczy.\n\nCo więcej, zyskujesz atrybut „Eksperymentalne Postawy Bojowe”:\n\nEksperymentalne Postawy Bojowe:\nMożesz być w kilku postawach bojowych jednocześnie. Będąc w kilku postawach otrzymujesz wszystkie korzyści postaw bojowych, lecz każda z nich wykorzystuje o jeden Punkt Energii więcej przy obraniu postawy i za każdym razem gdy utrzymanie postawy wymaga od ciebie wydania Punktu Energii.",
+      "desc": "Uczysz się łączyć różne postawy bojowe, tak, aby móc operować w kilku postawach jednocześnie.\n\nZyskujesz poziom wprawy w używaniu mieczy.\n\nCo więcej, zyskujesz atrybut „Eksperymentalne Postawy Bojowe” lub zyskujesz poziom doświadczenia w umiejętności „Siła”:\n\nEksperymentalne Postawy Bojowe (T. Siła):\nMożesz być w kilku postawach bojowych jednocześnie. Będąc w kilku postawach otrzymujesz wszystkie korzyści postaw bojowych, lecz każda z nich wykorzystuje o jeden Punkt Energii więcej przy obraniu postawy i za każdym razem gdy utrzymanie postawy wymaga od ciebie wydania Punktu Energii.",
       "hoverText": "",
       "fi": 64,
       "theta": 33,
@@ -1793,14 +1833,16 @@
           "type": "attribute",
           "key": "Eksperymentalne Postawy Bojowe",
           "description": "Możesz być w kilku postawach bojowych jednocześnie. Będąc w kilku postawach otrzymujesz wszystkie korzyści postaw bojowych, lecz każda z nich wykorzystuje o jeden Punkt Energii więcej przy obraniu postawy i za każdym razem gdy utrzymanie postawy wymaga od ciebie wydania Punktu Energii.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "sila"
         }
       ]
     },
     {
       "id": "120",
       "name": "Sztuczka Łotra",
-      "desc": "Uczysz się odwracać uwagę swoich przeciwników w trakcie walki.  \n\nZyskujesz poziom wprawy w sztyletach.\n\nZyskujesz także poziom improwiazcji w umiejętności czas reakcji.\n\nDodatkowo, zyskujesz atrybut „Sztuczka Łotra”:\n\nSztuczka Łotra:\nJako reakcję na bycie zaatakowanym możesz wydać jeden punkt akcji i jeden punkt energii, żeby wykonać zaskakująco gwałtowny ruch zmylający swojego przeciwnika, połączony z szybkim atakiem.\n\nRozstrzygnij konkurs swojego czasu reakcji przeciwko celności ataku, w którym broniący ma przewagę:\nW przypadku krytycznego sukcesu atak nie może trafić i przeciwnik zyskuje poziom wytrącenia z równowagi.\nW przypadku sukcesu atak nie może trafić.\nW przypadku porażki atak może trafić (choć możesz nadal wykonać akcje uniku, kontry, blokowania czy odbicia).\nW przypadku krytycznej porażki atak trafia.",
+      "desc": "Uczysz się odwracać uwagę swoich przeciwników w trakcie walki.  \n\nZyskujesz poziom wprawy w sztyletach.\n\nZyskujesz także poziom improwiazcji w umiejętności czas reakcji.\n\nDodatkowo, zyskujesz atrybut „Sztuczka Łotra” lub zyskujesz jeden poziom doświadczenia w umiejętności „Czas Reakcji”:\n\nSztuczka Łotra (T. Czas Reakcji):\nJako reakcję na bycie zaatakowanym możesz wydać jeden punkt akcji i jeden punkt energii, żeby wykonać zaskakująco gwałtowny ruch zmylający swojego przeciwnika, połączony z szybkim atakiem.\n\nRozstrzygnij konkurs swojego czasu reakcji przeciwko celności ataku, w którym broniący ma przewagę:\nW przypadku krytycznego sukcesu atak nie może trafić i przeciwnik zyskuje poziom wytrącenia z równowagi.\nW przypadku sukcesu atak nie może trafić.\nW przypadku porażki atak może trafić (choć możesz nadal wykonać akcje uniku, kontry, blokowania czy odbicia).\nW przypadku krytycznej porażki atak trafia.",
       "hoverText": "",
       "fi": 29.999999999999996,
       "theta": 31,
@@ -1825,14 +1867,16 @@
           "type": "attribute",
           "key": "Sztuczka Łotra",
           "description": "Jako reakcję na bycie zaatakowanym możesz wydać jeden punkt akcji i jeden punkt energii, żeby wykonać zaskakująco gwałtowny ruch zmylający swojego przeciwnika, połączony z szybkim atakiem.\n\nRozstrzygnij konkurs swojego czasu reakcji przeciwko celności ataku, w którym broniący ma przewagę:\nW przypadku krytycznego sukcesu atak nie może trafić i przeciwnik zyskuje poziom wytrącenia z równowagi.\nW przypadku sukcesu atak nie może trafić.\nW przypadku porażki atak może trafić (choć możesz nadal wykonać akcje uniku, kontry, blokowania czy odbicia).\nW przypadku krytycznej porażki atak trafia.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "czasReakcji"
         }
       ]
     },
     {
       "id": "121",
       "name": "Szarogrzywie Oko",
-      "desc": "Dzięki intensywnym ćwiczeniom jesteś w stanie o wiele łatwiej spostrzec słabe punkty obrony przeciwnika.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności Spostrzegawczość.\n\nDodatkowo zyskujesz atrybut „Szarogrzywie Oko”:\n\nSzarogrzywie oko:\nGdy deklarujesz atak, możesz wykorzystać 3 Punkty Energii, by zamienić ewentualne celne trafienie, będące skutkiem tego ataku w krytycznie celne trafienie.",
+      "desc": "Dzięki intensywnym ćwiczeniom jesteś w stanie o wiele łatwiej spostrzec słabe punkty obrony przeciwnika.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności Spostrzegawczość.\n\nDodatkowo zyskujesz atrybut „Szarogrzywie Oko” lub jeden poziom doświadczenia w umiejętności „Spostrzegawczość”:\n\nSzarogrzywie oko (T. Spostrzegawczość):\nGdy deklarujesz atak, możesz wykorzystać 3 Punkty Energii, by zamienić ewentualne celne trafienie, będące skutkiem tego ataku w krytycznie celne trafienie.",
       "hoverText": "",
       "fi": 31.5,
       "theta": 33,
@@ -1847,7 +1891,9 @@
           "type": "attribute",
           "key": "Szarogrzywie Oko",
           "description": "Gdy deklarujesz atak, możesz wykorzystać 3 Punkty Energii, by zamienić ewentualne celne trafienie, będące skutkiem tego ataku w krytycznie celne trafienie.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "spostrzegawczosc"
         },
         {
           "type": "skillExperience",
@@ -1864,9 +1910,9 @@
     {
       "id": "122",
       "name": "Siódmy Zmysł",
-      "desc": "Pakując się w kolejne tarapaty zaczynasz mieć pojęcie kiedy coś zaczyna iść nie tak.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności instynkt oraz poziom improwizacji w umiejętności czas reakcji.\n\nCo więcej zyskujesz atrybut: „Szybka Odskocznia”:\n\nSzybka Odskocznia:\nMożesz raz wykonać akcję uniku nie zużywając Punktów Akcji. Odzyskujesz możliwość wykorzystania tej umiejętności na początku następnej twojej tury.",
+      "desc": "Pakując się w kolejne tarapaty zaczynasz mieć pojęcie kiedy coś zaczyna iść nie tak.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności instynkt oraz poziom improwizacji w umiejętności czas reakcji.\n\nCo więcej zyskujesz atrybut: „Szybka Odskocznia” lub jeden poziom doświadczenia w umiejętności „Czas Reakcji”:\n\nSzybka Odskocznia (T. Czas Reakcji):\nMożesz raz wykonać akcję uniku nie zużywając Punktów Akcji. Odzyskujesz możliwość wykorzystania tej umiejętności na początku następnej twojej tury.",
       "hoverText": "",
-      "fi": 28.500000000000007,
+      "fi": 28.5,
       "theta": 33,
       "requires": [
         "123"
@@ -1894,14 +1940,16 @@
           "type": "attribute",
           "key": "Szybka Odskocznia",
           "description": "Możesz raz wykonać akcję uniku nie zużywając Punktów Akcji. Odzyskujesz możliwość wykorzystania tej umiejętności na początku następnej twojej tury.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "czasReakcji"
         }
       ]
     },
     {
       "id": "123",
       "name": "Sztuczka Uciekania",
-      "desc": "Pogłębiasz niezwykle honorową sztukę uciekania gdy coś pójdzie nie tak.\n\nZyskujesz poziom wprawy w używaniu sztyletów.\n\nDodatkowo zyskujesz poziom doświadczenia w umiejętności zręczność i twoja szybkość zwiększa się o 1.\n\nCo więcej, zyskujesz atrybut „Taktyczny Odwrót”:\n\nTaktyczny Odwrót:\nJako reakcja na zakończenie akcji, w której poniosłeś porażkę lub krytyczną porażkę w dowolnym teście lub konkursie możesz wydać dwa punkty energii by wykonać darmową akcję ruchu, lub poruszyć się liczbę jednostek nie przekraczającą twojej szybkości.\n\n",
+      "desc": "Pogłębiasz niezwykle honorową sztukę uciekania gdy coś pójdzie nie tak.\n\nZyskujesz poziom wprawy w używaniu sztyletów.\n\nDodatkowo zyskujesz poziom doświadczenia w umiejętności zręczność i twoja szybkość zwiększa się o 1.\n\nCo więcej, zyskujesz atrybut „Taktyczny Odwrót” lub zyskujesz poziom doświadczenia w umiejętności „Siła”:\n\nTaktyczny Odwrót (T. Siła):\nJako reakcja na zakończenie akcji, w której poniosłeś porażkę lub krytyczną porażkę w dowolnym teście lub konkursie możesz wydać dwa punkty energii by wykonać darmową akcję ruchu, lub poruszyć się liczbę jednostek nie przekraczającą twojej szybkości.\n\n",
       "hoverText": "",
       "fi": 29.999999999999996,
       "theta": 34,
@@ -1926,7 +1974,9 @@
           "type": "attribute",
           "key": "Taktyczny Odwrót",
           "description": "Jako reakcja na zakończenie akcji, w której poniosłeś porażkę lub krytyczną porażkę w dowolnym teście lub konkursie możesz wydać dwa punkty energii by wykonać darmową akcję ruchu, lub poruszyć się liczbę jednostek nie przekraczającą twojej szybkości.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "sila"
         },
         {
           "type": "proficiency",
@@ -1938,7 +1988,7 @@
     {
       "id": "124",
       "name": "Sztuczka Wiwerny",
-      "desc": "Na wzór wiwern uczysz się skupiać w niemalże nadnaturalny sposób, co umożliwia ci niezwykle dokładne trafianie celów.\n\nDodatkowo zwiększasz swój poziom wprawy w sztyletach o 1.\n\nZyskujesz atrybut „Celność Wiwerny”:\n\nCelność Wiwerny:\nPrzed wykonaniem rzutu na celność ataku możesz wydać do pięciu punktów energii. Za każdy wydany punkt energii zwiększ podstawową celność wykorzystywanego trybu ataku o 1.\n\nDodatkowo, gdy wykonujesz atak sztyletem zamiast losować, w którą część ciała trafisz możesz wybrać część ciała, w którą trafisz.\n",
+      "desc": "Na wzór wiwern uczysz się skupiać w niemalże nadnaturalny sposób, co umożliwia ci niezwykle dokładne trafianie celów.\n\nDodatkowo zwiększasz swój poziom wprawy w sztyletach o 1.\n\nZyskujesz atrybut „Celność Wiwerny” lub zwiększasz swój poziom doświadczenia w umiejętności „Zręczność” o jeden:\n\nCelność Wiwerny (T. Zręczność):\nPrzed wykonaniem rzutu na celność ataku możesz wydać do pięciu punktów energii. Za każdy wydany punkt energii zwiększ podstawową celność wykorzystywanego trybu ataku o 1.\n\nDodatkowo, gdy wykonujesz atak sztyletem zamiast losować, w którą część ciała trafisz możesz wybrać część ciała, w którą trafisz.\n",
       "hoverText": "",
       "fi": 29.999999999999996,
       "theta": 35,
@@ -1958,14 +2008,16 @@
           "type": "attribute",
           "key": "Celność Wiwerny",
           "description": "Przed wykonaniem rzutu na celność ataku możesz wydać do pięciu punktów energii. Za każdy wydany punkt energii zwiększ podstawową celność wykorzystywanego trybu ataku o 1.\n\nDodatkowo, gdy wykonujesz atak sztyletem zamiast losować, w którą część ciała trafisz możesz wybrać część ciała, w którą trafisz.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         }
       ]
     },
     {
       "id": "125",
       "name": "Sposób na Siłę",
-      "desc": "Ciągłe używanie ciężkich broni to świetny sposób na zakwasy, a co za tym idzie trening siłowy.\n\nZyskujesz 2 poziomy doświadczenia i jeden poziom improwizacji w umiejętności siła.\n\nDodatkowo zyskujesz poziom wprawy w używaniu długich broni drzewcowych.\n\nCo więcej zyskujesz atrybut „Siłacz”:\n\nSiłacz:\nMożesz wyposażyć i efektywnie dzierżyć przedmioty, pomimo nie posaidania wymaganego poziomu siły.",
+      "desc": "Ciągłe używanie ciężkich broni to świetny sposób na zakwasy, a co za tym idzie trening siłowy.\n\nZyskujesz 2 poziomy doświadczenia i jeden poziom improwizacji w umiejętności siła.\n\nDodatkowo zyskujesz poziom wprawy w używaniu długich broni drzewcowych.\n\nCo więcej zyskujesz atrybut „Siłacz” lub jeden poziom doświadczenia w umiejętności „Siła”:\n\nSiłacz (T. Siła):\nMożesz wyposażyć i efektywnie dzierżyć przedmioty, pomimo nie posaidania wymaganego poziomu siły.",
       "hoverText": "",
       "fi": 45,
       "theta": 32,
@@ -1995,14 +2047,16 @@
           "type": "attribute",
           "key": "Siłacz",
           "description": "Możesz wyposażyć i efektywnie dzierżyć przedmioty, pomimo nie posaidania wymaganego poziomu siły.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "sila"
         }
       ]
     },
     {
       "id": "126",
       "name": "Sposób na Wprawę",
-      "desc": "Rygorystyczne ćwiczenia z odpowiednio oddaloną kukłą pozwalają Ci długich broni drzewcowych jako do wytrącania przeciwników z równowagi.\n\nZyskujesz poziom wprawy w używaniu długich broni drzewcocyh oraz atrybut „Hakier”:\n\nHakier:\nUżywając hakopodobnych obuchów długich broni drzewcowych, konkretniej Partyzany, Halabardy i Młota Wielkiego możesz wykonać akcję wzmocnioną Przewrócenia lub Rozbrojenia: możesz raz przerzucić kość używaną w teście wyznaczającym poziom trudności testu obronnego celu.",
+      "desc": "Rygorystyczne ćwiczenia z odpowiednio oddaloną kukłą pozwalają Ci długich broni drzewcowych jako do wytrącania przeciwników z równowagi.\n\nZyskujesz poziom wprawy w używaniu długich broni drzewcocyh oraz atrybut „Hakier” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nHakier (T. Zręczność):\nUżywając hakopodobnych obuchów długich broni drzewcowych, konkretniej Partyzany, Halabardy i Młota Wielkiego możesz wykonać akcję wzmocnioną Przewrócenia lub Rozbrojenia: możesz raz przerzucić kość używaną w teście wyznaczającym poziom trudności testu obronnego celu.",
       "hoverText": "",
       "fi": 45,
       "theta": 34,
@@ -2022,14 +2076,16 @@
           "type": "attribute",
           "key": "Hakier",
           "description": "Używając hakopodobnych obuchów długich broni drzewcowych, konkretniej Partyzany, Halabardy i Młota Wielkiego możesz wykonać akcję wzmocnioną Przewrócenia lub Rozbrojenia: możesz raz przerzucić kość używaną w teście wyznaczającym poziom trudności testu obronnego celu.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         }
       ]
     },
     {
       "id": "128",
       "name": "Sposób na Trafienie",
-      "desc": "Trafienie ruszających się istot kawałkiem metalu zatkniętym na kilkumetrowym drągu nie należy do najłatwiejszych. Ćwicząc się w tej sztuce zyskujesz:\n\nPoziom wprawy w długich broniach drzewcowych.\n\nJeden poziom doświadczenia w umiejętności zręczność.\n\nAtrybut „Bonk”:\n\nBonk:\nJeżeli atak wykonany wręcz nie trafi możesz zużyć jeden punk akcji i energii by wykonać szybki ruch bronią i zadać 1d4 − 1 obrażeń obuchowych.",
+      "desc": "Trafienie ruszających się istot kawałkiem metalu zatkniętym na kilkumetrowym drągu nie należy do najłatwiejszych. Ćwicząc się w tej sztuce zyskujesz:\n\nPoziom wprawy w długich broniach drzewcowych.\n\nJeden poziom doświadczenia w umiejętności zręczność.\n\nZyskujesz także atrybut „Bonk” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nBonk (T. Zręczność):\nJeżeli atak wykonany wręcz nie trafi możesz zużyć jeden punk akcji i energii by wykonać szybki ruch bronią i zadać 1d4 − 1 obrażeń obuchowych.",
       "hoverText": "",
       "fi": 45,
       "theta": 36,
@@ -2049,7 +2105,9 @@
           "type": "attribute",
           "key": "Bonk",
           "description": "Jeżeli atak wykonany wręcz nie trafi możesz zużyć jeden punk akcji i energii by wykonać szybki ruch bronią i zadać 1d4 − 1 obrażeń obuchowych.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         },
         {
           "type": "proficiency",
@@ -2061,7 +2119,7 @@
     {
       "id": "129",
       "name": "Sposób na Więcej Siły",
-      "desc": "Wskutek codziennych ćwiczeń z ciężką i niewyważoną bronią zyskujesz:\n\nDwa poziomy doświadczenia w umiejętności siła.\n\nAtrybut „Wielki Zamach”:\n\nWielki Zamach:\nPodczas deklaracji ataku możesz wydać jeden Punkt Akcji i jeden Punkt Energii by wykonać szeroki zamach. Jeżeli twój atak nie trafi w przeciwnika, możesz natychmiast po rozstrzygnięciu akcjia ataku powtórzyć atak na innym przeciwniku nie zużywając Punktów Akcji. Dodatkowo, jeżeli twój pierwszy atak trafi i zadasz obrażenia krytyczne, każda kość służąca do określania ilości zadawanych obrażeń, na której wypadła wartość niższa od średniej może zostać przerzucona, póki jej wartość jest niższa od średniej.",
+      "desc": "Wskutek codziennych ćwiczeń z ciężką i niewyważoną bronią zyskujesz:\n\nDwa poziomy doświadczenia w umiejętności siła.\n\nAtrybut „Wielki Zamach” lub jeden poziom doświadczenia w umiejętności „Siła”:\n\nWielki Zamach (T. Siła):\nPodczas deklaracji ataku możesz wydać jeden Punkt Akcji i jeden Punkt Energii by wykonać szeroki zamach. Jeżeli twój atak nie trafi w przeciwnika, możesz natychmiast po rozstrzygnięciu akcjia ataku powtórzyć atak na innym przeciwniku nie zużywając Punktów Akcji. Dodatkowo, jeżeli twój pierwszy atak trafi i zadasz obrażenia krytyczne, każda kość służąca do określania ilości zadawanych obrażeń, na której wypadła wartość niższa od średniej może zostać przerzucona, póki jej wartość jest niższa od średniej.",
       "hoverText": "",
       "fi": 45,
       "theta": 40,
@@ -2081,14 +2139,16 @@
           "type": "attribute",
           "key": "Wielki Zamach",
           "description": "Podczas deklaracji ataku możesz wydać jeden Punkt Akcji i jeden Punkt Energii by wykonać szeroki zamach. Jeżeli twój atak nie trafi w przeciwnika, możesz natychmiast po rozstrzygnięciu akcjia ataku powtórzyć atak na innym przeciwniku nie zużywając Punktów Akcji. Dodatkowo, jeżeli twój pierwszy atak trafi i zadasz obrażenia krytyczne, każda kość służąca do określania ilości zadawanych obrażeń, na której wypadła wartość niższa od średniej może zostać przerzucona, póki jej wartość jest niższa od średniej.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "sila"
         }
       ]
     },
     {
       "id": "130",
       "name": "Sposób na Zasięg",
-      "desc": "Czasami posiadając nawet długą broń nie dosięgniesz tych przeciwników, których chesz dosięgnąć. \n\nZyskujesz poziom wprawy w używaniu długich broni drzewcowych.\n\nDodatkowo zyskujesz atut „Ślamazarny Wypad”\n\nŚlamazarny Wypad:\nWykonujesz wypad, nawet, jeżeli twój styl walki i broń czynią to trudnym. Jeżeli w trakcie wykonywania ataku zadeklarujesz chęć skorzystania z tego atrybutu, twój maksymalny zasięg zwiękasz się o 1 na czas wykonywania ataku, a jego celność zmniejsza się o 1d4−1.",
+      "desc": "Czasami posiadając nawet długą broń nie dosięgniesz tych przeciwników, których chesz dosięgnąć. \n\nZyskujesz poziom wprawy w używaniu długich broni drzewcowych.\n\nDodatkowo zyskujesz atut „Ślamazarny Wypad” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nŚlamazarny Wypad (T. Zręczność):\nWykonujesz wypad, nawet, jeżeli twój styl walki i broń czynią to trudnym. Jeżeli w trakcie wykonywania ataku zadeklarujesz chęć skorzystania z tego atrybutu, twój maksymalny zasięg zwiękasz się o 1 na czas wykonywania ataku, a jego celność zmniejsza się o 1d4−1.",
       "hoverText": "",
       "fi": 45,
       "theta": 38,
@@ -2103,7 +2163,9 @@
           "type": "attribute",
           "key": "Ślamazarny Wypad",
           "description": "Wykonujesz wypad, nawet, jeżeli twój styl walki i broń czynią to trudnym. Jeżeli w trakcie wykonywania ataku zadeklarujesz chęć skorzystania z tego atrybutu, twój maksymalny zasięg zwiękasz się o 1 na czas wykonywania ataku, a jego celność zmniejsza się o 1d4−1.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         },
         {
           "type": "proficiency",
@@ -2115,7 +2177,7 @@
     {
       "id": "131",
       "name": "Wieczna Gotowość",
-      "desc": "Dzięki swojemu mistrzostwu w posługiwaniu się bronią miotającą jesteś w stanie określić kiedy będziesz jej używać. Zyskujesz atrybut: „Wieczna Gotowość”\n\nZyskujesz jeden poziom wprawy w używaniu broni miotającej.\n\nWieczna Gotowość:\nWiedząc, że niebezpieczeństwo może nadjeść zawsze dbasz o to, żeby twoja broń była zawsze przy tobie w dostępnym miejscu. Póki nosisz ją ze sobą możesz traktować dwie wybrane bronie miotające jako zawsze przygotowane.",
+      "desc": "Dzięki swojemu mistrzostwu w posługiwaniu się bronią miotającą jesteś w stanie określić kiedy będziesz jej używać. \n\nZyskujesz atrybut: „Wieczna Gotowość” lub jeden poziom doświadczenia w umiejętności „Instynkt”.\n\nZyskujesz jeden poziom wprawy w używaniu broni miotającej.\n\nWieczna Gotowość (T. Instynkt):\nWiedząc, że niebezpieczeństwo może nadjeść zawsze dbasz o to, żeby twoja broń była zawsze przy tobie w dostępnym miejscu. Póki nosisz ją ze sobą możesz traktować dwie wybrane bronie miotające jako zawsze przygotowane.",
       "hoverText": "",
       "fi": 105,
       "theta": 40,
@@ -2131,7 +2193,9 @@
           "type": "attribute",
           "key": "Wieczna Gotowość",
           "description": "Wiedząc, że niebezpieczeństwo może nadjeść zawsze dbasz o to, żeby twoja broń była zawsze przy tobie w dostępnym miejscu. Póki nosisz ją ze sobą możesz traktować dwie wybrane bronie miotające jako zawsze przygotowane.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "instynkt"
         },
         {
           "type": "proficiency",
@@ -2143,9 +2207,9 @@
     {
       "id": "132",
       "name": "Zawsze w Cel",
-      "desc": "Twoja nauka stzelania doprowadziła Cię do momentu gdy prawie zawsze jesteś w stanie trafić w nieruchomy cel.\n\nZyskujesz jeden poziom wprawy w używaniu broni miotającej.\n\nDodatkowo zyskujesz atrybut „Celny Strzelec”:\n\nCelny Strzelec:\nGdy wykonujesz ataki dystansowe za pomocą broni miotającej, zamiast losować część ciała, w którą trafisz możesz ją wybrać.\n\nDodatkowo zawsze jesteś w stanie trafić w nieruchomy cel z broni miotającej, jeżeli jest on w jej efektywnym zasięgu.",
+      "desc": "Twoja nauka stzelania doprowadziła Cię do momentu gdy prawie zawsze jesteś w stanie trafić w nieruchomy cel.\n\nZyskujesz jeden poziom wprawy w używaniu broni miotającej.\n\nDodatkowo zyskujesz atrybut „Celny Strzelec” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nCelny Strzelec (T. Zręczność):\nGdy wykonujesz ataki dystansowe za pomocą broni miotającej, zamiast losować część ciała, w którą trafisz możesz ją wybrać.\n\nDodatkowo zawsze jesteś w stanie trafić w nieruchomy cel z broni miotającej, jeżeli jest on w jej efektywnym zasięgu.",
       "hoverText": "",
-      "fi": 103.00000000000001,
+      "fi": 103,
       "theta": 32,
       "requires": [
         "100011"
@@ -2163,14 +2227,16 @@
           "type": "attribute",
           "key": "Celny Strzelec",
           "description": "Gdy wykonujesz ataki dystansowe za pomocą broni miotającej, zamiast losować część ciała, w którą trafisz możesz ją wybrać.\n\nDodatkowo zawsze jesteś w stanie trafić w nieruchomy cel z broni miotającej, jeżeli jest on w jej efektywnym zasięgu.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         }
       ]
     },
     {
       "id": "133",
       "name": "Zawsze z Zaskoczenia",
-      "desc": "Nauczyłeś się strzelać do powoli, przwidywalnie poruszających się celów. \n\nZyskujesz jeden poziom wprawy w używaniu broni miotającej.\nZyskujesz atrybut „Zawsze z Zaskoczenia”:\n\nZawsze z Zaskoczenia:\nJeżeli twój cel nie widzi twojego ataku wykonaj rzut na celność dwa razy. Jako wynik rzutu przyjmij lepszy wynik.",
+      "desc": "Nauczyłeś się strzelać do powoli, przwidywalnie poruszających się celów. \n\nZyskujesz jeden poziom wprawy w używaniu broni miotającej.\nZyskujesz atrybut „Zawsze z Zaskoczenia” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nZawsze z Zaskoczenia (T. Zręczność):\nJeżeli twój cel nie widzi twojego ataku wykonaj rzut na celność dwa razy. Jako wynik rzutu przyjmij lepszy wynik.",
       "hoverText": "",
       "fi": 102.5,
       "theta": 33.49999999999999,
@@ -2185,7 +2251,9 @@
           "type": "attribute",
           "key": "Zawsze z Zaskoczenia",
           "description": "Jeżeli twój cel nie widzi twojego ataku wykonaj rzut na celność dwa razy. Jako wynik rzutu przyjmij lepszy wynik.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         },
         {
           "type": "proficiency",
@@ -2197,9 +2265,9 @@
     {
       "id": "134",
       "name": "Wiecznia Czujność",
-      "desc": "Dzięki twojemu treningowi jesteś w stanie dostrzec i przewidzieć gdzie poruszy się twój cel w walce.\n\nZyskujesz poziom doświadczenia w umiejętności spostrzegawczość.\n\nZyskujesz poziom wprawy w używaniu broni miotających.\n\nDodatkowo zyskujesz atrybut „Wieczna Czujność”:\n\nWieczna Czujność:\nPrzeciwnicy nie mogą się przed tobą ukryć w walce, chyba, że są w pełni zasłonięci przed tobą. W takim wypadku zawsze pamietasz, gdzie ostatnio widziana była dana istota. Dodatkowo widzisz i możesz reagować na wszystkie ataki wykonane przez istoty w odległości nie większej niż 5 jednostek od ciebie.",
+      "desc": "Dzięki twojemu treningowi jesteś w stanie dostrzec i przewidzieć gdzie poruszy się twój cel w walce.\n\nZyskujesz poziom doświadczenia w umiejętności spostrzegawczość.\n\nZyskujesz poziom wprawy w używaniu broni miotających.\n\nDodatkowo zyskujesz atrybut „Wieczna Czujność” lub jeden poziom doświadczenia w umiejętności „Spostrzegawczość”:\n\nWieczna Czujność (T. Spostrzegawczość):\nPrzeciwnicy nie mogą się przed tobą ukryć w walce, chyba, że są w pełni zasłonięci przed tobą. W takim wypadku zawsze pamietasz, gdzie ostatnio widziana była dana istota. Dodatkowo widzisz i możesz reagować na wszystkie ataki wykonane przez istoty w odległości nie większej niż 5 jednostek od ciebie.",
       "hoverText": "",
-      "fi": 103.00000000000001,
+      "fi": 103,
       "theta": 38,
       "requires": [
         "567"
@@ -2222,14 +2290,16 @@
           "type": "attribute",
           "key": "Wieczna Czujność",
           "description": "Przeciwnicy nie mogą się przed tobą ukryć w walce, chyba, że są w pełni zasłonięci przed tobą. W takim wypadku zawsze pamietasz, gdzie ostatnio widziana była dana istota. Dodatkowo widzisz i możesz reagować na wszystkie ataki wykonane przez istoty w odległości nie większej niż 5 jednostek od ciebie.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "spostrzegawczosc"
         }
       ]
     },
     {
       "id": "135",
       "name": "Rzut Ukośny",
-      "desc": "Uczysz się lepiej przewidywać tor lotu rzucanych przez Ciebie broni. \n\nZyskujesz poziom wprawy w używaniu broni miotanych oraz poziom doświadczenia w umiejętności spostrzegawczość.\n\nDodatkowo zyskujesz atrybut: „Rzut Ukośny”:\n\nRzut Ukośny:\nGdy wykonujesz rzut bronią poza jej efektywny zasięg, w przypadku trafienia zadajesz o 1 Punkt Zwykłych Obrażeń więcej.",
+      "desc": "Uczysz się lepiej przewidywać tor lotu rzucanych przez Ciebie broni. \n\nZyskujesz poziom wprawy w używaniu broni miotanych oraz poziom doświadczenia w umiejętności spostrzegawczość.\n\nDodatkowo zyskujesz atrybut: „Rzut Ukośny” lub jeden poziom doświadczenia w umiejętności „Siła”:\n\nRzut Ukośny (T. Siła):\nGdy wykonujesz rzut bronią poza jej efektywny zasięg, w przypadku trafienia zadajesz o 1 Punkt Zwykłych Obrażeń więcej.",
       "hoverText": "",
       "fi": 119.99999999999999,
       "theta": 31,
@@ -2254,14 +2324,16 @@
           "type": "attribute",
           "key": "Rzut Ukośny",
           "description": "Gdy wykonujesz rzut bronią poza jej efektywny zasięg, w przypadku trafienia zadajesz o 1 Punkt Zwykłych Obrażeń więcej.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "sila"
         }
       ]
     },
     {
       "id": "136",
       "name": "Przeszywający rzut",
-      "desc": "Dzięki treningowi z bronią miotaną zyskujesz na sile. \n\nZyskujesz poziom doświadczenia w umiejetności siła. \n\nDodatkowo zyskujesz atrybut „Przeszywający Rzut”:\n\nPrzeszywający Rzut:\nJeżeli w linii prostej za celem ataku bronią miotaną stoi inny przeciwnik możesz w momencie deklarowania ataku wydać jeden punkt energii, by wykonać niezwykle silny rzut. W przypadku nietrafienia w cel lub trafienia w cel i zadania śmiertelnych obrażeń krytycznych, broń leci dalej wykonując atak w drugą kreaturę o celności zmniejszonej o 1.",
+      "desc": "Dzięki treningowi z bronią miotaną zyskujesz na sile. \n\nZyskujesz poziom doświadczenia w umiejetności siła. \n\nDodatkowo zyskujesz atrybut „Przeszywający Rzut” lub jeden poziom doświadczenia w umiejętności „Siła”:\n\nPrzeszywający Rzut (T. Siła):\nJeżeli w linii prostej za celem ataku bronią miotaną stoi inny przeciwnik możesz w momencie deklarowania ataku wydać jeden punkt energii, by wykonać niezwykle silny rzut. W przypadku nietrafienia w cel lub trafienia w cel i zadania śmiertelnych obrażeń krytycznych, broń leci dalej wykonując atak w drugą kreaturę o celności zmniejszonej o 1.",
       "hoverText": "",
       "fi": 119.99999999999999,
       "theta": 33,
@@ -2281,14 +2353,16 @@
           "type": "attribute",
           "key": "Przeszywający rzut",
           "description": "Jeżeli w linii prostej za celem ataku bronią miotaną stoi inny przeciwnik możesz w momencie deklarowania ataku wydać jeden punkt energii, by wykonać niezwykle silny rzut. W przypadku nietrafienia w cel lub trafienia w cel i zadania śmiertelnych obrażeń krytycznych, broń leci dalej wykonując atak w drugą kreaturę o celności zmniejszonej o 1.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "sila"
         }
       ]
     },
     {
       "id": "137",
       "name": "Adept Broni Miotanej",
-      "desc": "Dzięki swoim ekstensywnym treningom z bronią miotaną zaczynasz się czuć komfortowo z rzucaniem jednostkowymi patykami na nawet kilkanaście jednostek.\n\nZyskujesz poziom wprawy w używaniu broni miotanej.\n\nDodatkowo zyskujesz poziom doświadczenia w umiejętności zręczność.\n\nCo więcej, zyskujesz atrybut „Adept Broni Miotanej”:\n\nAdept Broni Miotanej:\nGdy używasz broni miotanej możesz wydać 3 Punkty Energii, by wykonać potężny rzut celując w płaskie elementy pacnerza przeciwnkia. W trakcie tego ataku traktuj pancerz przeciwnika tak, jakby jego poziom był mniejszy o 3.",
+      "desc": "Dzięki swoim ekstensywnym treningom z bronią miotaną zaczynasz się czuć komfortowo z rzucaniem jednostkowymi patykami na nawet kilkanaście jednostek.\n\nZyskujesz poziom wprawy w używaniu broni miotanej.\n\nDodatkowo zyskujesz poziom doświadczenia w umiejętności zręczność.\n\nCo więcej, zyskujesz atrybut „Adept Broni Miotanej” lub jeden poziom doświadczenia w umiejętności „Siła”:\n\nAdept Broni Miotanej (T.Siła):\nGdy używasz broni miotanej możesz wydać 3 Punkty Energii, by wykonać potężny rzut celując w płaskie elementy pacnerza przeciwnkia. W trakcie tego ataku traktuj pancerz przeciwnika tak, jakby jego poziom był mniejszy o 3.",
       "hoverText": "",
       "fi": 119.99999999999999,
       "theta": 34,
@@ -2313,7 +2387,9 @@
           "type": "attribute",
           "key": "Adept Broni Miotanej",
           "description": "Gdy używasz broni miotanej możesz wydać 3 Punkty Energii, by wykonać potężny rzut celując w płaskie elementy pacnerza przeciwnkia. W trakcie tego ataku traktuj pancerz przeciwnika tak, jakby jego poziom był mniejszy o 3.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "sila"
         }
       ]
     },
@@ -3713,7 +3789,7 @@
     {
       "id": "224",
       "name": "Prosto w Cel",
-      "desc": "Udaje Ci się uzyskać dobrą celność przy rzutach bronią miotaną.\n\nZyskujesz jeden poziom wprawy w używaniu broni miotanych.\n\nZyskujesz atrybut „Prosto w Cel”:\n\nProsto w Cel:\nGdy wykonujesz atak w trybie typu „Rzut Bronią” zamiast losować, w którą część ciała trafiasz, możesz to wybrać.",
+      "desc": "Udaje Ci się uzyskać dobrą celność przy rzutach bronią miotaną.\n\nZyskujesz jeden poziom wprawy w używaniu broni miotanych.\n\nZyskujesz atrybut „Prosto w Cel” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nProsto w Cel (T. Zręczność):\nGdy wykonujesz atak w trybie typu „Rzut Bronią” zamiast losować, w którą część ciała trafiasz, możesz to wybrać.",
       "hoverText": "",
       "fi": 119.99999999999999,
       "theta": 32,
@@ -3728,7 +3804,9 @@
           "type": "attribute",
           "key": "Prosto w Cel",
           "description": "Gdy wykonujesz atak w trybie typu „Rzut Bronią” zamiast losować, w którą część ciała trafiasz, możesz to wybrać.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         },
         {
           "type": "proficiency",
@@ -3784,7 +3862,7 @@
     {
       "id": "564",
       "name": "Pentagramologia",
-      "desc": "Pentagramologia to nauka studiująca runy pentagramowe, wzmacniające lub osłabiające zaklęcia wybranej szkoły magii.\n\nUczysz się jednego zaklęcia o złożoności nie większej niż 3.\n\nZyskujesz Atrybut „Krwawe Pentagramy”:\n\nKrwawe Pentagramy:\n\nJesteś w rozpoznać typ pentagramów jakie napotykasz. Możesz użyć krwi w celu naszkicowania przenośnego lub dużego pentagramu.\n\nPentagram przenośny ma rozmiar nie większy niż 1/3 jednostki i możesz go wykonać na kartce papieru, zwoju pergaminu, kawałku skóry czy stronie księgi. Koszt inskrypcji takiego pentagramu wynosi 6 fiolek. Pentagram ten działa jedynie przez jedną turę, po czym wypala się, stając się bezużytecznym. Wykonanie takiej inskrypcji zajmuje 5 minut.\n\nDuży pentagram ma rozmiar od jednej do siedmiu jednostek. Koszt takiego pentagramu wynosi trzy fiolki za każdą jednostkę kwadratową (lub heksagonalną) za każde zaklęcie, które pentagram wzmocni/osłabi przed wypaleniem. To znaczy, iż pentagram pokrywający 9 jednostek, który jest w stanie wpłynąć na 5 zaklęć kosztuje 135 fiolek krwi. Świadome istoty posiadają w sobie 50 fiolek krwi. Wykonanie inskrypcji trwa jedną minutę za każdą fiolkę kosztu insprypcji na osobę dokonującą inskrypcji. Częściowo wykonany pentagram, traktuje się jak ukończony jeżeli łączna ilość fiolek krwi starcza na wpłynięcie na choćby jedno zaklęcie na takim obszarze. \n\nPentagramy wykonane z krwi dezaktywują się po 25 godzinach od stworzenia lub jeżeli zostaną przerwane w każdym wierzchołku, albo całkowicie zostanie usinięta co najmniej jedna linia.\n\nIstnieją dwa typy pentagramu, spośród których wybierasz konstruując pentagram: Pentagram wzmacniający i osłabiający. \n\nPentagram wzmacniający wzmacnia jedną szkołę magii (którą wybierasz w trakcie szkicowania), niemalże nieodczuwalnym kosztem osłabiania innych. Wszystkie istoty wewnątrz dużego pentagramu wzmacniającego wydają połowę energii (zaokrąglamy w górę) rzucając czary należące do wzmacnianej szkoły. Wzmacniający pentagram przenośny ma zaś taki sam efekt dla jednego zaklęcia, gdy trzymany jest odpowiednio przez osobę je rzucającą, ale wypala się po jednym zaklęciu.\n\nPentagram osłabiający osłabia jedną szkołę magii (którą wybierasz w trakcie szkicowania), niemalże nieodczuwalnie wzmacniając zaklęcia pozostałych szkół. Rzucenie zaklęć tego typu wewnątrz pentagramu kosztuje dwa razy więcej punktów energii, a próba rzucenia zaklęcia tej szkoły z zewnątrz dokonującego zmiany wewnątrz pentagramu kończy się stratą Punktów Energii potrzebnych do rzucenia zaklęcia i brakiem efektu. Pentagram osłabiający może także zniechęcać istoty magiczne do wejścia, jeżeli osłabia on odpowiednią szkołę. Osłabiający pentagram przenośny zaburza rzucenie jednego zaklęcia, którego ognisko jest nie dalej niż sześć jednostek od dzierżącego pentagram. Zaburzenie rzucenia zaklęcia powoduje zużycie Punktów Akcji i Energii przez Rzucającego oraz.brak efektów zaklęcia.",
+      "desc": "Pentagramologia to nauka studiująca runy pentagramowe, wzmacniające lub osłabiające zaklęcia wybranej szkoły magii.\n\nUczysz się jednego zaklęcia o złożoności nie większej niż 3.\n\nZyskujesz Atrybut „Krwawe Pentagramy” lub jeden poziom doświadczenia w umiejętności „Wiedza Tajemna”:\n\nKrwawe Pentagramy (T. Wiedza Tajemna):\n\nJesteś w rozpoznać typ pentagramów jakie napotykasz. Możesz użyć krwi w celu naszkicowania przenośnego lub dużego pentagramu.\n\nPentagram przenośny ma rozmiar nie większy niż 1/3 jednostki i możesz go wykonać na kartce papieru, zwoju pergaminu, kawałku skóry czy stronie księgi. Koszt inskrypcji takiego pentagramu wynosi 6 fiolek. Pentagram ten działa jedynie przez jedną turę, po czym wypala się, stając się bezużytecznym. Wykonanie takiej inskrypcji zajmuje 5 minut.\n\nDuży pentagram ma rozmiar od jednej do siedmiu jednostek. Koszt takiego pentagramu wynosi trzy fiolki za każdą jednostkę kwadratową (lub heksagonalną) za każde zaklęcie, które pentagram wzmocni/osłabi przed wypaleniem. To znaczy, iż pentagram pokrywający 9 jednostek, który jest w stanie wpłynąć na 5 zaklęć kosztuje 135 fiolek krwi. Świadome istoty posiadają w sobie 50 fiolek krwi. Wykonanie inskrypcji trwa jedną minutę za każdą fiolkę kosztu insprypcji na osobę dokonującą inskrypcji. Częściowo wykonany pentagram, traktuje się jak ukończony jeżeli łączna ilość fiolek krwi starcza na wpłynięcie na choćby jedno zaklęcie na takim obszarze. \n\nPentagramy wykonane z krwi dezaktywują się po 25 godzinach od stworzenia lub jeżeli zostaną przerwane w każdym wierzchołku, albo całkowicie zostanie usinięta co najmniej jedna linia.\n\nIstnieją dwa typy pentagramu, spośród których wybierasz konstruując pentagram: Pentagram wzmacniający i osłabiający. \n\nPentagram wzmacniający wzmacnia jedną szkołę magii (którą wybierasz w trakcie szkicowania), niemalże nieodczuwalnym kosztem osłabiania innych. Wszystkie istoty wewnątrz dużego pentagramu wzmacniającego wydają połowę energii (zaokrąglamy w górę) rzucając czary należące do wzmacnianej szkoły. Wzmacniający pentagram przenośny ma zaś taki sam efekt dla jednego zaklęcia, gdy trzymany jest odpowiednio przez osobę je rzucającą, ale wypala się po jednym zaklęciu.\n\nPentagram osłabiający osłabia jedną szkołę magii (którą wybierasz w trakcie szkicowania), niemalże nieodczuwalnie wzmacniając zaklęcia pozostałych szkół. Rzucenie zaklęć tego typu wewnątrz pentagramu kosztuje dwa razy więcej punktów energii, a próba rzucenia zaklęcia tej szkoły z zewnątrz dokonującego zmiany wewnątrz pentagramu kończy się stratą Punktów Energii potrzebnych do rzucenia zaklęcia i brakiem efektu. Pentagram osłabiający może także zniechęcać istoty magiczne do wejścia, jeżeli osłabia on odpowiednią szkołę. Osłabiający pentagram przenośny zaburza rzucenie jednego zaklęcia, którego ognisko jest nie dalej niż sześć jednostek od dzierżącego pentagram. Zaburzenie rzucenia zaklęcia powoduje zużycie Punktów Akcji i Energii przez Rzucającego oraz.brak efektów zaklęcia.",
       "hoverText": "",
       "fi": -78.28,
       "theta": 46.86,
@@ -3796,7 +3874,7 @@
           "2543"
         ]
       ],
-      "cost": 3,
+      "cost": 5,
       "temperature": 3000,
       "exclGroup": null,
       "effects": [
@@ -3809,7 +3887,9 @@
           "type": "attribute",
           "key": "Krwawe Pentagramy",
           "description": "Jesteś w rozpoznać typ pentagramów jakie napotykasz. Możesz użyć krwi w celu naszkicowania przenośnego lub dużego pentagramu.\n\nPentagram przenośny ma rozmiar nie większy niż 1/3 jednostki i możesz go wykonać na kartce papieru, zwoju pergaminu, kawałku skóry czy stronie księgi. Koszt inskrypcji takiego pentagramu wynosi 6 fiolek. Pentagram ten działa jedynie przez jedną turę, po czym wypala się, stając się bezużytecznym. Wykonanie takiej inskrypcji zajmuje 5 minut.\n\nDuży pentagram ma rozmiar od jednej do siedmiu jednostek. Koszt takiego pentagramu wynosi trzy fiolki za każdą jednostkę kwadratową (lub heksagonalną) za każde zaklęcie, które pentagram wzmocni/osłabi przed wypaleniem. To znaczy, iż pentagram pokrywający 9 jednostek, który jest w stanie wpłynąć na 5 zaklęć kosztuje 135 fiolek krwi. Świadome istoty posiadają w sobie 50 fiolek krwi. Wykonanie inskrypcji trwa jedną minutę za każdą fiolkę kosztu insprypcji na osobę dokonującą inskrypcji. Częściowo wykonany pentagram, traktuje się jak ukończony jeżeli łączna ilość fiolek krwi starcza na wpłynięcie na choćby jedno zaklęcie na takim obszarze. \n\nPentagramy wykonane z krwi dezaktywują się po 25 godzinach od stworzenia lub jeżeli zostaną przerwane w każdym wierzchołku, albo całkowicie zostanie usinięta co najmniej jedna linia.\n\nIstnieją dwa typy pentagramu, spośród których wybierasz konstruując pentagram: Pentagram wzmacniający i osłabiający. \n\nPentagram wzmacniający wzmacnia jedną szkołę magii (którą wybierasz w trakcie szkicowania), niemalże nieodczuwalnym kosztem osłabiania innych. Wszystkie istoty wewnątrz dużego pentagramu wzmacniającego wydają połowę energii (zaokrąglamy w górę) rzucając czary należące do wzmacnianej szkoły. Wzmacniający pentagram przenośny ma zaś taki sam efekt dla jednego zaklęcia, gdy trzymany jest odpowiednio przez osobę je rzucającą, ale wypala się po jednym zaklęciu.\n\nPentagram osłabiający osłabia jedną szkołę magii (którą wybierasz w trakcie szkicowania), niemalże nieodczuwalnie wzmacniając zaklęcia pozostałych szkół. Rzucenie zaklęć tego typu wewnątrz pentagramu kosztuje dwa razy więcej punktów energii, a próba rzucenia zaklęcia tej szkoły z zewnątrz dokonującego zmiany wewnątrz pentagramu kończy się stratą Punktów Energii potrzebnych do rzucenia zaklęcia i brakiem efektu. Pentagram osłabiający może także zniechęcać istoty magiczne do wejścia, jeżeli osłabia on odpowiednią szkołę. Osłabiający pentagram przenośny zaburza rzucenie jednego zaklęcia, którego ognisko jest nie dalej niż sześć jednostek od dzierżącego pentagram. Zaburzenie rzucenia zaklęcia powoduje zużycie Punktów Akcji i Energii przez Rzucającego oraz.brak efektów zaklęcia.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "wiedzaMagiczna"
         },
         {
           "type": "spellSchoolUnlock",
@@ -3827,7 +3907,7 @@
     {
       "id": "879",
       "name": "Bij-zabij",
-      "desc": "Wojownicy Szkoły Squamy znani są z zadawania śmiertelnych uderzeń zdolnych do dekapitacji czy innych śmiertelnych obrażeń\n\nZyskujesz poziom wprawy w używaniu krótkiej broni drzewcowej.\n\nDodatkowo zyskujesz atrybut „Bij-zabij”:\n\nBij-zabij:\nJeżeli zadasz obrażenia krytyczne możesz wydać 6 punktów energii zanim rzucisz jakimikolwiek kośćmi na obrażenia. Przyjmujesz wtedy maksymalne wartości wszystkich rzucanych kości.",
+      "desc": "Wojownicy Szkoły Squamy znani są z zadawania śmiertelnych uderzeń zdolnych do dekapitacji czy innych śmiertelnych obrażeń\n\nZyskujesz poziom wprawy w używaniu krótkiej broni drzewcowej.\n\nDodatkowo zyskujesz atrybut „Bij-zabij” lub poziom doświadczenia w umiejętności „Siła”:\n\nBij-zabij (T. Siła):\nJeżeli zadasz obrażenia krytyczne możesz wydać 6 punktów energii zanim rzucisz jakimikolwiek kośćmi na obrażenia. Przyjmujesz wtedy maksymalne wartości wszystkich rzucanych kości.",
       "hoverText": "",
       "fi": 72,
       "theta": 37,
@@ -3848,14 +3928,16 @@
           "type": "attribute",
           "key": "Bij-zabij",
           "description": "Jeżeli zadasz obrażenia krytyczne możesz wydać 6 punktów energii zanim rzucisz jakimikolwiek kośćmi na obrażenia. Przyjmujesz wtedy maksymalne wartości wszystkich rzucanych kości.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "sila"
         }
       ]
     },
     {
       "id": "634",
       "name": "Mistrz Dam-hu",
-      "desc": "Dzięki długiemu treningowi stajesz się mistrzem walki bez broni.\n\nZyskujesz jeden poziom wprawy w atakach wykonywanych bez broni oraz w używaniu tarcz.\n\nZdobywasz atrybut:\n\nMistrz Dam‒hu:\nAtrybut ten zastępuja atrybut „Adept Dam‒hu”.\nDo mistrzowskiego stopnia opanowywujesz sztukę bezpiecznego przekierowywania ataków własnymi dłońmi. Każda z twoich dłoni zyskuje +6 bonusu do odbicia i +3 bonusu do blokowania.\n\nDodatkowo wykonywane przez ciebie ataki bez broni zadają 1d10 obrażeń obuchowych.\n\nCo więcej możesz zużyć Punkty Energii, w trakcie deklarowania ataku, by zwiększyć obrażenia obuchowe zadawane przez atak bez broni o połowę liczby wydanych Punktów Energii (zaokrąloną w górę).\n\nJakby tego było mało możesz jeszcze wybrać, w którą część ciała uderzają twoje ataki będące atakami bez broni, zamiast losować części ciała.",
+      "desc": "Dzięki długiemu treningowi stajesz się mistrzem walki bez broni.\n\nZyskujesz jeden poziom wprawy w atakach wykonywanych bez broni oraz w używaniu tarcz.\n\nZdobywasz atrybut „Mistrz Dam‒hu” lub jeden poziom doświadczenia w umiejętności „Czas Reakcji”:\n\nMistrz Dam‒hu (T. Czas Reakcji):\nAtrybut ten zastępuja atrybut „Adept Dam‒hu”.\nDo mistrzowskiego stopnia opanowywujesz sztukę bezpiecznego przekierowywania ataków własnymi dłońmi. Każda z twoich dłoni zyskuje +6 bonusu do odbicia i +3 bonusu do blokowania.\n\nDodatkowo wykonywane przez ciebie ataki bez broni zadają 1d10 obrażeń obuchowych.\n\nCo więcej możesz zużyć Punkty Energii, w trakcie deklarowania ataku, by zwiększyć obrażenia obuchowe zadawane przez atak bez broni o połowę liczby wydanych Punktów Energii (zaokrąloną w górę).\n\nJakby tego było mało możesz jeszcze wybrać, w którą część ciała uderzają twoje ataki będące atakami bez broni, zamiast losować części ciała.",
       "hoverText": "",
       "fi": 92,
       "theta": 34.49999999999999,
@@ -3880,14 +3962,16 @@
           "type": "attribute",
           "key": "Mistrz Dam‒hu",
           "description": "Atrybut ten zastępuja atrybut „Adept Dam‒hu”.\nDo mistrzowskiego stopnia opanowywujesz sztukę bezpiecznego przekierowywania ataków własnymi dłońmi. Każda z twoich dłoni zyskuje +6 bonusu do odbicia i +3 bonusu do blokowania.\n\nDodatkowo wykonywane przez ciebie ataki bez broni zadają 1d10 obrażeń obuchowych.\n\nCo więcej możesz zużyć Punkty Energii, w trakcie deklarowania ataku, by zwiększyć obrażenia obuchowe zadawane przez atak bez broni o połowę liczby wydanych Punktów Energii (zaokrąloną w górę).\n\nJakby tego było mało możesz jeszcze wybrać, w którą część ciała uderzają twoje ataki będące atakami bez broni, zamiast losować części ciała.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "czasReakcji"
         }
       ]
     },
     {
       "id": "964",
       "name": "Postawa Mistrzowska",
-      "desc": "Uczysz się mistrzowsko dobrze kontrolować swój chód w walce, dzięki czemu:\n\nZyskujesz poziom wprawy w walce mieczem.\n\nZyskujesz atrybut „Postawa Mistrzowska”:\n\nPostawa Mistrzowska:\nAkcje Uniku, Blokowania, Odbicia i Kontry nie zwiększają swojego kosztu z racji na wielokrotne użycie.",
+      "desc": "Uczysz się mistrzowsko dobrze kontrolować swój chód w walce, dzięki czemu:\n\nZyskujesz poziom wprawy w walce mieczem.\n\nZyskujesz atrybut „Postawa Mistrzowska” lub zyskujesz poziom doświadczenia w umiejętności „Czas Reakcji”:\n\nPostawa Mistrzowska (T. Czas Reakcji):\nAkcje Uniku, Blokowania, Odbicia i Kontry nie zwiększają swojego kosztu z racji na wielokrotne użycie.",
       "hoverText": "",
       "fi": 59.99999999999999,
       "theta": 38,
@@ -3907,14 +3991,16 @@
           "type": "attribute",
           "key": "Postawa Mistrzowska",
           "description": "Akcje Uniku, Blokowania, Odbicia i Kontry nie zwiększają swojego kosztu z racji na wielokrotne użycie.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "czasReakcji"
         }
       ]
     },
     {
       "id": "949",
       "name": "Śmiertelna Celność",
-      "desc": "Postanawiasz nauczyć się imprementowania fantastycznie brutalnych technik walki mieczem, co udaje ci się dzięki twojej niezwykłej celności.\n\nZyskujesz poziom wprawy w walce mieczem.\n\nZyskujesz atrybut „Śmiertelna Celność”:\n\nŚmiertelna Celność:\nMożesz wybrać, w którą część ciała trafiasz, gdy atakujesz mieczem, zamiast jej losować.\n\nDodatkowo zadając krytyczne obrażenia od Obrażeń Wewnętrznych możesz zostawić swoją broń w ciele przeciwnika. Uniemożliwia to wykorzystywanie jej do obrony, ale jako akcja ataku możesz wykonać atak zakotwiczoną już w ciele przeciwnika bronią, zawsze trafiając krytycznie, lecz zadając jedynie połowę obrażeń. Jeżeli przeciwnik jest od ciebie o co najmniej jeden rozmiar większy, aby wykonać taki atak musisz dodatkowo wygrać z nim konkurs czasu reakcji, by chwycić zakotwiczony miecz.",
+      "desc": "Postanawiasz nauczyć się imprementowania fantastycznie brutalnych technik walki mieczem, co udaje ci się dzięki twojej niezwykłej celności.\n\nZyskujesz poziom wprawy w walce mieczem.\n\nZyskujesz atrybut „Śmiertelna Celność” lub otrzymujesz poziom doświadczenia w umiejętności „Zręczność”:\n\nŚmiertelna Celność (T. Zręczność):\nMożesz wybrać, w którą część ciała trafiasz, gdy atakujesz mieczem, zamiast jej losować.\n\nDodatkowo zadając krytyczne obrażenia od Obrażeń Wewnętrznych możesz zostawić swoją broń w ciele przeciwnika. Uniemożliwia to wykorzystywanie jej do obrony, ale jako akcja ataku możesz wykonać atak zakotwiczoną już w ciele przeciwnika bronią, zawsze trafiając krytycznie, lecz zadając jedynie połowę obrażeń. Jeżeli przeciwnik jest od ciebie o co najmniej jeden rozmiar większy, aby wykonać taki atak musisz dodatkowo wygrać z nim konkurs czasu reakcji, by chwycić zakotwiczony miecz.",
       "hoverText": "",
       "fi": 59.99999999999999,
       "theta": 40,
@@ -3934,14 +4020,16 @@
           "type": "attribute",
           "key": "Śmiertelna Celność",
           "description": "Możesz wybrać, w którą część ciała trafiasz, gdy atakujesz mieczem, zamiast jej losować.\n\nDodatkowo zadając krytyczne obrażenia od Obrażeń Wewnętrznych możesz zostawić swoją broń w ciele przeciwnika. Uniemożliwia to wykorzystywanie jej do obrony, ale jako akcja ataku możesz wykonać atak zakotwiczoną już w ciele przeciwnika bronią, zawsze trafiając krytycznie, lecz zadając jedynie połowę obrażeń. Jeżeli przeciwnik jest od ciebie o co najmniej jeden rozmiar większy, aby wykonać taki atak musisz dodatkowo wygrać z nim konkurs czasu reakcji, by chwycić zakotwiczony miecz.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         }
       ]
     },
     {
       "id": "909",
       "name": "Przemykacz",
-      "desc": "Nie da się przecenić umiejętności szybkiego i dyskretnego poruszania się po polu bitwy. Stąd ekstensywnie ćwiczysz się w sztuce szybkiego skradania się.\n\nZyskujesz poziom wprawy w używaniu sztyletów.\n\nTwoja szybkość zwiększa się o 3.\n\nDodatkowo zyskujesz dwa poziomy doświadczenia i improwizacji w umiejętności Skradanie Się.\n\nCo więcej zyskujesz atrybut: „Przemykacz”:\n\nPrzemykacz:\nJeżeli poruszasz się w ciemności lub słabym świetle do momentu wejścia w jasne światło otrzymujesz dwa poziomy doświadczenia i improwizacji w umiejętności skradanie się.",
+      "desc": "Nie da się przecenić umiejętności szybkiego i dyskretnego poruszania się po polu bitwy. Stąd ekstensywnie ćwiczysz się w sztuce szybkiego skradania się.\n\nZyskujesz poziom wprawy w używaniu sztyletów.\n\nTwoja szybkość zwiększa się o 3.\n\nDodatkowo zyskujesz dwa poziomy doświadczenia i improwizacji w umiejętności Skradanie Się.\n\nCo więcej zyskujesz atrybut: „Przemykacz” lub jeden poziom doświadczenia w umiejętności „Skradanie się”:\n\nPrzemykacz (T. Skradanie się):\nJeżeli poruszasz się w ciemności lub słabym świetle do momentu wejścia w jasne światło otrzymujesz dwa poziomy doświadczenia i improwizacji w umiejętności skradanie się.",
       "hoverText": "",
       "fi": 28,
       "theta": 32,
@@ -3976,14 +4064,16 @@
           "type": "attribute",
           "key": "Przemykacz",
           "description": "Jeżeli poruszasz się w ciemności lub słabym świetle do momentu wejścia w jasne światło otrzymujesz dwa poziomy doświadczenia i improwizacji w umiejętności skradanie się.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "skradanieSie"
         }
       ]
     },
     {
       "id": "905",
       "name": "Bezbłędna dokładność",
-      "desc": "Uczysz się nowych sposobów na odbijanie ataków, dochodząc do mistrzostwa, pozwalającego na przekierowywanie nawet niezwykle szybkich ataków.\n\nZyskujesz poziom wprawy w używaniu sztyletów.\n\nDodatkowo, zyskujesz poziom doświadczenia i improwizacji w umiejętności czas reakcji.\n\nCo więcej zyskujesz atrybut „Bezbłędna Dokładność”:\n\nBezbłędna dokładność:\nMożesz używać sztyletów i mieczy do odbijania ataków dystansowych z broni miotanych i miotających.",
+      "desc": "Uczysz się nowych sposobów na odbijanie ataków, dochodząc do mistrzostwa, pozwalającego na przekierowywanie nawet niezwykle szybkich ataków.\n\nZyskujesz poziom wprawy w używaniu sztyletów.\n\nDodatkowo, zyskujesz poziom doświadczenia i improwizacji w umiejętności czas reakcji.\n\nCo więcej zyskujesz atrybut „Bezbłędna Dokładność” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nBezbłędna dokładność (T. Zręczność):\nMożesz używać sztyletów i mieczy do odbijania ataków dystansowych z broni miotanych i miotających.",
       "hoverText": "",
       "fi": 32,
       "theta": 32,
@@ -4013,16 +4103,18 @@
           "type": "attribute",
           "key": "Bezbłędna dokładność",
           "description": "Możesz używać sztyletów i mieczy do odbijania ataków dystansowych z broni miotanych i miotających.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         }
       ]
     },
     {
       "id": "1865",
       "name": "Kat",
-      "desc": "Uczysz się precyzyjnie kontrolować trejetorię lostu głowicy twojej broni.\n\nZyskujesz poziom wprawy w długich broniach drzewcowych.\n\nZyskujesz atrybut „Kat”:\n\nDzięki swojemu doświadczeniu zamiast losować część ciała, w którą trafi akat wykonany długą bronią drzewcową, możesz ją wybrać.\n\nDodatkowo, jeżeli zadasz obrażenia krytyczne równe połowie wytrzymałości istoty i istota jest pochwycona przez twojego sojusznika lub unieruchomiona, możesz zdecydować, iż trafiona przez ciebie kończyna lub głowa została odrąbana. W przypadku odrąbania głowy oznacza to natychmiastową śmierć celu.",
+      "desc": "Uczysz się precyzyjnie kontrolować trejetorię lostu głowicy twojej broni.\n\nZyskujesz poziom wprawy w długich broniach drzewcowych.\n\nZyskujesz atrybut „Kat” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nKat (T. Zręczność):\n\nDzięki swojemu doświadczeniu zamiast losować część ciała, w którą trafi akat wykonany długą bronią drzewcową, możesz ją wybrać.\n\nDodatkowo, jeżeli zadasz obrażenia krytyczne równe połowie wytrzymałości istoty i istota jest pochwycona przez twojego sojusznika lub unieruchomiona, możesz zdecydować, iż trafiona przez ciebie kończyna lub głowa została odrąbana. W przypadku odrąbania głowy oznacza to natychmiastową śmierć celu.",
       "hoverText": "",
-      "fi": 43.00000000000001,
+      "fi": 43,
       "theta": 42,
       "requires": [
         "129",
@@ -4041,16 +4133,18 @@
           "type": "attribute",
           "key": "Kat",
           "description": "Dzięki swojemu doświadczeniu zamiast losować część ciała, w którą trafi akat wykonany długą bronią drzewcową, możesz ją wybrać.\n\nDodatkowo, jeżeli zadasz obrażenia krytyczne równe połowie wytrzymałości istoty i istota jest pochwycona przez twojego sojusznika lub unieruchomiona, możesz zdecydować, iż trafiona przez ciebie kończyna lub głowa została odrąbana. W przypadku odrąbania głowy oznacza to natychmiastową śmierć celu.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         }
       ]
     },
     {
       "id": "9468",
       "name": "Żniwiarz",
-      "desc": "Dzięki swojemu treningowi możesz z łatwością jesteś w stanie przerzynać się przez duże ilości słąbych przeciwników.\n\nZyskujesz poziom wprawy w używaniu długich broni drzewcowych.\n\nZyskujesz atrybut „Żniwiarz”:\n\nŻniwiarz:\nGdy zabijesz istotę atakiem wykonanym długą bronią drzewcową, lub dowolną inną bronią białą o zasięgu większym niż 1 jednostka, możesz zużyć 2 Punkty Energii by wykonać darmową akcję ataku w znajdujący się w zasięgu broni inny cel. Jednakże celność drugiego ataku jest mniejsza o 1d4.",
+      "desc": "Dzięki swojemu treningowi możesz z łatwością jesteś w stanie przerzynać się przez duże ilości słabych przeciwników.\n\nZyskujesz poziom wprawy w używaniu długich broni drzewcowych.\n\nZyskujesz atrybut „Żniwiarz” lub jeden poziom doświadczenia w umiejętności „Siła”:\n\nŻniwiarz (T. Siła):\nGdy zabijesz istotę atakiem wykonanym długą bronią drzewcową, lub dowolną inną bronią białą o zasięgu większym niż 1 jednostka, możesz zużyć 2 Punkty Energii by wykonać darmową akcję ataku w znajdujący się w zasięgu broni inny cel. Jednakże celność drugiego ataku jest mniejsza o 1d4.",
       "hoverText": "",
-      "fi": 43.00000000000001,
+      "fi": 43,
       "theta": 35,
       "requires": [
         "130"
@@ -4063,7 +4157,9 @@
           "type": "attribute",
           "key": "Żniwiarz",
           "description": "Gdy zabijesz istotę atakiem wykonanym długą bronią drzewcową, lub dowolną inną bronią białą o zasięgu większym niż 1 jednostka, możesz zużyć 2 Punkty Energii by wykonać darmową akcję ataku w znajdujący się w zasięgu broni inny cel. Jednakże celność drugiego ataku jest mniejsza o 1d4.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "sila"
         },
         {
           "type": "proficiency",
@@ -4075,7 +4171,7 @@
     {
       "id": "4563",
       "name": "Mistrz Broni Miotanej",
-      "desc": "TBD",
+      "desc": "Osiągasz mistrzostwo w posługiwaniu się bronią miotaną.\n\nZyskujesz poziom wprawy w używaniu broni miotanej.\n\nDodatkowo zyskujesz atrybut „Mistrzostwo Broni Miotanej” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nMistrzostwo Broni Miotanej (T. Zręczność):\nWykonywane przez Ciebie ataki brońmi miotanymi otrzymują + 1 do celności i +1d4 do zadawanych obrażeń zwykłych przy celnym trafieniu.",
       "hoverText": "",
       "fi": 119.99999999999999,
       "theta": 38,
@@ -4086,12 +4182,26 @@
       "cost": 7,
       "temperature": 6000,
       "exclGroup": null,
-      "effects": []
+      "effects": [
+        {
+          "type": "proficiency",
+          "key": "Broń Miotana",
+          "amount": 1
+        },
+        {
+          "type": "attribute",
+          "key": "Mistrzostwo Broni Miotanej",
+          "description": "Wykonywane przez Ciebie ataki brońmi miotanymi otrzymują + 1 do celności i +1d4 do zadawanych obrażeń zwykłych przy celnym trafieniu.",
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
+        }
+      ]
     },
     {
       "id": "453",
       "name": "Daleki Rzut",
-      "desc": "TBD",
+      "desc": "Wkładasz dużo serca w trening siłowy oraz poprawienie techniki rzucania broniami miotanymi, co ma następujące rezultaty:\n\nZyskujesz jeden poziom doświadczenia w umiejętności siła.\n\nZyskujesz atrybut „Celność na duży dystans” lub jeden poziom doświadczenia w umiejętności „Siła”:\n\nCelność na duży dystans (T. Siłowy):\nMaksymalny efektywny dystans rzutu bronią miotaną jest dla ciebie dwa razy większy.",
       "hoverText": "",
       "fi": 121,
       "theta": 36,
@@ -4101,12 +4211,26 @@
       "cost": 7,
       "temperature": 6000,
       "exclGroup": null,
-      "effects": []
+      "effects": [
+        {
+          "type": "skillExperience",
+          "key": "sila",
+          "amount": 1
+        },
+        {
+          "type": "attribute",
+          "key": "Celność na duży dystans",
+          "description": "Maksymalny efektywny dystans rzutu bronią miotaną jest dla ciebie dwa razy większy.",
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "sila"
+        }
+      ]
     },
     {
       "id": "97848",
       "name": "Bliski Rzut",
-      "desc": "Uczysz się używać efektywnie broni miotanej z bliska, co pozwala ci dokonywać przerażających obrażeń tym typem broni w walce wręcz.\n\nZyskujesz poziom wprawy w używaniu broni miotanej.\n\nZyskujesz atrybut „Rzut z Bliska”:\n\nRzut z Bliska:\nMinimalny zasięg rzutu bronią, wynosi 0 dla wyszstkich wykonywanych przez ciebie ataków.",
+      "desc": "Uczysz się używać efektywnie broni miotanej z bliska, co pozwala ci dokonywać przerażających obrażeń tym typem broni w walce wręcz.\n\nZyskujesz poziom wprawy w używaniu broni miotanej.\n\nZyskujesz atrybut „Rzut z Bliska” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nRzut z Bliska (T. Zręczność):\nMinimalny zasięg rzutu bronią, wynosi 0 dla wyszstkich wykonywanych przez ciebie ataków.",
       "hoverText": "",
       "fi": 119,
       "theta": 36,
@@ -4126,14 +4250,16 @@
           "type": "attribute",
           "key": "Rzut z Bliska",
           "description": "Minimalny zasięg rzutu bronią, wynosi 0 dla wyszstkich wykonywanych przez ciebie ataków.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         }
       ]
     },
     {
       "id": "7654",
       "name": "Nie do Zdarcia",
-      "desc": "Uczysz się jak strzelać w szybki i nie obciążajacy sposób.\n\nZyskujesz poziom doświadczenia w umiejętności zręczność.\n\nDodatkowo zyskujesz atrybut „Nie do Zdarcia”:\n\nNie do Zdarcia:\nKiedy wykonujesz akcje ataku bronią miotającą nie bierz jej pod uwagi w uwzględnianiu kosztu następnej akcji ataku (czyli atakowanie bronią miotającą nie zwiększa kosztu kolejnych akcji ataku).",
+      "desc": "Uczysz się jak strzelać w szybki i nie obciążajacy sposób.\n\nZyskujesz poziom doświadczenia w umiejętności zręczność.\n\nDodatkowo zyskujesz atrybut „Nie do Zdarcia” lub jeden poziom doświadczenia w umiejętności „Wigor”:\n\nNie do Zdarcia (T. Wigor):\nKiedy wykonujesz akcje ataku bronią miotającą nie bierz jej pod uwagi w uwzględnianiu kosztu następnej akcji ataku (czyli atakowanie bronią miotającą nie zwiększa kosztu kolejnych akcji ataku).",
       "hoverText": "",
       "fi": 102,
       "theta": 35,
@@ -4148,7 +4274,9 @@
           "type": "attribute",
           "key": "Nie do Zdarcia",
           "description": "Kiedy wykonujesz akcje ataku bronią miotającą nie bierz jej pod uwagi w uwzględnianiu kosztu następnej akcji ataku (czyli atakowanie bronią miotającą nie zwiększa kosztu kolejnych akcji ataku).",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "wigor"
         },
         {
           "type": "skillExperience",
@@ -4160,7 +4288,7 @@
     {
       "id": "567",
       "name": "Wielostrzał",
-      "desc": "Strzelanie kilkoma pociskami naraz jest bardzo niecelne, jednakże może być opłacalne, przy dużej ilości przeciwników.\n\nZyskujesz poziom wprawy w używaniu broni miotającej.\n\nZyskujesz atrybut „Wielostrzał”:\nNauczono cię używać broni miotającej do wystrzeliwania  kilku pocisków jednocześnie. Każdy załadowany pocisk zmniejsza zadawane przez atak obrażenia o 1. Wybierz cel ataku. Następnie rozlosuj, w którym kierunku od celu poleci każdy pocisk. Każdy pocisk ląduje 1d4 - 1 jednostek od celu. Jeżeli pocisk ma wylądować w twojej pozycji, lub bliżej ciebie niż celu, ląduje on pod twoimi nogami, niezadając żadnej szkody. W przeciwnym razie jeżeli pocisk wylądował 0.5 jednostki od istoty lub bliżej trafiasz w obręb tej istoty.",
+      "desc": "Strzelanie kilkoma pociskami naraz jest bardzo niecelne, jednakże może być opłacalne, przy dużej ilości przeciwników.\n\nZyskujesz poziom wprawy w używaniu broni miotającej.\n\nZyskujesz atrybut „Wielostrzał” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nWielostrzał (T. Zręczność):\nNauczono cię używać broni miotającej do wystrzeliwania  kilku pocisków jednocześnie. Każdy załadowany pocisk zmniejsza zadawane przez atak obrażenia o 1. Wybierz cel ataku. Następnie rozlosuj, w którym kierunku od celu poleci każdy pocisk. Każdy pocisk ląduje 1d4 - 1 jednostek od celu. Jeżeli pocisk ma wylądować w twojej pozycji, lub bliżej ciebie niż celu, ląduje on pod twoimi nogami, niezadając żadnej szkody. W przeciwnym razie jeżeli pocisk wylądował 0.5 jednostki od istoty lub bliżej trafiasz w obręb tej istoty.",
       "hoverText": "",
       "fi": 102.5,
       "theta": 36.5,
@@ -4175,7 +4303,9 @@
           "type": "attribute",
           "key": "Wielostrzał",
           "description": "Nauczono cię używać broni miotającej do wystrzeliwania  kilku pocisków jednocześnie. Każdy załadowany pocisk zmniejsza zadawane przez atak obrażenia o 1. Wybierz cel ataku. Następnie rozlosuj, w którym kierunku od celu poleci każdy pocisk. Każdy pocisk ląduje 1d4 - 1 jednostek od celu. Jeżeli pocisk ma wylądować w twojej pozycji, lub bliżej ciebie niż celu, ląduje on pod twoimi nogami, niezadając żadnej szkody. W przeciwnym razie jeżeli pocisk wylądował 0.5 jednostki od istoty lub bliżej trafiasz w obręb tej istoty.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         },
         {
           "type": "proficiency",
@@ -4187,7 +4317,7 @@
     {
       "id": "759",
       "name": "Procarz",
-      "desc": "Opanowywujesz w stopniu adekwatnym posługiwanie się tanimi, lecz wymagająceymi wielkiej wprawy procami.\n\nZyskujesz przedmioty: Proca, 10 stalowych kulek, świetnie nadającyh się na amunicję do procy.\n\nZyskujesz atrybut „Procarz”:\n\nProcarz:\nJeżeli podstawowa celność trybu ataku z broni miotającej wykonywanego przez ciebie jest mniejsza niż 1, gdy wykonujesz taki atak przyjmij, iż celność podstawowa tego trybu jest równa 1.",
+      "desc": "Opanowywujesz w stopniu adekwatnym posługiwanie się tanimi, lecz wymagająceymi wielkiej wprawy procami.\n\nZyskujesz przedmioty: Proca, 10 stalowych kulek, świetnie nadającyh się na amunicję do procy.\n\nZyskujesz atrybut „Procarz” lub jeden poziom doświadczenia w umiejętności „Zręczność”:\n\nProcarz (T. Zręczność):\nJeżeli podstawowa celność trybu ataku z broni miotającej wykonywanego przez ciebie jest mniejsza niż 1, gdy wykonujesz taki atak przyjmij, iż celność podstawowa tego trybu jest równa 1.",
       "hoverText": "",
       "fi": 105,
       "theta": 35,
@@ -4207,6 +4337,14 @@
           "type": "item",
           "key": "custom-1785149659540-6vojx",
           "amount": 1
+        },
+        {
+          "type": "attribute",
+          "key": "Procarz",
+          "description": "Jeżeli podstawowa celność trybu ataku z broni miotającej wykonywanego przez ciebie jest mniejsza niż 1, gdy wykonujesz taki atak przyjmij, iż celność podstawowa tego trybu jest równa 1.",
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "zrecznosc"
         }
       ]
     },
@@ -5722,7 +5860,7 @@
     {
       "id": "412523",
       "name": "Konstantanowe Ryutały",
-      "desc": "Magia została wpierw odkryta za pomocą opiłków konstancjum. Dopiero później zaczęto używać tańszej i dostępniejszej krwi. Jednakże po dziś dzień bogaci używają tego cennego tematu do odprawiania rytuałów.\n\nUczysz się zaklęcia o poziomie złożoności nie większym niż 3.\n\nDodatkowo zyskujesz atrybut „Rytuały Metalu”:\n\nRytuały metalu:\nZamiast krwi możesz ptzygotowywać swoje rytuały za pomocą opiłków konstancjum. By zastąpić jedną fiolkę krwi potrzebujesz konstancjum o wartości 25 pierścieni. Ma to następujące efekty:\n1.) Rytualny glif możesz aktywować nieskończenie wiele razy, póki spełniasz inne wymagania (w tym posiadanie odpowiedniej ilości Punktów Energii).\n2,) Niszcząc glif, możesz odzyskać 4/5 użytych opiłków.\n3.) Gdy rzucasz czar z glifu używając wyłącznie opiłków konstancjum, który zużywan Punkty Energii, zużywasz o jeden Punkt Energii mniej.",
+      "desc": "Magia została wpierw odkryta za pomocą opiłków konstancjum. Dopiero później zaczęto używać tańszej i dostępniejszej krwi. Jednakże po dziś dzień bogaci używają tego cennego tematu do odprawiania rytuałów.\n\nUczysz się zaklęcia o poziomie złożoności nie większym niż 3.\n\nDodatkowo zyskujesz atrybut „Rytuały Metalu” lub jeden poziom doświadczenia w umiejętności „Wiedza Tajemna”:\n\nRytuały metalu (T. Wiedza Tajemna):\nZamiast krwi możesz ptzygotowywać swoje rytuały za pomocą opiłków konstancjum. By zastąpić jedną fiolkę krwi potrzebujesz konstancjum o wartości 25 pierścieni. Ma to następujące efekty:\n1.) Rytualny glif możesz aktywować nieskończenie wiele razy, póki spełniasz inne wymagania (w tym posiadanie odpowiedniej ilości Punktów Energii).\n2,) Niszcząc glif, możesz odzyskać 4/5 użytych opiłków.\n3.) Gdy rzucasz czar z glifu używając wyłącznie opiłków konstancjum, który zużywan Punkty Energii, zużywasz o jeden Punkt Energii mniej.",
       "hoverText": "",
       "fi": -71.72,
       "theta": 46.86,
@@ -5734,7 +5872,7 @@
           "4525"
         ]
       ],
-      "cost": 3,
+      "cost": 5,
       "temperature": 3000,
       "exclGroup": null,
       "effects": [
@@ -5742,7 +5880,9 @@
           "type": "attribute",
           "key": "Rytuały metalu",
           "description": "Zamiast krwi możesz ptzygotowywać swoje rytuały za pomocą opiłków konstancjum. By zastąpić jedną fiolkę krwi potrzebujesz konstancjum o wartości 25 pierścieni. Ma to następujące efekty:\n1.) Rytualny glif możesz aktywować nieskończenie wiele razy, póki spełniasz inne wymagania (w tym posiadanie odpowiedniej ilości Punktów Energii).\n2,) Niszcząc glif, możesz odzyskać 4/5 użytych opiłków.\n3.) Gdy rzucasz czar z glifu używając wyłącznie opiłków konstancjum, który zużywan Punkty Energii, zużywasz o jeden Punkt Energii mniej.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "wiedzaMagiczna"
         },
         {
           "type": "spellSchoolUnlock",
@@ -5760,7 +5900,7 @@
     {
       "id": "63643",
       "name": "Wytatuowany Glif",
-      "desc": "Wpadasz na pomysł połączenia tuszu do tatuaży z konstancjum i tatuowania nim sobie glifów. Jest to droga i bolesna procedura, ale skutkuje ona zyskaniem możliwości rzuania potężnych zaklęć.\n\nW przerwach od nauki tatuażu uczysz się zaklęcia o złożoności nie wyższej niż 4.\n\nZyskujesz atrybut: „Tatuowane glify”:\n\nTatuowane glify:\nMożesz wykonać glif w postaci tatuażu. Tatuowanie glifu zadaje 1d4 zwykłych obrażeń i kosztuje tyle samo co wykonanie glifu za pomocą opiłków konstancjum. Wytatuowany Glif możne aktywować  jedynie jego właściciel i może to robić wielokrotnie. Zaklęcia rzucane w ten sposób zużywają standardową ilość punktów energii z opisu zaklęcia, ale zużywają jedynie jeden Punkt Akcji do aktywacji i zero Punktów Akcji do podrzymywania.",
+      "desc": "Wpadasz na pomysł połączenia tuszu do tatuaży z konstancjum i tatuowania nim sobie glifów. Jest to droga i bolesna procedura, ale skutkuje ona zyskaniem możliwości rzuania potężnych zaklęć.\n\nW przerwach od nauki tatuażu uczysz się zaklęcia o złożoności nie wyższej niż 4.\n\nZyskujesz atrybut: „Tatuowane glify” lub jeden poziom doświadczenia w umiejętności „Wiedza Tajemna”:\n\nTatuowane glify (T. Wiedza Tajemna):\nMożesz wykonać glif w postaci tatuażu. Tatuowanie glifu zadaje 1d4 zwykłych obrażeń i kosztuje tyle samo co wykonanie glifu za pomocą opiłków konstancjum. Wytatuowany Glif możne aktywować  jedynie jego właściciel i może to robić wielokrotnie. Zaklęcia rzucane w ten sposób zużywają standardową ilość punktów energii z opisu zaklęcia, ale zużywają jedynie jeden Punkt Akcji do aktywacji i zero Punktów Akcji do podrzymywania.",
       "hoverText": "",
       "fi": -69.22,
       "theta": 51.04,
@@ -5772,7 +5912,7 @@
           "74744"
         ]
       ],
-      "cost": 3,
+      "cost": 5,
       "temperature": 3000,
       "exclGroup": null,
       "effects": [
@@ -5791,14 +5931,16 @@
           "type": "attribute",
           "key": "Tatuowane glify",
           "description": "Możesz wykonać glif w postaci tatuażu. Tatuowanie glifu zadaje 1d4 zwykłych obrażeń i kosztuje tyle samo co wykonanie glifu za pomocą opiłków konstancjum. Wytatuowany Glif możne aktywować  jedynie jego właściciel i może to robić wielokrotnie. Zaklęcia rzucane w ten sposób zużywają standardową ilość punktów energii z opisu zaklęcia, ale zużywają jedynie jeden Punkt Akcji do aktywacji i zero Punktów Akcji do podrzymywania.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "wiedzaMagiczna"
         }
       ]
     },
     {
       "id": "51352",
       "name": "Czarnoksięstwo",
-      "desc": "Wchodzisz w posiadanie jednej z niezwykle rzadkich i kontrowersyjnych czarnych ksiąg. Uczysz się także korzystania z niej.\n\nW trakcie nauki korzystania z księgi uczysz się czaru o złożoności nie większej niż 4.\n\nZyskujesz atrybut: „Czarnoksięstwo”:\n\nCzarnoksięstwo:\nZamiast zużywać krwi lub zamienników do kreślenia glifów możesz przygotowywać swoje rytuały ryjąc w czarnej księdze. Czarna księga może zastąpić Ci ilość fiolek krwi równą twojemu poziomowi doświadczenia w Wiedzy Tajemnej pomnożonemu przez 6. Liczbę tą nazywamy maksymalną liczbą ładunków. Ryjąc glif w czarnej księdze zużywasz liczbę ładunków równą ilości wymaganych przez glif fiolek krwi. Raz na 25 godzin możesz zresetować księgę, co usuwa wszystkie wyryte w niej glify i przywraca jej ilość ładunków równą twojej improwizacji Wiedzy Tajemnej pomnożonej przez 6. Jeżeli liczba ładunków spadnie do zera księga psuje się i nie może odzyskać ładunków. Musisz wtedy znaleźć nową księgę.",
+      "desc": "Wchodzisz w posiadanie jednej z niezwykle rzadkich i kontrowersyjnych czarnych ksiąg. Uczysz się także korzystania z niej.\n\nW trakcie nauki korzystania z księgi uczysz się czaru o złożoności nie większej niż 4.\n\nZyskujesz atrybut: „Czarnoksięstwo” lub jeden poziom doświadczenia w umiejętności „Wiedza Tajemna”:\n\nCzarnoksięstwo (T. Wiedza Tajemna):\nZamiast zużywać krwi lub zamienników do kreślenia glifów możesz przygotowywać swoje rytuały ryjąc w czarnej księdze. Czarna księga może zastąpić Ci ilość fiolek krwi równą twojemu poziomowi doświadczenia w Wiedzy Tajemnej pomnożonemu przez 6. Liczbę tą nazywamy maksymalną liczbą ładunków. Ryjąc glif w czarnej księdze zużywasz liczbę ładunków równą ilości wymaganych przez glif fiolek krwi. Raz na 25 godzin możesz zresetować księgę, co usuwa wszystkie wyryte w niej glify i przywraca jej ilość ładunków równą twojej improwizacji Wiedzy Tajemnej pomnożonej przez 6. Jeżeli liczba ładunków spadnie do zera księga psuje się i nie może odzyskać ładunków. Musisz wtedy znaleźć nową księgę.",
       "hoverText": "",
       "fi": -80.78,
       "theta": 51.04,
@@ -5810,7 +5952,7 @@
           "74744"
         ]
       ],
-      "cost": 3,
+      "cost": 5,
       "temperature": 3000,
       "exclGroup": null,
       "effects": [
@@ -5829,14 +5971,16 @@
           "type": "attribute",
           "key": "Czarnoksięstwo",
           "description": "Zamiast zużywać krwi lub zamienników do kreślenia glifów możesz przygotowywać swoje rytuały ryjąc w czarnej księdze. Czarna księga może zastąpić Ci ilość fiolek krwi równą twojemu poziomowi doświadczenia w Wiedzy Tajemnej pomnożonemu przez 6. Liczbę tą nazywamy maksymalną liczbą ładunków. Ryjąc glif w czarnej księdze zużywasz liczbę ładunków równą ilości wymaganych przez glif fiolek krwi. Raz na 25 godzin możesz zresetować księgę, co usuwa wszystkie wyryte w niej glify i przywraca jej ilość ładunków równą twojej improwizacji Wiedzy Tajemnej pomnożonej przez 6. Jeżeli liczba ładunków spadnie do zera księga psuje się i nie może odzyskać ładunków. Musisz wtedy znaleźć nową księgę.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "wiedzaMagiczna"
         }
       ]
     },
     {
       "id": "4525",
       "name": "Precyzyjne Glify",
-      "desc": "Jedną z najważniejszych umiejętności, którą musi posiąść każdy aspirujący mag jest uważność i cierpliwość podczas odtwarzania glifów. Doskonaląc tą cnotę uczysz się rzucania potężniejszych zaklęć.\n\nUczysz się jednego zaklęcia o złożoności nie większej niż 2.\n\nDodatkowo zyskujesz atut „Precyzyjne glify”:\n\nPrecyzyjne glify:\nGdy tworzysz glify możesz wydłużyć czas ich tworzenia o 1 PA na zużytą fiolkę krwi dłużej. Aktywowanie wykonanego tak glifu lub wszystkie czary i rytuały wykonywane z jego pomocą kosztuje o 1 PE mniej.  ",
+      "desc": "Jedną z najważniejszych umiejętności, którą musi posiąść każdy aspirujący mag jest uważność i cierpliwość podczas odtwarzania glifów. Doskonaląc tą cnotę uczysz się rzucania potężniejszych zaklęć.\n\nUczysz się jednego zaklęcia o złożoności nie większej niż 2.\n\nDodatkowo zyskujesz atut „Precyzyjne glify” lub jeden poziom doświadczenia w umiejętności „Wykuwanie Zaklęć”:\n\nPrecyzyjne glify (T. Wykuwanie Zaklęć):\nGdy tworzysz glify możesz wydłużyć czas ich tworzenia o 1 PA na zużytą fiolkę krwi dłużej. Aktywowanie wykonanego tak glifu lub wszystkie czary i rytuały wykonywane z jego pomocą kosztuje o 1 PE mniej.  ",
       "hoverText": "",
       "fi": -61.23,
       "theta": 46.05,
@@ -5867,14 +6011,16 @@
           "type": "attribute",
           "key": "Precyzyjne glify",
           "description": "Gdy tworzysz glify możesz wydłużyć czas ich tworzenia o 1 PA na zużytą fiolkę krwi dłużej. Aktywowanie wykonanego tak glifu lub wszystkie czary i rytuały wykonywane z jego pomocą kosztuje o 1 PE mniej.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "wykuwanieZaklec"
         }
       ]
     },
     {
       "id": "2543",
       "name": "Szybko i Sprawnie",
-      "desc": "Uczysz się szybkiego nakreślania glifów.\n\nUczysz się jednego zaklęcia o maksymalnej złożoności równej 2.\n\nZyskujesz także atrybut: „Szybko i sprawnie”:\n\nSzybko i sprawnie:\nZmniejsza czas nakreślania glifów (w Punktach Akcji) oraz ich koszt (w fiolkach krwi) o połowę (zaokrąglamy w górę).",
+      "desc": "Uczysz się szybkiego nakreślania glifów.\n\nUczysz się jednego zaklęcia o maksymalnej złożoności równej 2.\n\nZyskujesz także atrybut: „Szybko i sprawnie” lub jeden poziom doświadczenia w umiejętności „Wykuwanie Zaklęć”:\n\nSzybko i sprawnie (T. Wykuwanie Zaklęć):\nZmniejsza czas nakreślania glifów (w Punktach Akcji) oraz ich koszt (w fiolkach krwi) o połowę (zaokrąglamy w górę).",
       "hoverText": "",
       "fi": -88.77,
       "theta": 46.05,
@@ -5905,14 +6051,16 @@
           "type": "attribute",
           "key": "Szybko i sprawnie",
           "description": "Zmniejsza czas nakreślania glifów (w Punktach Akcji) oraz ich koszt (w fiolkach krwi) o połowę (zaokrąglamy w górę).",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "wykuwanieZaklec"
         }
       ]
     },
     {
       "id": "74744",
       "name": "Lewitujący Glif",
-      "desc": "Uczysz się kontruować glify używając samej istoty eterycznej, co dla niewykształconego obserwatora wygląda jakby udawało ci się wykonywać je z powietrza.\n\nUczysz się jednego czaru o złożoności nie wyższej niż 5.\n\nDodatkowo zyskujesz atrybut: „Lewitujące glify”:\n\nLewitujące glify:\nMożesz konstruować lewitujące w przestrzeni lub „przyczepione” do jakiejś powierzchni (np.tarczy lub kartki książki) lewitujące eteryczne glify. Do kontrukcji tych glifów używasz punktów energii w ilości połowy kosztu zaklęcia (zaokrąglonego w dół). Aktywacja glifów wymaga Punktów Energii w ilości połowy kosztu zaklęcia.",
+      "desc": "Uczysz się kontruować glify używając samej istoty eterycznej, co dla niewykształconego obserwatora wygląda jakby udawało ci się wykonywać je z powietrza.\n\nUczysz się jednego czaru o złożoności nie wyższej niż 5.\n\nDodatkowo zyskujesz atrybut: „Lewitujące glify” lub jeden poziom doświadczenia w umiejętności „Wiedza Tajemna”:\n\nLewitujące glify (T. Wiedza Tajemna):\nMożesz konstruować lewitujące w przestrzeni lub „przyczepione” do jakiejś powierzchni (np.tarczy lub kartki książki) lewitujące eteryczne glify. Do kontrukcji tych glifów używasz punktów energii w ilości połowy kosztu zaklęcia (zaokrąglonego w dół). Aktywacja glifów wymaga Punktów Energii w ilości połowy kosztu zaklęcia.",
       "hoverText": "",
       "fi": -75.00000000000001,
       "theta": 53.82,
@@ -5924,7 +6072,7 @@
           "63643"
         ]
       ],
-      "cost": 3,
+      "cost": 5,
       "temperature": 3000,
       "exclGroup": null,
       "effects": [
@@ -5943,14 +6091,16 @@
           "type": "attribute",
           "key": "Lewitujące glify",
           "description": "Możesz konstruować lewitujące w przestrzeni lub „przyczepione” do jakiejś powierzchni (np.tarczy lub kartki książki) lewitujące eteryczne glify. Do kontrukcji tych glifów używasz punktów energii w ilości połowy kosztu zaklęcia (zaokrąglonego w dół). Aktywacja glifów wymaga Punktów Energii w ilości połowy kosztu zaklęcia.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "wiedzaMagiczna"
         }
       ]
     },
     {
       "id": "522532",
       "name": "Diabeł Tkwi w Szczegółach",
-      "desc": "W teorii glify nie potrzebują żadnej energii do aktywacji, lecz niewielkie niedoskonałości powodują, że tak zwykle nie jest. I o ile ideału nie da się osiągnąć, z dostatecznie dużą ilością czasu i środków można zajść dowolnie blisko...\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności „Wiedza Tajemna” .\n\nZyskujesz także atrybut „Idealny glif”:\nIdealny glif:\nPodczas pełnego odpoczynku możesz, jeżeli jest to jedyna twoja aktywność w tym czasie (poza odpoczynkiem). Stworzyć perfekcyjny glif. Stworzenie go zużywa dwarazy więcej zasobów niż zwykle. Aktywacja takiego glifu nie wymaga Punktów Akcji ani Punktów Energii.",
+      "desc": "W teorii glify nie potrzebują żadnej energii do aktywacji, lecz niewielkie niedoskonałości powodują, że tak zwykle nie jest. I o ile ideału nie da się osiągnąć, z dostatecznie dużą ilością czasu i środków można zajść dowolnie blisko...\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności „Wiedza Tajemna” .\n\nZyskujesz także atrybut „Idealny glif” lub jeden poziom doświadczenia w umiejętności „Wykuwanie Zaklęć”:\n\nIdealny glif (T. Wykuwanie Zaklęć):\nPodczas pełnego odpoczynku możesz, jeżeli jest to jedyna twoja aktywność w tym czasie (poza odpoczynkiem). Stworzyć perfekcyjny glif. Stworzenie go zużywa dwarazy więcej zasobów niż zwykle. Aktywacja takiego glifu nie wymaga Punktów Akcji ani Punktów Energii.",
       "hoverText": "",
       "fi": -64.01,
       "theta": 57.64,
@@ -5987,7 +6137,7 @@
     {
       "id": "96562",
       "name": "Jak się człowiek spieszy...",
-      "desc": "Uczysz się bardzo szybkiego kreślenia glifów. Niestety stowrzone tak glify są niestabline.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności Wiedza Tajemna.\n\nDodatkowo zyskujesz atrybut: „...to się diabeł cieszy”\n\n...to się diabeł cieszy:\nMożesz stworzyć glif w dwukrotnie tyle Punktów Akcji ile zwykle potrzeba by rzucić wywoływane przez niego zaklęcie lub w 10 Punktów Akcji (obowiązuje wyższa wartość). Gdy tworzysz glif w ten sposób rzuć 1d6 gdy kończysz kreślić glif:\n\nJeżeli wypadnie 1 glif aktywuje się od razu.\nJeżeli wypadnie 2,3,4 lub 5 nic się nie dzieje.\njeżeli wypadnie 6 glif niszczy się sam w potężnej implozji zadając 1d4 obrażeń obuchowych wszyskim istotom w odległości 5 jednostek od środka glifu.",
+      "desc": "Uczysz się bardzo szybkiego kreślenia glifów. Niestety stowrzone tak glify są niestabline.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności Wiedza Tajemna.\n\nDodatkowo zyskujesz atrybut: „...to się diabeł cieszy” lub jeden poziom doświadczenia w umiejętności „Wykuwanie Zaklęć”:\n\n...to się diabeł cieszy (T. Wykuwanie Zaklęć):\nMożesz stworzyć glif w dwukrotnie tyle Punktów Akcji ile zwykle potrzeba by rzucić wywoływane przez niego zaklęcie lub w 10 Punktów Akcji (obowiązuje wyższa wartość). Gdy tworzysz glif w ten sposób rzuć 1d6 gdy kończysz kreślić glif:\n\nJeżeli wypadnie 1 glif aktywuje się od razu.\nJeżeli wypadnie 2,3,4 lub 5 nic się nie dzieje.\njeżeli wypadnie 6 glif niszczy się sam w potężnej implozji zadając 1d4 obrażeń obuchowych wszyskim istotom w odległości 5 jednostek od środka glifu.",
       "hoverText": "",
       "fi": -85.99,
       "theta": 57.64,
@@ -6017,14 +6167,16 @@
           "type": "attribute",
           "key": "...to się diabeł cieszy",
           "description": "Możesz stworzyć glif w dwukrotnie tyle Punktów Akcji ile zwykle potrzeba by rzucić wywoływane przez niego zaklęcie lub w 10 Punktów Akcji (obowiązuje wyższa wartość). Gdy tworzysz glif w ten sposób rzuć 1d6 gdy kończysz kreślić glif:\n\nJeżeli wypadnie 1 glif aktywuje się od razu.\nJeżeli wypadnie 2,3,4 lub 5 nic się nie dzieje.\njeżeli wypadnie 6 glif niszczy się sam w potężnej implozji zadając 1d4 obrażeń obuchowych wszyskim istotom w odległości 5 jednostek od środka glifu.",
-          "bonuses": []
+          "bonuses": [],
+          "training": true,
+          "trainingAbility": "wykuwanieZaklec"
         }
       ]
     },
     {
       "id": "3125",
       "name": "Mistrzostwo Magii",
-      "desc": "Używając glifów konstruujesz mistrzowskie filakterium. Pozwala ono przetrzymywać nieograniczoną ilość krwi.\n\nUczysz się jednego zaklęcia o poziomie złożoności nie wyższym niż 6.",
+      "desc": "Używając glifów konstruujesz mistrzowskie filakterium. Pozwala ono przetrzymywać nieograniczoną ilość krwi.\n\nUczysz się jednego zaklęcia o poziomie złożoności nie wyższym niż 6.\n\nDodatkowo uczysz się jak używać glifów do wykonywania potężnych rytuałów co odzwierciedla atrybut „Rytualne Glify”:\n\nRytualne Glify:\nMożesz, po bardzo długim i szczegółowym planowaniu skonstruować własny rytuał oparty o glify szkół z którymi udało Ci się zaznajomić.",
       "hoverText": "",
       "fi": -75.00000000000001,
       "theta": 50,
@@ -6049,6 +6201,12 @@
             "destruction"
           ],
           "maxComplexity": 6
+        },
+        {
+          "type": "attribute",
+          "key": "Rytualne Glify",
+          "description": "Możesz, po bardzo długim i szczegółowym planowaniu skonstruować własny rytuał oparty o glify szkół z którymi udało Ci się zaznajomić.",
+          "bonuses": []
         }
       ]
     }

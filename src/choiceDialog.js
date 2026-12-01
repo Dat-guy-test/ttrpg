@@ -17,18 +17,24 @@
 //   - "Zrezygnuj z wybierania tego atrybutu" — closes the dialog and
 //     reports `null`, which makes the caller NOT activate the perk.
 //
-// Exports (both return a Promise):
+// Exports (all return a Promise):
 //   chooseAttributes({ nodeName, options, count }) → number[] | null
 //       indexes into `options`, or null if the player backed out.
 //   chooseSpells({ nodeName, spells, count, schools, maxComplexity }) → string[] | null
 //       spell ids, or null if the player backed out.
+//   askTrainingExchange({ attributeName, description, abilityLabel }) → boolean
+//       true = exchange the new training attribute for +1 Doświadczenia.
+//   chooseTrainingReplacement({ currentName, candidates }) → candidate | null
+//       picks another training attribute to swap in (Character tab).
+//
+// Training attributes are shown with their " (T. <umiejętność>)" suffix.
 //
 // Imports only characterState.js / spellSchema.js / listControls.js, so
 // perkEffects.js can import this without creating a cycle.
 // ============================================================
 
 import './choiceDialog.css';
-import { ABILITIES_CONFIG, ATTRIBUTE_BONUS_KINDS } from './characterState.js';
+import { ABILITIES_CONFIG, ATTRIBUTE_BONUS_KINDS, formatAttributeName } from './characterState.js';
 import { SPELL_SCHOOLS, CASTING_METHODS } from './spellSchema.js';
 import {
     renderFiltersHTML, wireFilterControls, parseBound, matchesText,
@@ -254,7 +260,7 @@ const ATTRIBUTE_COMPARATORS = {
 };
 
 /**
- * @param {{nodeName:string, options:{name:string, description?:string, bonuses?:object[]}[], count:number}} p
+ * @param {{nodeName:string, options:{name:string, description?:string, bonuses?:object[], training?:boolean, trainingAbility?:string}[], count:number}} p
  * @returns {Promise<number[]|null>} chosen option indexes, or null if the player gave up
  */
 export function chooseAttributes({ nodeName, options, count }) {
@@ -263,7 +269,7 @@ export function chooseAttributes({ nodeName, options, count }) {
     const items = options.map((o, i) => ({
         id: String(i),
         index: i,
-        name: o.name,
+        name: formatAttributeName(o.name, o.training ? o.trainingAbility : null),
         meta: bonusSummary(o.bonuses),
         preview: truncate(o.description || ''),
         searchText: `${o.name}\n${o.description || ''}`,
@@ -299,6 +305,118 @@ export function chooseAttributes({ nodeName, options, count }) {
             return true;
         },
     }).then(ids => (ids === null ? null : ids.map(Number)));
+}
+
+
+// ============================================================
+// Training attributes
+// ============================================================
+
+/**
+ * Small yes/no pop-up shown right after a perk grants a training
+ * attribute: keep it, or exchange it for +1 Doświadczenia in its
+ * training ability. Escape / closing = keep the attribute.
+ * @param {{attributeName:string, description?:string, abilityLabel:string}} p
+ * @returns {Promise<boolean>} true = exchange for the bonus level
+ */
+export function askTrainingExchange({ attributeName, description, abilityLabel }) {
+    return new Promise((resolve) => {
+        const overlay = document.createElement('div');
+        overlay.className = 'choiceModal';
+        overlay.innerHTML = `
+            <div class="choicePanel" role="dialog" aria-modal="true" aria-labelledby="trainingPanelTitle" style="width:min(34em,100%);">
+                <h2 class="choicePanel-title" id="trainingPanelTitle">Atrybut treningowy</h2>
+                <p class="choicePanel-intro">
+                    Zdobywasz atrybut treningowy <strong>${escapeHtml(attributeName)}</strong>.
+                    Możesz go zachować albo wymienić na <strong>jeden poziom doświadczenia</strong>
+                    w umiejętności <strong>${escapeHtml(abilityLabel)}</strong>.
+                    Wymiany można później dokonać (i ją cofnąć) na Karcie Postaci.
+                </p>
+                ${description ? `<p class="choiceRow-desc" style="white-space:pre-line; max-height:14em; overflow-y:auto;">${escapeHtml(truncate(description, 900))}</p>` : ''}
+                <div class="choicePanel-footer">
+                    <button type="button" class="charBtn" id="training-keep">Zachowaj atrybut</button>
+                    <button type="button" class="charBtn" id="training-exchange">Wymień na +1 poziom doświadczenia (${escapeHtml(abilityLabel)})</button>
+                </div>
+            </div>
+        `;
+
+        let closed = false;
+        function close(result) {
+            if (closed) return;
+            closed = true;
+            document.removeEventListener('keydown', onKeyDown, true);
+            overlay.remove();
+            resolve(result);
+        }
+        function onKeyDown(e) {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                e.stopPropagation();
+                close(false);
+            }
+        }
+        document.addEventListener('keydown', onKeyDown, true);
+
+        overlay.querySelector('#training-keep').addEventListener('click', () => close(false));
+        overlay.querySelector('#training-exchange').addEventListener('click', () => close(true));
+
+        document.body.appendChild(overlay);
+        overlay.querySelector('#training-keep').focus();
+    });
+}
+
+/**
+ * Pick-one list of training attributes the player may swap in.
+ * @param {{currentName:string, candidates:{name:string, description?:string, bonuses?:object[], trainingAbility:string}[]}} p
+ * @returns {Promise<object|null>} the chosen candidate, or null if the player gave up
+ */
+export function chooseTrainingReplacement({ currentName, candidates }) {
+    const items = candidates.map((c, i) => ({
+        id: String(i),
+        index: i,
+        name: formatAttributeName(c.name, c.trainingAbility),
+        meta: bonusSummary(c.bonuses),
+        preview: truncate(c.description || ''),
+        searchText: `${c.name}\n${c.description || ''}`,
+        ability: c.trainingAbility,
+    }));
+
+    const abilityKeys = [...new Set(candidates.map(c => c.trainingAbility))];
+    const abilityOptions = ABILITIES_CONFIG.filter(a => abilityKeys.includes(a.key))
+        .map(a => ({ value: a.key, label: a.label }));
+
+    const filterRows = [
+        [
+            { type: 'text', id: 'choice-search', key: 'search', placeholder: 'Szukaj atrybutu po nazwie…', flex: 2 },
+            { type: 'checkbox', id: 'choice-searchdesc', key: 'searchDesc', label: 'Szukaj też w opisie' },
+        ],
+        [
+            { type: 'select', id: 'choice-ability', key: 'ability', flex: 1, options: [
+                { value: '', label: '— Dowolna umiejętność treningu —' },
+                ...abilityOptions,
+            ] },
+            { type: 'select', id: 'choice-sort', key: 'sortBy', label: 'Sortuj wg:', options: [
+                { value: 'name', label: 'Nazwy (A-Z)' },
+                { value: 'nameDesc', label: 'Nazwy (Z-A)' },
+            ] },
+        ],
+    ];
+
+    return runDialog({
+        title: `Zamiana atrybutu — ${currentName}`,
+        introHtml: 'Wybierz <strong>jeden</strong> atrybut treningowy, który zastąpi obecny. '
+            + 'Zamianę można później cofnąć na Karcie Postaci.',
+        items,
+        count: 1,
+        filters: { search: '', searchDesc: false, ability: '', sortBy: 'name' },
+        filterRows,
+        comparators: ATTRIBUTE_COMPARATORS,
+        predicate: (item, f) => {
+            if (!matchesText(f.searchDesc ? item.searchText : item.name, f.search)) return false;
+            if (f.ability && item.ability !== f.ability) return false;
+            return true;
+        },
+    }).then(ids => (ids === null ? null : candidates[Number(ids[0])]));
 }
 
 

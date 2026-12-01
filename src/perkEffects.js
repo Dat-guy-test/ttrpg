@@ -15,6 +15,14 @@
 //   'spellUnlock' / 'spellSchoolUnlock' — spellState.js
 //   'attributeChoice'  — the player picks attributes from a list
 //
+// TRAINING ATTRIBUTES: an 'attribute' effect, or an 'attributeChoice'
+// option, may carry `training: true` + `trainingAbility: <ability key>`.
+// It is then passed to setAttributeSource() as a training attribute (see
+// characterState.js's ATRYBUTY TRENINGOWE section). Right after a perk is
+// activated by the player, promptTrainingExchanges() offers to exchange
+// each newly-granted training attribute for +1 Doświadczenia in its
+// training ability (it can also be done later on the Character tab).
+//
 // PLAYER CHOICES (attributeChoice / spellSchoolUnlock)
 //   collectNodeChoices(node) — async; opens choiceDialog.js and returns
 //        { attr: {[effectIndex]: number[]}, spell: {[effectIndex]: id|null} }
@@ -29,18 +37,11 @@
 //   applyNodeEffect(node, { restoring: true, savedChoices, savedSpellChoices })
 //   skips 'currency'/'item' (already persisted) and never opens a dialog.
 //
-// PERFORMANCE NOTES (changes vs. the previous version)
-//   Every applyNodeEffect()/removeNodeEffect() used to synchronously
-//   re-render the Character, Equipment AND Arkana sheets — on a reload
-//   with ~40 active perks that was >100 full innerHTML rebuilds before
-//   the first frame, for tabs nobody was looking at. Now:
-//     - refreshes are COALESCED (one per sheet per task, via microtask),
-//       and
-//     - a sheet is only re-rendered while its tab is visible; a hidden
-//       sheet is just marked dirty and re-rendered the moment its tab is
-//       opened (listener on the tab bar, which fires after openTab()).
-//   Rendering always reads live state, so what the player sees is the
-//   same as before.
+// PERFORMANCE NOTES
+//   Sheet refreshes are COALESCED (one per sheet per task, via
+//   microtask), and a sheet is only re-rendered while its tab is
+//   visible; a hidden sheet is just marked dirty and re-rendered the
+//   moment its tab is opened.
 // ============================================================
 
 import AppState from './appState.js';
@@ -50,6 +51,10 @@ import {
     setPerksTaken,
     setAttributeSource,
     clearAttributeSource,
+    getTrainingSlots,
+    swapTrainingToAbility,
+    formatAttributeName,
+    ABILITIES_CONFIG,
     EFFECT_TYPES,
 } from './characterState.js';
 import { addCurrency, addItemQuantity, getCurrency, getItemQuantity } from './equipmentState.js';
@@ -64,7 +69,7 @@ import {
     saveAttributeChoiceSelection, clearAttributeChoiceSelection,
     saveSpellSchoolChoice, clearSpellSchoolChoice,
 } from './treePersistence.js';
-import { chooseAttributes, chooseSpells } from './choiceDialog.js';
+import { chooseAttributes, chooseSpells, askTrainingExchange } from './choiceDialog.js';
 
 
 // ============================================================
@@ -148,6 +153,11 @@ function spellGrantKey(effect) {
 
 function emptyChoices() {
     return { attr: {}, spell: {} };
+}
+
+/** The training ability of a plain 'attribute' effect / 'attributeChoice' option, or null. */
+function trainingAbilityOf(entry) {
+    return entry && entry.training && entry.trainingAbility ? entry.trainingAbility : null;
 }
 
 /** @returns {boolean} true only if collectNodeChoices() would really open a dialog for this node. */
@@ -238,7 +248,7 @@ function applyAttributeChoiceEffect(node, effect, index, chosen) {
     chosenIndexes.forEach(optIdx => {
         const opt = options[optIdx];
         if (!opt) return;
-        setAttributeSource(opt.name, `node:${node.nodeId}:${index}:${optIdx}`, opt.description || '', opt.bonuses || []);
+        setAttributeSource(opt.name, `node:${node.nodeId}:${index}:${optIdx}`, opt.description || '', opt.bonuses || [], trainingAbilityOf(opt));
     });
 }
 
@@ -253,6 +263,36 @@ function applySpellSchoolUnlockEffect(node, effect, index, chosenSpellId) {
     saveSpellSchoolChoice(node.nodeId, index, chosenId);
 
     addSpellSchoolGrant(sourceId, effect.schools || [], effect.maxComplexity, chosenId);
+}
+
+
+// ============================================================
+// Training attributes — "exchange for a bonus level?" pop-up
+// ============================================================
+
+/**
+ * For every training attribute this node currently grants and that
+ * hasn't been exchanged yet, asks (one pop-up each) whether to swap it
+ * for +1 Doświadczenia in its training ability. Called right after the
+ * player activates a perk; the same exchange is always available later
+ * on the Character tab.
+ * @param {import('./TreeNode.js').TreeNode} node
+ */
+export async function promptTrainingExchanges(node) {
+    const prefix = `node:${node.nodeId}:`;
+    const slots = getTrainingSlots().filter(s => s.slotId.startsWith(prefix) && !s.swap);
+
+    for (const slot of slots) {
+        const abilityCfg = ABILITIES_CONFIG.find(a => a.key === slot.ability);
+        const exchange = await askTrainingExchange({
+            attributeName: formatAttributeName(slot.name, slot.ability),
+            description: slot.description,
+            abilityLabel: abilityCfg ? abilityCfg.label : slot.ability,
+        });
+        if (exchange) swapTrainingToAbility(slot.slotId);
+    }
+
+    if (slots.length) refreshSheets();
 }
 
 
@@ -294,7 +334,7 @@ export function applyNodeEffect(node, opts = {}) {
         const sourceId = `node:${node.nodeId}:${index}`;
 
         if (effect.type === 'attribute') {
-            setAttributeSource(effect.key, sourceId, effect.description || '', effect.bonuses || []);
+            setAttributeSource(effect.key, sourceId, effect.description || '', effect.bonuses || [], trainingAbilityOf(effect));
         } else if (effect.type === 'attributeChoice') {
             if (deferred) return; // applied once the dialog closes — see below
             applyAttributeChoiceEffect(node, effect, index, attrPick(index));
@@ -330,6 +370,12 @@ export function applyNodeEffect(node, opts = {}) {
             });
             refreshSheets();
         });
+    }
+
+    // A perk freshly activated by the player (TreeNode.onClick passes `choices`):
+    // offer to exchange its training attributes for a bonus level right away.
+    if (!restoring && opts.choices) {
+        promptTrainingExchanges(node).catch(err => console.error('perkEffects: training prompt failed.', err));
     }
 }
 

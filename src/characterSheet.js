@@ -13,6 +13,12 @@
 // displayed read-only here. See characterState.js for how each is
 // computed.
 //
+// "Atrybuty Treningowe" section: every training attribute granted by an
+// active perk can be exchanged for +1 Doświadczenia in its training
+// ability, or for another training attribute (with a GM-permission
+// warning), and each exchange can be undone at any time. See
+// characterState.js's ATRYBUTY TRENINGOWE section.
+//
 // Toolbar also hosts the app-wide "character data" actions:
 //   - "Resetuj Wszystko" — see resetAll.js's resetEverything(). Wipes
 //     tree progress (perks taken), the character sheet, equipment,
@@ -56,13 +62,22 @@ import {
         computePoolAvailable,
         getFieldPoolAllocation,
         adjustPoolAllocation,
+        getAttributeDisplayName,
+        formatAttributeName,
+        getTrainingSlots,
+        swapTrainingToAbility,
+        swapTrainingToAttribute,
+        revertTraining,
 } from './characterState.js';
 import { resetEverything } from './resetAll.js';
 import { downloadCharacterExport, importCharacterFromObject } from './characterExport.js';
 import { printCharacterSheet } from './characterPrintSheet.js';
 import { refreshPremadeCharacterButton } from './premadeCharacters.js';
+import { chooseTrainingReplacement } from './choiceDialog.js';
 
 const CHARACTERISTIC_POOL = POINT_POOLS_CONFIG.find(p => p.key === 'characteristicPoints');
+
+const TRAINING_SWAP_WARNING = 'Uwaga, atrybut powinno zmieniać się nie częściej niż raz na sesję i tylko za pozwoleniem MG!';
 
 let rootEl = null;
 
@@ -109,6 +124,7 @@ function render() {
     </div>
     ${renderProficienciesSection()}
     ${renderAttributesSection()}
+    ${renderTrainingSection()}
     ${renderPerksSection()}
     </div>
     `;
@@ -357,6 +373,8 @@ function renderProficienciesList() {
  * never appear twice even though multiple perks may be the ones
  * granting it.
  *
+ * Training attributes are shown with a " (T. <umiejętność>)" suffix.
+ *
  * An Atrybut can ALSO carry one or more numeric Doświadczenie/
  * Improwizacja bonuses (see characterState.js's ATTRIBUTE_BONUS_KINDS)
  * — those are already reflected live in the Umiejętności table above
@@ -404,12 +422,131 @@ function renderAttributesList() {
         const bonusSummary = formatAttributeBonuses(entry);
         return `
     <li class="charListRow charListRow-attribute">
-    <span class="charAttribute-name">${escapeHtml(name)}</span>
+    <span class="charAttribute-name">${escapeHtml(getAttributeDisplayName(name))}</span>
     <span class="charAttribute-desc">${escapeHtml(entry.description)}</span>
     ${bonusSummary ? `<span class="charAttribute-bonus">${bonusSummary}</span>` : ''}
     </li>
     `;
     }).join('') + '</ul>';
+}
+
+
+// ---- Atrybuty Treningowe ------------------------------------------------
+
+function abilityLabel(key) {
+    const cfg = ABILITIES_CONFIG.find(a => a.key === key);
+    return cfg ? cfg.label : key;
+}
+
+/**
+ * Every training attribute defined anywhere in the skill tree (plain
+ * 'attribute' effects and 'attributeChoice' options flagged as
+ * training), de-duplicated by name — the pool a training attribute can
+ * be swapped for.
+ */
+function getTrainingCatalog() {
+    const out = new Map();
+    const nodes = (AppState.tr && AppState.tr.nodes) || [];
+    const add = (name, description, bonuses, ability) => {
+        if (!name || !ABILITIES_CONFIG.some(a => a.key === ability) || out.has(name)) return;
+        out.set(name, {
+            name,
+            description: description || '',
+            bonuses: (bonuses || []).map(b => ({ ...b })),
+            trainingAbility: ability,
+        });
+    };
+    for (const node of nodes) {
+        for (const e of (node.effects || [])) {
+            if (!e) continue;
+            if (e.type === 'attribute' && e.training) {
+                add(e.key, e.description, e.bonuses, e.trainingAbility);
+            } else if (e.type === 'attributeChoice') {
+                for (const o of (e.options || [])) {
+                    if (o && o.training) add(o.name, o.description, o.bonuses, o.trainingAbility);
+                }
+            }
+        }
+    }
+    return [...out.values()];
+}
+
+function renderTrainingSlotRow(slot) {
+    const aLabel = abilityLabel(slot.ability);
+    const swap = slot.swap;
+    const slotAttr = `data-training-slot="${escapeHtml(slot.slotId)}"`;
+
+    let status;
+    if (!swap) {
+        status = 'Aktywny atrybut.';
+    } else if (swap.mode === 'ability') {
+        status = `Wymieniony na +1 poziom doświadczenia w umiejętności ${aLabel}.`;
+    } else {
+        status = `Wymieniony na atrybut: ${formatAttributeName(swap.attr.name, swap.attr.trainingAbility)}.`;
+    }
+
+    const buttons = [];
+    if (swap) {
+        buttons.push(`<button class="charBtn charBtn-small" data-training-action="revert" ${slotAttr}>Przywróć atrybut</button>`);
+    }
+    if (!swap || swap.mode !== 'ability') {
+        buttons.push(`<button class="charBtn charBtn-small" data-training-action="ability" ${slotAttr}>Wymień na +1 dośw. (${escapeHtml(aLabel)})</button>`);
+    }
+    buttons.push(`<button class="charBtn charBtn-small" data-training-action="attribute" ${slotAttr}>${swap && swap.mode === 'attribute' ? 'Zmień na inny atrybut treningowy…' : 'Wymień na inny atrybut treningowy…'}</button>`);
+
+    return `
+    <li class="charListRow" style="flex-direction:column; align-items:flex-start;">
+        <span class="charAttribute-name">${escapeHtml(formatAttributeName(slot.name, slot.ability))}</span>
+        <span class="charAttribute-desc" style="white-space:pre-line;">${escapeHtml(status)}</span>
+        <span style="display:flex; flex-wrap:wrap; gap:0.4em;">${buttons.join('')}</span>
+    </li>
+    `;
+}
+
+/** "Atrybuty Treningowe" — empty string when no active perk grants a training attribute. */
+function renderTrainingSection() {
+    const slots = getTrainingSlots();
+    if (slots.length === 0) return '';
+    return `
+    <section class="charSection">
+    <h2 class="charSection-title">Atrybuty Treningowe</h2>
+    <ul class="charListRows">${slots.map(renderTrainingSlotRow).join('')}</ul>
+    <p class="charSection-hint">Atrybut treningowy można wymienić na jeden poziom doświadczenia w wskazanej umiejętności albo na inny atrybut treningowy (tylko za zgodą MG, nie częściej niż raz na sesję). Każdą wymianę można cofnąć — wymiana zostaje cofnięta także po wycofaniu atutu.</p>
+    </section>
+    `;
+}
+
+async function onTrainingAction(action, slotId) {
+    if (action === 'revert') {
+        if (revertTraining(slotId)) render();
+        return;
+    }
+    if (action === 'ability') {
+        if (swapTrainingToAbility(slotId)) render();
+        return;
+    }
+    if (action === 'attribute') {
+        const slot = getTrainingSlots().find(s => s.slotId === slotId);
+        if (!slot) return;
+
+        const candidates = getTrainingCatalog()
+            .filter(c => c.name !== slot.name && !CharacterState.attributes[c.name]);
+        if (candidates.length === 0) {
+            window.alert('Brak innych dostępnych atrybutów treningowych, na które można zamienić ten atrybut.');
+            return;
+        }
+
+        const picked = await chooseTrainingReplacement({
+            currentName: formatAttributeName(slot.name, slot.ability),
+            candidates,
+        });
+        if (picked === null) return;
+
+        if (!window.confirm(`${TRAINING_SWAP_WARNING}\n\nZamienić na: ${formatAttributeName(picked.name, picked.trainingAbility)}?`)) return;
+
+        if (swapTrainingToAttribute(slotId, picked)) render();
+        else window.alert('Nie udało się zamienić atrybutu.');
+    }
 }
 
 function renderPerksSection() {
@@ -562,6 +699,13 @@ function attachHandlers() {
         btn.addEventListener('click', () => {
             const { spendPool, spendPath, spendDelta } = btn.dataset;
             if (adjustPoolAllocation(spendPool, spendPath, Number(spendDelta))) render();
+        });
+    });
+
+    // ---- Atrybuty Treningowe: exchange / undo ----
+    rootEl.querySelectorAll('[data-training-action]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            onTrainingAction(btn.dataset.trainingAction, btn.dataset.trainingSlot);
         });
     });
 }

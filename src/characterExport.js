@@ -5,9 +5,10 @@
 // progress — taken perks + attribute-choice picks (treePersistence.js),
 // the character sheet (characterState.js: potencjał, resources,
 // damage, characteristics/abilities bases, player-spent pool points),
-// equipment (currency + inventory), known spells (specific +
-// school-based grants), and the Tworzenie Postaci/Użytkowanie/Level Up
-// stage (progressionState.js) — into one downloadable JSON file, and
+// training-attribute exchanges (characterState.js), equipment
+// (currency + inventory), known spells (specific + school-based
+// grants), and the Tworzenie Postaci/Użytkowanie/Level Up stage
+// (progressionState.js) — into one downloadable JSON file, and
 // can load that file back in.
 //
 // Deliberately EXCLUDED (this is a CHARACTER export, not a full save
@@ -26,13 +27,14 @@
 // ============================================================
 
 // Keep this list in sync with each module's own STORAGE_KEY constant:
-//   characterState.js   → 'ttrpgCharacterSheet.v2'
+//   characterState.js   → 'ttrpgCharacterSheet.v2' / 'ttrpgTrainingSwaps.v1'
 //   equipmentState.js   → 'ttrpgEquipment.v1'
 //   spellState.js       → 'ttrpgKnownSpells.v1' / 'ttrpgSpellSchoolGrants.v1'
 //   progressionState.js → 'ttrpgProgression.v1'
 //   treePersistence.js  → 'ttrpgTreeState.v1'
 const CHARACTER_STORAGE_KEYS = [
     'ttrpgCharacterSheet.v2',
+    'ttrpgTrainingSwaps.v1',
     'ttrpgEquipment.v1',
     'ttrpgKnownSpells.v1',
     'ttrpgSpellSchoolGrants.v1',

@@ -8,6 +8,8 @@
 // on it — completely separate from the on-screen Character Data tab,
 // which stays exactly as-is for editing.
 //
+// Training attributes are printed with their " (T. <umiejętność>)" suffix.
+//
 // Exports:
 //   printCharacterSheet() — called by characterSheet.js's "Drukuj"
 //                            button instead of window.print().
@@ -16,6 +18,7 @@
 import {
     CharacterState, computeStatValue, computeUdzwigValue, computeResourceMax, computeDamageTotal,
     computePotentialAvailable, ABILITIES_CONFIG, DAMAGE_ROWS_CONFIG, formatImprovisation,
+    getAttributeDisplayName,
 } from './characterState.js';
 import { getOwnedItems, getItemState, formatItemPrice, getCurrency, formatCurrencyParts } from './equipmentState.js';
 import { DAMAGE_TYPES, ATTACK_MODE_TYPES, HANDEDNESS_OPTIONS, formatDiceExpression } from './itemSchema.js';
@@ -142,8 +145,9 @@ function gatherData() {
             })),
         })),
 
+        // Training attributes carry their " (T. <umiejętność>)" suffix.
         attributes: Object.entries(CharacterState.attributes).map(([name, entry]) => ({
-            name, description: entry.description,
+            name: getAttributeDisplayName(name), description: entry.description,
         })),
 
         items: owned.map(i => ({

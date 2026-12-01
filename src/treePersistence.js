@@ -28,6 +28,10 @@
 //     spellSchoolChoiceSelections: { [nodeId]: { [effectIndex]: string|null } },
 //   }
 //
+// Training-attribute exchanges (characterState.js's trainingSwaps) have
+// their own storage key; markNodeInactive() below tells characterState.js
+// to forget a node's swaps when its perk is revoked.
+//
 // Exports:
 //   markNodeActive(nodeId) / markNodeInactive(nodeId)
 //     — called from TreeNode.js's onClick() whenever a node's
@@ -47,6 +51,8 @@
 //   resetTreeState()
 //     — called by resetAll.js's resetEverything().
 // ============================================================
+
+import { dropNodeTrainingSwaps } from './characterState.js';
 
 const STORAGE_KEY = 'ttrpgTreeState.v1';
 
@@ -97,12 +103,13 @@ export function markNodeActive(nodeId) {
     save();
 }
 
-/** Records that this node is no longer active, and drops any attributeChoice selections it had staged. */
+/** Records that this node is no longer active, and drops any attributeChoice selections / training swaps it had. */
 export function markNodeInactive(nodeId) {
     const id = String(nodeId);
     TreeState.activeNodeIds = TreeState.activeNodeIds.filter(x => x !== id);
     delete TreeState.attributeChoiceSelections[id];
     delete TreeState.spellSchoolChoiceSelections[id];
+    dropNodeTrainingSwaps(id);
     save();
 }
 

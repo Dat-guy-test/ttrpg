@@ -42,7 +42,9 @@
 // don't go through setPerkModifier()/computeStatValue() like
 // everything above; they have their own tiny source-tracked store —
 // see the ATRYBUTY section and setAttributeSource()/
-// clearAttributeSource() further down.
+// clearAttributeSource() further down. An Atrybut may additionally be
+// a "treningowy" (training) attribute — see the ATRYBUTY TRENINGOWE
+// part of that section.
 //
 // Currency and Items (equipmentState.js) are ALSO not numeric fields
 // here — they live in their own module entirely, with their own
@@ -514,6 +516,7 @@ export function saveCharacterState() {
 
 export function resetCharacterState() {
     Object.assign(CharacterState, buildDefaultState());
+    resetTrainingSwaps(); // training swaps are part of the character's own progress
     saveCharacterState();
 }
 
@@ -802,6 +805,7 @@ export function adjustPoolAllocation(poolKey, fieldPath, delta) {
 //         [sourceId]: {
 //           description: string,                                  // this source's text for this Atrybut
 //           bonuses: {key:string, kind:'experience'|'improvisation', amount:number}[], // this source's numeric grants, if any
+//           trainingAbility: string|null,                          // ABILITIES_CONFIG key if this is a training attribute
 //         },
 //       },
 //     }
@@ -814,6 +818,37 @@ export function adjustPoolAllocation(poolKey, fieldPath, delta) {
 // itself is only deleted once its `sources` dict goes empty. This
 // mirrors the "many modifiers, one sourceId per contributor" shape
 // used everywhere else in this file.
+//
+// ------------------------------------------------------------
+// ATRYBUTY TRENINGOWE (training attributes)
+// ------------------------------------------------------------
+// A perk's attribute (plain 'attribute' effect or an 'attributeChoice'
+// option) may carry `training: true` + `trainingAbility: <ability key>`.
+// Such an attribute:
+//   - is displayed everywhere with the suffix " (T. <ability label>)"
+//     (see formatAttributeName()),
+//   - can be exchanged for ONE bonus Doświadczenie level in its
+//     trainingAbility, or for ANY OTHER training attribute. Either
+//     exchange can be undone at any time.
+//
+// Each such grant is a "slot", identified by the attribute's source id.
+// The ORIGINAL attribute is always remembered in `trainingGrants`
+// (rebuilt live from the active perks, like every other perk derived
+// state); the player's choice for each slot lives in `trainingSwaps`,
+// which IS persisted (own localStorage key, bundled by
+// characterExport.js):
+//     trainingSwaps = { [slotId]: { mode:'ability' }
+//                               | { mode:'attribute', attr:{name, description, bonuses, trainingAbility} } }
+// No record = the original attribute is active.
+//
+// Applied state per slot:
+//   original   → attribute source `<slotId>`
+//   'ability'  → numeric modifier `train:<slotId>` (+1 Doświadczenia)
+//   'attribute'→ attribute source `<slotId>~swap` (the replacement)
+//
+// Revoking the perk clears whatever is applied (clearAttributeSource)
+// and treePersistence.js's markNodeInactive() calls
+// dropNodeTrainingSwaps() so the swap record is forgotten too.
 // ------------------------------------------------------------
 
 /** Valid targets for an Atrybut's numeric ability bonuses. */
@@ -821,6 +856,36 @@ export const ATTRIBUTE_BONUS_KINDS = [
     { value: 'experience',    label: 'Doświadczenie' },
     { value: 'improvisation', label: 'Improwizacja' },
 ];
+
+const TRAINING_STORAGE_KEY = 'ttrpgTrainingSwaps.v1';
+const TRAINING_SWAP_SUFFIX = '~swap';
+
+function isAbilityKey(key) {
+    return ABILITIES_CONFIG.some(a => a.key === key);
+}
+
+/** " (T. Siła)" for a valid ability key, '' otherwise. */
+export function trainingSuffix(abilityKey) {
+    const cfg = ABILITIES_CONFIG.find(a => a.key === abilityKey);
+    return cfg ? ` (T. ${cfg.label})` : '';
+}
+
+/** Name + training suffix (when `abilityKey` is given). */
+export function formatAttributeName(name, abilityKey) {
+    return `${name}${abilityKey ? trainingSuffix(abilityKey) : ''}`;
+}
+
+/** The training ability of a CharacterState.attributes entry (from any of its sources), or null. */
+export function getAttributeTrainingAbility(entry) {
+    if (!entry || !entry.sources) return null;
+    const src = Object.values(entry.sources).find(s => s && s.trainingAbility);
+    return src ? src.trainingAbility : null;
+}
+
+/** Display name (with suffix if it's a training attribute) of a currently-held attribute. */
+export function getAttributeDisplayName(name) {
+    return formatAttributeName(name, getAttributeTrainingAbility(CharacterState.attributes[name]));
+}
 
 /** @param {string} key — an ABILITIES_CONFIG key @param {string} kind — an ATTRIBUTE_BONUS_KINDS value */
 function abilityBonusFieldPath(key, kind) {
@@ -868,47 +933,31 @@ function ensureAttributeEntry(name) {
     return CharacterState.attributes[trimmed];
 }
 
-/**
- * Grants (or updates) one perk's contribution to a named Atrybut,
- * optionally including one or more numeric ability bonuses. Safe to
- * call repeatedly for the same sourceId — each call replaces that
- * source's previous text AND bonuses for this name instead of
- * duplicating them. The displayed `description` always reflects
- * whichever source was applied most recently (same "last write for
- * this sourceId wins, but every source keeps its own copy" idea as
- * setPerkModifier).
- *
- * Each valid bonus is applied immediately via setPerkModifier(),
- * under its own derived source id (`attr:<sourceId>:<bonusIndex>`) so
- * several bonuses from the same Atrybut grant apply independently.
- * Invalid entries (missing key, unrecognised kind, or a zero/NaN
- * amount) are silently dropped rather than applied as a no-op modifier.
- *
- * @param {string} name
- * @param {string} sourceId    — e.g. `node:<nodeId>:<effectIndex>`
- * @param {string} description
- * @param {{key:string, kind:'experience'|'improvisation', amount:number}[]} [bonuses]
- */
-export function setAttributeSource(name, sourceId, description, bonuses = []) {
-    const entry = ensureAttributeEntry(name);
-    if (!entry) return;
-
-    // A bonus's `key` (an ABILITIES_CONFIG key) is now OPTIONAL — a
-    // falsy/omitted key means "dowolna umiejętność" (any skill, the
-    // player's choice), routed to the shared Punkty Doświadczenia/
-    // Improwizacji pool instead of a fixed ability. See
-    // attributeBonusFieldPath() above.
-    const cleanBonuses = Array.isArray(bonuses)
+/** Drops invalid bonus entries (bad kind / zero amount) and normalises the rest. */
+function cleanBonuses(bonuses) {
+    return Array.isArray(bonuses)
         ? bonuses.filter(b => b
             && (b.kind === 'experience' || b.kind === 'improvisation')
             && Number.isFinite(Number(b.amount)) && Number(b.amount) !== 0)
         .map(b => ({ key: b.key || null, kind: b.kind, amount: Number(b.amount) }))
         : [];
+}
 
-    entry.sources[sourceId] = { description: description || '', bonuses: cleanBonuses };
+/** The plain (non-training-aware) "put this attribute on the sheet" routine. */
+function applyAttributeRaw(name, sourceId, description, bonuses, trainingAbility) {
+    const entry = ensureAttributeEntry(name);
+    if (!entry) return;
+
+    const cleaned = cleanBonuses(bonuses);
+
+    entry.sources[sourceId] = {
+        description: description || '',
+        bonuses: cleaned,
+        trainingAbility: isAbilityKey(trainingAbility) ? trainingAbility : null,
+    };
     entry.description = description || '';
 
-    cleanBonuses.forEach((bonus, i) => {
+    cleaned.forEach((bonus, i) => {
         setPerkModifier(
             attributeBonusFieldPath(bonus),
             `attr:${sourceId}:${i}`,
@@ -918,21 +967,8 @@ export function setAttributeSource(name, sourceId, description, bonuses = []) {
     });
 }
 
-/**
- * Removes one source's grant from every Atrybut it contributed to
- * (a single perk node could in principle grant more than one named
- * Atrybut across its effects list, so this checks all of them),
- * clearing any numeric ability bonuses that source's grant carried
- * along with it. If an attribute still has other sources after
- * removing this one, it falls back to showing one of their
- * descriptions instead of going blank (their own bonuses are
- * untouched); if none remain, the whole attribute entry is deleted —
- * matching clearPerkModifiers()'s "the source's contribution
- * disappears" behaviour for numeric fields.
- *
- * @param {string} sourceId
- */
-export function clearAttributeSource(sourceId) {
+/** The plain "remove one source from every attribute it contributed to" routine. */
+function removeAttributeSourceRaw(sourceId) {
     for (const name of Object.keys(CharacterState.attributes)) {
         const entry = CharacterState.attributes[name];
         if (!(sourceId in entry.sources)) continue;
@@ -952,4 +988,223 @@ export function clearAttributeSource(sourceId) {
             entry.description = remaining[remaining.length - 1].description;
         }
     }
+}
+
+// ---- Training slots ---------------------------------------------------------
+
+function sanitizeSwapAttr(a) {
+    if (!a || typeof a !== 'object') return null;
+    const name = String(a.name || '').trim();
+    if (!name) return null;
+    return {
+        name,
+        description: String(a.description || ''),
+        bonuses: cleanBonuses(a.bonuses),
+        trainingAbility: isAbilityKey(a.trainingAbility) ? a.trainingAbility : null,
+    };
+}
+
+function loadTrainingSwaps() {
+    try {
+        const raw = localStorage.getItem(TRAINING_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        const out = {};
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            for (const [slotId, swap] of Object.entries(parsed)) {
+                if (!swap) continue;
+                if (swap.mode === 'ability') out[slotId] = { mode: 'ability' };
+                else if (swap.mode === 'attribute') {
+                    const attr = sanitizeSwapAttr(swap.attr);
+                    if (attr) out[slotId] = { mode: 'attribute', attr };
+                }
+            }
+        }
+        return out;
+    } catch (e) {
+        console.error('CharacterState: failed to load training swaps — starting fresh.', e);
+        return {};
+    }
+}
+
+let trainingSwaps = loadTrainingSwaps(); // { [slotId]: swap } — persisted
+const trainingGrants = {};              // { [slotId]: {name, description, bonuses, ability} } — rebuilt live from active perks
+
+function saveTrainingSwaps() {
+    try {
+        localStorage.setItem(TRAINING_STORAGE_KEY, JSON.stringify(trainingSwaps));
+    } catch (e) {
+        console.error('CharacterState: failed to save training swaps.', e);
+    }
+}
+
+/** Wipes every training swap (and live grant) — used by resetCharacterState(). */
+export function resetTrainingSwaps() {
+    trainingSwaps = {};
+    for (const k of Object.keys(trainingGrants)) delete trainingGrants[k];
+    saveTrainingSwaps();
+}
+
+/** Removes everything currently applied to the sheet for one slot (original, replacement and bonus level). */
+function removeTrainingApplied(slotId) {
+    removeAttributeSourceRaw(slotId);
+    removeAttributeSourceRaw(slotId + TRAINING_SWAP_SUFFIX);
+    clearPerkModifiers(`train:${slotId}`);
+}
+
+/** (Re)applies one slot according to its current swap state. */
+function applyTrainingSlot(slotId) {
+    const grant = trainingGrants[slotId];
+    if (!grant) return;
+    removeTrainingApplied(slotId);
+
+    const swap = trainingSwaps[slotId];
+    if (swap && swap.mode === 'ability') {
+        setPerkModifier(`abilities.${grant.ability}.experience`, `train:${slotId}`, 1, `Trening: ${grant.name}`);
+    } else if (swap && swap.mode === 'attribute' && swap.attr) {
+        const a = swap.attr;
+        applyAttributeRaw(a.name, slotId + TRAINING_SWAP_SUFFIX, a.description, a.bonuses, a.trainingAbility);
+    } else {
+        applyAttributeRaw(grant.name, slotId, grant.description, grant.bonuses, grant.ability);
+    }
+}
+
+/**
+ * Grants (or updates) one perk's contribution to a named Atrybut,
+ * optionally including one or more numeric ability bonuses. Safe to
+ * call repeatedly for the same sourceId — each call replaces that
+ * source's previous text AND bonuses for this name instead of
+ * duplicating them. The displayed `description` always reflects
+ * whichever source was applied most recently (same "last write for
+ * this sourceId wins, but every source keeps its own copy" idea as
+ * setPerkModifier).
+ *
+ * Each valid bonus is applied immediately via setPerkModifier(),
+ * under its own derived source id (`attr:<sourceId>:<bonusIndex>`) so
+ * several bonuses from the same Atrybut grant apply independently.
+ * Invalid entries (unrecognised kind, or a zero/NaN amount) are
+ * silently dropped rather than applied as a no-op modifier.
+ *
+ * If `trainingAbility` is a valid ability key this is a TRAINING
+ * attribute: it becomes an exchangeable slot (see the section header)
+ * and whatever the player previously chose for that slot is applied.
+ *
+ * @param {string} name
+ * @param {string} sourceId    — e.g. `node:<nodeId>:<effectIndex>`
+ * @param {string} description
+ * @param {{key:string|null, kind:'experience'|'improvisation', amount:number}[]} [bonuses]
+ * @param {string|null} [trainingAbility] — ABILITIES_CONFIG key, or null for an ordinary attribute
+ */
+export function setAttributeSource(name, sourceId, description, bonuses = [], trainingAbility = null) {
+    const trimmed = String(name || '').trim();
+    if (!trimmed) return;
+
+    if (isAbilityKey(trainingAbility)) {
+        trainingGrants[sourceId] = {
+            name: trimmed,
+            description: description || '',
+            bonuses: cleanBonuses(bonuses),
+            ability: trainingAbility,
+        };
+        applyTrainingSlot(sourceId);
+        return;
+    }
+
+    delete trainingGrants[sourceId];
+    applyAttributeRaw(trimmed, sourceId, description, bonuses, null);
+}
+
+/**
+ * Removes one source's grant from every Atrybut it contributed to
+ * (a single perk node could in principle grant more than one named
+ * Atrybut across its effects list, so this checks all of them),
+ * clearing any numeric ability bonuses that source's grant carried
+ * along with it — and, for a training attribute, whatever its slot
+ * currently has applied (original attribute, replacement attribute or
+ * bonus Doświadczenie level). The persisted swap RECORD is kept (so
+ * edit mode re-applying an active perk doesn't lose it); it's dropped
+ * by dropNodeTrainingSwaps() when the perk is really revoked.
+ *
+ * If an attribute still has other sources after removing this one, it
+ * falls back to showing one of their descriptions instead of going
+ * blank (their own bonuses are untouched); if none remain, the whole
+ * attribute entry is deleted — matching clearPerkModifiers()'s "the
+ * source's contribution disappears" behaviour for numeric fields.
+ *
+ * @param {string} sourceId
+ */
+export function clearAttributeSource(sourceId) {
+    removeTrainingApplied(sourceId);
+    delete trainingGrants[sourceId];
+}
+
+/** Forgets every persisted training swap belonging to one tree node (called when its perk is revoked). */
+export function dropNodeTrainingSwaps(nodeId) {
+    const prefix = `node:${nodeId}:`;
+    let changed = false;
+    for (const slotId of Object.keys(trainingSwaps)) {
+        if (slotId.startsWith(prefix)) { delete trainingSwaps[slotId]; changed = true; }
+    }
+    if (changed) saveTrainingSwaps();
+}
+
+/**
+ * @returns {{slotId:string, name:string, description:string, bonuses:object[], ability:string,
+ *            swap: null | {mode:'ability'} | {mode:'attribute', attr:object}}[]}
+ *   every training attribute currently granted by an active perk, with its swap state.
+ */
+export function getTrainingSlots() {
+    return Object.entries(trainingGrants).map(([slotId, g]) => {
+        const swap = trainingSwaps[slotId];
+        return {
+            slotId,
+            name: g.name,
+            description: g.description,
+            bonuses: g.bonuses.map(b => ({ ...b })),
+            ability: g.ability,
+            swap: swap
+                ? (swap.mode === 'attribute' ? { mode: 'attribute', attr: { ...swap.attr, bonuses: swap.attr.bonuses.map(b => ({ ...b })) } } : { mode: 'ability' })
+                : null,
+        };
+    });
+}
+
+/** Exchanges a training attribute for +1 Doświadczenia in its training ability. @returns {boolean} */
+export function swapTrainingToAbility(slotId) {
+    if (!trainingGrants[slotId]) return false;
+    trainingSwaps[slotId] = { mode: 'ability' };
+    saveTrainingSwaps();
+    applyTrainingSlot(slotId);
+    return true;
+}
+
+/**
+ * Exchanges a training attribute for another training attribute.
+ * Refuses if the replacement is the slot's own original or the
+ * character already holds an attribute of that name from elsewhere.
+ * @param {string} slotId
+ * @param {{name:string, description?:string, bonuses?:object[], trainingAbility?:string}} attr
+ * @returns {boolean}
+ */
+export function swapTrainingToAttribute(slotId, attr) {
+    const grant = trainingGrants[slotId];
+    const clean = sanitizeSwapAttr(attr);
+    if (!grant || !clean || !clean.trainingAbility) return false;
+    if (clean.name === grant.name) return false;
+
+    const existing = CharacterState.attributes[clean.name];
+    if (existing && Object.keys(existing.sources).some(s => s !== slotId + TRAINING_SWAP_SUFFIX)) return false;
+
+    trainingSwaps[slotId] = { mode: 'attribute', attr: clean };
+    saveTrainingSwaps();
+    applyTrainingSlot(slotId);
+    return true;
+}
+
+/** Undoes any exchange: the original attribute becomes active again. @returns {boolean} */
+export function revertTraining(slotId) {
+    if (!trainingGrants[slotId]) return false;
+    delete trainingSwaps[slotId];
+    saveTrainingSwaps();
+    applyTrainingSlot(slotId);
+    return true;
 }

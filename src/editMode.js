@@ -10,6 +10,14 @@
 // to delete that requirement (see handleEditModeConnectionClick,
 // called from Tree.js's createLinesNTubes click handlers).
 //
+// ATTRIBUTE EFFECTS ("Nadaj Atrybut") can be EDITED in place (name,
+// description, bonuses, training flag) via the "Edytuj" button next to
+// them in the effects list, and any attribute — a plain one or an
+// option of "Atrybut do Wyboru" — can be flagged as an "Atrybut
+// treningowy" with a training ability (see characterState.js's
+// ATRYBUTY TRENINGOWE section). Training attributes show a
+// " (T. <umiejętność>)" suffix everywhere.
+//
 // Exports:
 //   initEditMode()                  — builds the (hidden) panel DOM.
 //   toggleEditMode()                — flips AppState.editMode, bound to 'E'.
@@ -29,7 +37,10 @@
 // ============================================================
 
 import AppState from './appState.js';
-import { EFFECT_TYPES, CHARACTERISTICS_CONFIG, ABILITIES_CONFIG, ATTRIBUTE_BONUS_KINDS } from './characterState.js';
+import {
+    EFFECT_TYPES, CHARACTERISTICS_CONFIG, ABILITIES_CONFIG, ATTRIBUTE_BONUS_KINDS,
+    formatAttributeName,
+} from './characterState.js';
 import { SPELL_SCHOOLS } from './spellSchema.js';
 
 function isCharacteristicReq(req) {
@@ -289,6 +300,15 @@ function renderInspector() {
  */
 let attributeBonusDraft = [];
 
+/**
+ * Index into a node's `effects` array (or, for the new-node form,
+ * `pendingNewNodeEffects`) of the plain 'attribute' effect currently
+ * loaded into the "add effect" mini-form for editing, or null while
+ * adding a brand-new effect. Reset to null every time the form is
+ * (re)wired, since a freshly-built form is always in "add" mode.
+ */
+let editingAttributeEffectIndex = null;
+
 /** Options for the "target" dropdown, given a chosen effect type. */
 function effectFieldOptions(type) {
     const cfg = EFFECT_TYPES.find(e => e.value === type);
@@ -372,18 +392,74 @@ function wireBonusBuilderRow(idPrefix, targetArray, onChanged) {
 }
 
 /**
+ * Markup for the "Atrybut treningowy" checkbox + training-ability select
+ * — shared by the plain attribute effect form and each "Atrybut do
+ * Wyboru" option. `p` is the id prefix; the ids are `${p}-training-cb`
+ * and `${p}-training-ability`.
+ */
+function trainingFieldsHTML(p) {
+    return `
+        <div>
+            <label><input type="checkbox" id="${p}-training-cb" /> Atrybut treningowy (trening)</label>
+            <select id="${p}-training-ability" style="display:none;">
+                <option value="">— Umiejętność treningu —</option>
+                ${ABILITIES_CONFIG.map(a => `<option value="${a.key}">${escapeHtml(a.label)}</option>`).join('')}
+            </select>
+        </div>
+    `;
+}
+
+/**
+ * Wires a trainingFieldsHTML() block (shows the ability select only
+ * while the checkbox is ticked) and returns a small handle:
+ *   read()  → { training:boolean, ability:string }
+ *   write(training, ability)
+ *   reset()
+ */
+function wireTrainingFields(p) {
+    const cb  = bodyEl.querySelector(`#${p}-training-cb`);
+    const sel = bodyEl.querySelector(`#${p}-training-ability`);
+    const sync = () => { sel.style.display = cb.checked ? '' : 'none'; };
+    cb.addEventListener('change', sync);
+    sync();
+    const write = (training, ability) => {
+        cb.checked = !!training;
+        sel.value = ability || '';
+        sync();
+    };
+    return {
+        read: () => ({ training: cb.checked, ability: sel.value }),
+        write,
+        reset: () => write(false, ''),
+    };
+}
+
+/** Copies an option's/effect's training flags (only when it really is a training attribute). */
+function copyTraining(src) {
+    return (src && src.training && src.trainingAbility)
+        ? { training: true, trainingAbility: src.trainingAbility }
+        : {};
+}
+
+/** "(T. Siła)"-suffixed name for a plain attribute effect / attributeChoice option. */
+function attributeLabel(name, src) {
+    return formatAttributeName(name, src && src.training ? src.trainingAbility : null);
+}
+
+/**
  * Renders the current effects list as removable rows (reuses the
  * Requirements row styling). Most effect types show "Label — Target:
  * ±Amount"; effect types marked `needsDescription` (currently just
  * 'attribute') show "Label — Name: “description text”" instead,
  * since they don't carry a numeric amount at all — any ability
- * bonuses that Atrybut also carries are appended in brackets.
+ * bonuses that Atrybut also carries are appended in brackets. Those
+ * rows additionally get an "Edytuj" button.
  */
 function renderEffectsList(effects) {
     if (!effects || effects.length === 0) return '<em>Brak efektów.</em>';
     return effects.map((eff, i) => {
         if (eff.type === 'attributeChoice') {
-            const names = (eff.options || []).map(o => o.name).join(', ');
+            const names = (eff.options || []).map(o => attributeLabel(o.name, o)).join(', ');
             const count = Math.max(1, Number(eff.count) || 1);
             return `
                 <div class="editor-req-row">
@@ -414,11 +490,12 @@ function renderEffectsList(effects) {
         const isFreeform = !!(def && def.freeform);
         const needsDescription = !!(def && def.needsDescription);
         const needsAmount = !def || def.needsAmount !== false;
-        const targetLabel = needsKey
+        let targetLabel = needsKey
             ? (isFreeform
                 ? eff.key
                 : ((def && def.options.find(o => o.key === eff.key)) || {}).label || eff.key)
             : null;
+        if (needsDescription && targetLabel) targetLabel = attributeLabel(targetLabel, eff);
 
         let line;
         if (needsDescription) {
@@ -447,10 +524,17 @@ function renderEffectsList(effects) {
                 : `${escapeHtml(defLabel)}: ${sign}${eff.amount}`;
         }
 
+        const buttons = needsDescription
+            ? `<span style="display:flex; gap:0.25em;">
+                    <button class="editor-btn editor-btn-small" data-edit-attr-effect="${i}">Edytuj</button>
+                    <button class="editor-btn editor-btn-small" data-remove-effect="${i}">✕</button>
+               </span>`
+            : `<button class="editor-btn editor-btn-small" data-remove-effect="${i}">✕</button>`;
+
         return `
             <div class="editor-req-row">
                 <span>${line}</span>
-                <button class="editor-btn editor-btn-small" data-remove-effect="${i}">✕</button>
+                ${buttons}
             </div>
         `;
     }).join('');
@@ -463,7 +547,10 @@ function renderEffectsList(effects) {
  * freeform ones, e.g. 'proficiency', 'attribute'); the description
  * textarea and the amount input are both always present in the DOM
  * and toggled by wireAddEffectForm() below based on the chosen type's
- * `freeform` / `needsAmount` / `needsDescription` flags.
+ * `freeform` / `needsAmount` / `needsDescription` flags. For
+ * description-carrying effects (Atrybut) it also holds the "Atrybut
+ * treningowy" fields and an "Anuluj edycję" button used while an
+ * existing effect is loaded for editing.
  */
 function addEffectFormTemplate(idPrefix) {
     return `
@@ -485,17 +572,25 @@ function addEffectFormTemplate(idPrefix) {
             <div id="${idPrefix}-add-effect-bonuses-list">${renderBonusRows(attributeBonusDraft, 'remove-attr-bonus')}</div>
             <div class="editor-row">${bonusBuilderRowHTML(`${idPrefix}-add-effect`)}</div>
         </div>
+        <div id="${idPrefix}-add-effect-training-wrap" style="display:none;">
+            ${trainingFieldsHTML(`${idPrefix}-add-effect`)}
+        </div>
         <div class="editor-row">
             <input id="${idPrefix}-add-effect-amount" type="number" step="1" value="1" placeholder="Ilość" />
             <button class="editor-btn editor-btn-small" id="${idPrefix}-add-effect-btn">Dodaj efekt</button>
+            <button class="editor-btn editor-btn-small" id="${idPrefix}-add-effect-cancel-btn" style="display:none;">Anuluj edycję</button>
         </div>
     `;
 }
 
 /**
  * Wires the "add one more effect" mini-form built by addEffectFormTemplate().
- * `onAdd(effect)` is called with a validated effect object once the
- * user clicks the button; validation errors are shown via setStatus().
+ * `onAdd(effect, editingIndex)` is called with a validated effect object
+ * once the user clicks the button; `editingIndex` is the index of the
+ * 'attribute' effect that was loaded for editing (see the returned
+ * handle's loadEffectForEditing()), or null when this is a brand-new
+ * effect — the caller decides whether to update in place or append.
+ * Validation errors are shown via setStatus().
  *
  * Most effect types target one of a fixed `options` list (a <select>)
  * and carry a numeric `amount`. Types marked `freeform: true` (e.g.
@@ -504,7 +599,13 @@ function addEffectFormTemplate(idPrefix) {
  * marked `needsAmount: false` (currently just 'attribute') hide the
  * Amount field entirely and omit `amount` from the built effect.
  * Types marked `needsDescription: true` (currently just 'attribute')
- * show an extra description textarea and require non-empty text.
+ * show an extra description textarea and require non-empty text, plus
+ * the optional training flag (`training: true, trainingAbility: key`).
+ *
+ * Returns { loadEffectForEditing(effect, index), resetFormDom() } so
+ * the "Edytuj" button of an attribute row can load that effect back
+ * into this exact form by direct DOM updates (no full re-render — for
+ * a not-yet-created node a re-render would wipe pendingNewNodeEffects).
  */
 function wireAddEffectForm(idPrefix, onAdd) {
     const typeSelect   = bodyEl.querySelector(`#${idPrefix}-add-effect-type`);
@@ -513,6 +614,11 @@ function wireAddEffectForm(idPrefix, onAdd) {
     const descInput    = bodyEl.querySelector(`#${idPrefix}-add-effect-desc`);
     const amountInput  = bodyEl.querySelector(`#${idPrefix}-add-effect-amount`);
     const addBtn       = bodyEl.querySelector(`#${idPrefix}-add-effect-btn`);
+    const cancelBtn    = bodyEl.querySelector(`#${idPrefix}-add-effect-cancel-btn`);
+    const trainingCtl  = wireTrainingFields(`${idPrefix}-add-effect`);
+
+    // A freshly built form is always in "add a new effect" mode.
+    editingAttributeEffectIndex = null;
 
     function currentDef() {
         return EFFECT_TYPES.find(e => e.value === typeSelect.value);
@@ -533,6 +639,8 @@ function wireAddEffectForm(idPrefix, onAdd) {
 
         const bonusesWrap = bodyEl.querySelector(`#${idPrefix}-add-effect-bonuses-wrap`);
         if (bonusesWrap) bonusesWrap.style.display = needsDescription ? '' : 'none';
+        const trainingWrap = bodyEl.querySelector(`#${idPrefix}-add-effect-training-wrap`);
+        if (trainingWrap) trainingWrap.style.display = needsDescription ? '' : 'none';
     }
 
     updateFieldVisibility();
@@ -552,6 +660,56 @@ function wireAddEffectForm(idPrefix, onAdd) {
     refreshBonusList();
     wireBonusBuilderRow(`${idPrefix}-add-effect`, attributeBonusDraft, refreshBonusList);
 
+    /** Back to "add a new effect" mode (button labels, type select) without touching the typed fields. */
+    function resetEditingMode() {
+        editingAttributeEffectIndex = null;
+        typeSelect.disabled = false;
+        addBtn.textContent = 'Dodaj efekt';
+        cancelBtn.style.display = 'none';
+    }
+
+    /** Clears the attribute-specific inputs and returns to "add" mode. */
+    function resetFormDom() {
+        resetEditingMode();
+        keyTextInput.value = '';
+        descInput.value = '';
+        // Clear IN PLACE (not `= []`) — wireBonusBuilderRow()'s "Dodaj
+        // bonus" button closed over this exact array object. Reassigning
+        // the variable to a new array would leave that button pushing
+        // into an orphaned array nothing renders any more, silently
+        // breaking every bonus added after this reset.
+        attributeBonusDraft.length = 0;
+        refreshBonusList();
+        trainingCtl.reset();
+    }
+
+    /**
+     * Loads an existing 'attribute' effect into this form for editing.
+     * Nothing on the real node/pending effect changes until the
+     * "Zapisz zmiany efektu" button is clicked.
+     */
+    function loadEffectForEditing(effect, index) {
+        editingAttributeEffectIndex = index;
+        typeSelect.value = effect.type;
+        typeSelect.disabled = true; // the type can't change while editing
+        updateFieldVisibility();
+
+        keyTextInput.value = effect.key || '';
+        descInput.value = effect.description || '';
+        attributeBonusDraft.length = 0;
+        (effect.bonuses || []).forEach(b => attributeBonusDraft.push({ ...b }));
+        refreshBonusList();
+        trainingCtl.write(!!effect.training, effect.trainingAbility);
+
+        addBtn.textContent = 'Zapisz zmiany efektu';
+        cancelBtn.style.display = '';
+    }
+
+    cancelBtn.addEventListener('click', () => {
+        resetFormDom();
+        setStatus('');
+    });
+
     addBtn.addEventListener('click', () => {
         const type              = typeSelect.value;
         const def               = currentDef();
@@ -569,27 +727,34 @@ function wireAddEffectForm(idPrefix, onAdd) {
         if (needsDescription && !description) { setStatus('Ten efekt wymaga opisu.', true); return; }
         if (needsAmount && (!Number.isFinite(amount) || amount === 0)) { setStatus('Efekt wymaga niezerowej wartości „Ilość”.', true); return; }
 
+        const training = needsDescription ? trainingCtl.read() : { training: false, ability: '' };
+        if (training.training && !training.ability) { setStatus('Atrybut treningowy wymaga wybrania umiejętności treningu.', true); return; }
+
         const effect = { type, key };
         if (needsAmount) effect.amount = amount;
         if (needsDescription) {
             effect.description = description;
             effect.bonuses = attributeBonusDraft.map(b => ({ ...b }));
+            if (training.training) {
+                effect.training = true;
+                effect.trainingAbility = training.ability;
+            }
         }
 
-        onAdd(effect);
+        const editIndex = editingAttributeEffectIndex;
+        onAdd(effect, editIndex);
 
         if (isFreeform) keyTextInput.value = '';
         if (needsDescription) {
             descInput.value = '';
-            // Clear IN PLACE (not `= []`) — wireBonusBuilderRow()'s "Dodaj
-            // bonus" button closed over this exact array object. Reassigning
-            // the variable to a new array would leave that button pushing
-            // into an orphaned array nothing renders any more, silently
-            // breaking every bonus added after this reset.
             attributeBonusDraft.length = 0;
             refreshBonusList();
+            trainingCtl.reset();
         }
+        resetEditingMode();
     });
+
+    return { loadEffectForEditing, resetFormDom };
 }
 
 // ============================================================
@@ -600,7 +765,8 @@ function wireAddEffectForm(idPrefix, onAdd) {
 // single effect — so it gets a dedicated mini-editor instead of going
 // through addEffectFormTemplate/wireAddEffectForm. Mirrors
 // itemEditor.js's pattern for building up a sub-list (e.g. Tryby
-// Ataku) before submitting it as one unit.
+// Ataku) before submitting it as one unit. Each option may be flagged
+// as a training attribute.
 // ============================================================
 let attributeChoiceDraft = { count: 1, options: [] };
 
@@ -657,7 +823,7 @@ function attributeChoiceOptionsListHTML() {
             : '';
         return `
         <div class="editor-req-row">
-            <span><strong>${escapeHtml(o.name)}</strong>${o.description ? ` — ${escapeHtml(o.description)}` : ''}${escapeHtml(bonusText)}</span>
+            <span><strong>${escapeHtml(attributeLabel(o.name, o))}</strong>${o.description ? ` — ${escapeHtml(o.description)}` : ''}${escapeHtml(bonusText)}</span>
             <span style="display:flex; gap:0.25em;">
                 <button class="editor-btn editor-btn-small" data-move-attrchoice-opt-up="${i}" title="Przesuń wyżej" ${i === 0 ? 'disabled' : ''}>↑</button>
                 <button class="editor-btn editor-btn-small" data-move-attrchoice-opt-down="${i}" title="Przesuń niżej" ${i === lastIdx ? 'disabled' : ''}>↓</button>
@@ -677,6 +843,7 @@ function attributeChoiceFormTemplate(idPrefix) {
         <div id="${idPrefix}-attrchoice-options-list">${attributeChoiceOptionsListHTML()}</div>
         <input id="${idPrefix}-attrchoice-name" type="text" placeholder="Nazwa atrybutu…" />
         <textarea id="${idPrefix}-attrchoice-desc" rows="2" placeholder="Opis atrybutu…"></textarea>
+        ${trainingFieldsHTML(`${idPrefix}-attrchoice-opt`)}
         <div class="editor-hint">Bonusy do Umiejętności dla TEJ opcji (opcjonalnie) — dodaj przed „Dodaj opcję do listy”:</div>
         <div id="${idPrefix}-attrchoice-opt-bonuses-list">${renderBonusRows(attributeChoiceOptionBonusDraft, 'remove-attrchoice-opt-bonus')}</div>
         <div class="editor-row">${bonusBuilderRowHTML(`${idPrefix}-attrchoice-opt`)}</div>
@@ -722,6 +889,7 @@ function wireAttributeChoiceForm(idPrefix, onSave) {
     const cancelOptBtn    = bodyEl.querySelector(`#${idPrefix}-attrchoice-cancelopt-btn`);
     const createBtn       = bodyEl.querySelector(`#${idPrefix}-attrchoice-create-btn`);
     const cancelEffectBtn = bodyEl.querySelector(`#${idPrefix}-attrchoice-cancel-btn`);
+    const optTraining     = wireTrainingFields(`${idPrefix}-attrchoice-opt`);
 
     function refreshOptionBonusList() {
         const listEl = bodyEl.querySelector(`#${idPrefix}-attrchoice-opt-bonuses-list`);
@@ -740,6 +908,7 @@ function wireAttributeChoiceForm(idPrefix, onSave) {
         editingAttributeChoiceOptionIndex = null;
         nameInput.value = '';
         descInput.value = '';
+        optTraining.reset();
         attributeChoiceOptionBonusDraft.length = 0;
         refreshOptionBonusList();
         addOptBtn.textContent = 'Dodaj opcję do listy';
@@ -794,6 +963,7 @@ function wireAttributeChoiceForm(idPrefix, onSave) {
                 editingAttributeChoiceOptionIndex = idx;
                 nameInput.value = opt.name;
                 descInput.value = opt.description || '';
+                optTraining.write(!!opt.training, opt.trainingAbility);
                 attributeChoiceOptionBonusDraft.length = 0;
                 (opt.bonuses || []).forEach(b => attributeChoiceOptionBonusDraft.push({ ...b }));
                 refreshOptionBonusList();
@@ -823,9 +993,9 @@ function wireAttributeChoiceForm(idPrefix, onSave) {
      * Loads an existing 'attributeChoice' effect into this form for
      * editing — called from the "Edytuj" button rendered next to that
      * effect by renderEffectsList(). Deep-copies the effect's options
-     * (and their bonuses) into attributeChoiceDraft so editing here
-     * never touches the real node/pending effect until "Zapisz
-     * zmiany" is actually clicked.
+     * (and their bonuses/training flags) into attributeChoiceDraft so
+     * editing here never touches the real node/pending effect until
+     * "Zapisz zmiany" is actually clicked.
      * @param {{type:string, count:number, options:object[]}} effect
      * @param {number} index — this effect's position in node.effects/pendingNewNodeEffects
      */
@@ -836,6 +1006,7 @@ function wireAttributeChoiceForm(idPrefix, onSave) {
                 name: o.name,
                 description: o.description || '',
                 bonuses: (o.bonuses || []).map(b => ({ ...b })),
+                ...copyTraining(o),
             })),
         };
         editingAttributeChoiceEffectIndex = index;
@@ -844,6 +1015,7 @@ function wireAttributeChoiceForm(idPrefix, onSave) {
 
         nameInput.value = '';
         descInput.value = '';
+        optTraining.reset();
         refreshOptionBonusList();
         addOptBtn.textContent = 'Dodaj opcję do listy';
         cancelOptBtn.style.display = 'none';
@@ -868,7 +1040,14 @@ function wireAttributeChoiceForm(idPrefix, onSave) {
         const description = descInput.value.trim();
         if (!name) { setStatus('Opcja atrybutu wymaga nazwy.', true); return; }
 
-        const option = { name, description, bonuses: attributeChoiceOptionBonusDraft.map(b => ({ ...b })) };
+        const training = optTraining.read();
+        if (training.training && !training.ability) { setStatus('Atrybut treningowy wymaga wybrania umiejętności treningu.', true); return; }
+
+        const option = {
+            name, description,
+            bonuses: attributeChoiceOptionBonusDraft.map(b => ({ ...b })),
+            ...(training.training ? { training: true, trainingAbility: training.ability } : {}),
+        };
         if (editingAttributeChoiceOptionIndex !== null) {
             attributeChoiceDraft.options[editingAttributeChoiceOptionIndex] = option;
         } else {
@@ -898,6 +1077,7 @@ function wireAttributeChoiceForm(idPrefix, onSave) {
                 name: o.name,
                 description: o.description,
                 bonuses: (o.bonuses || []).map(b => ({ ...b })),
+                ...copyTraining(o),
             })),
         };
         const editingIndex = editingAttributeChoiceEffectIndex;
@@ -1051,7 +1231,7 @@ function renderExistingNodeForm(node) {
         <label class="editor-label">Efekty perku (wpływ na arkusz postaci)</label>
         <div id="ed-effects-list">${renderEffectsList(node.effects)}</div>
         ${addEffectFormTemplate('ed')}
-        <div class="editor-hint">Jeden perk może mieć wiele efektów — dodaj kolejne po kolei. Zmiany są zapisywane od razu, bez „Save Changes”.</div>
+        <div class="editor-hint">Jeden perk może mieć wiele efektów — dodaj kolejne po kolei. Zmiany są zapisywane od razu, bez „Save Changes”. „Edytuj” przy efekcie „Nadaj Atrybut” ładuje go do formularza powyżej (nazwa, opis, bonusy, atrybut treningowy).</div>
 
         ${attributeChoiceFormTemplate('ed')}
         <div class="editor-hint">Powyższe „Atrybut do Wyboru” pozwala graczowi samodzielnie wybrać (przy aktywacji perku) jeden lub więcej atrybutów spośród podanych opcji.</div>
@@ -1086,8 +1266,12 @@ function renderExistingNodeForm(node) {
         </div>
     `;
 
-    wireAddEffectForm('ed', (effect) => {
-        AppState.tr.addNodeEffect(node.nodeId, effect);
+    const attrEffectFormHandle = wireAddEffectForm('ed', (effect, editIdx) => {
+        if (editIdx !== null && editIdx !== undefined) {
+            AppState.tr.updateNodeEffectAt(node.nodeId, editIdx, effect);
+        } else {
+            AppState.tr.addNodeEffect(node.nodeId, effect);
+        }
         renderInspector(); // re-render the node form, same as adding a Requirement does today
     });
     const attrChoiceFormHandle = wireAttributeChoiceForm('ed', (effect, editingIndex) => {
@@ -1109,7 +1293,9 @@ function renderExistingNodeForm(node) {
             // mini-editor above (or one before it, which would shift this
             // one's index) would otherwise silently let "Zapisz zmiany"
             // save over the wrong entry — safest is to just drop the
-            // mini-editor back to "add a new effect" mode.
+            // mini-editor back to "add a new effect" mode. (The attribute
+            // effect form is rebuilt by renderInspector() below, which
+            // also resets its own editing index.)
             if (editingAttributeChoiceEffectIndex !== null && idx <= editingAttributeChoiceEffectIndex) {
                 resetAttributeChoiceDraft();
             }
@@ -1123,6 +1309,16 @@ function renderExistingNodeForm(node) {
             const effect = node.effects[idx];
             if (effect && effect.type === 'attributeChoice') {
                 attrChoiceFormHandle.loadEffectForEditing(effect, idx);
+                setStatus('');
+            }
+        });
+    });
+    bodyEl.querySelectorAll('[data-edit-attr-effect]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.editAttrEffect);
+            const effect = node.effects[idx];
+            if (effect && effect.type === 'attribute') {
+                attrEffectFormHandle.loadEffectForEditing(effect, idx);
                 setStatus('');
             }
         });
@@ -1226,13 +1422,14 @@ function addRequirementFromInput(node) {
 // time the form (re)opens.
 let pendingNewNodeEffects = [];
 
-// Handle returned by wireAttributeChoiceForm('new', …) for the
-// currently-open "Add Node" form — lets renderPendingEffectsList()'s
-// "Edytuj" button (on an attributeChoice effect row) load that effect
-// back into the mini-editor via direct DOM updates, WITHOUT doing a
+// Handles returned by wireAttributeChoiceForm('new', …) and
+// wireAddEffectForm('new', …) for the currently-open "Add Node" form —
+// let renderPendingEffectsList()'s "Edytuj" buttons load an effect back
+// into the matching mini-editor via direct DOM updates, WITHOUT doing a
 // full renderNewNodeForm() re-render, which would otherwise reset
 // pendingNewNodeEffects and every draft back to empty on every call.
 let newNodeAttrChoiceFormHandle = null;
+let newNodeAttrEffectFormHandle = null;
 
 function renderNewNodeForm(fiDeg, thetaDeg) {
     pendingNewNodeEffects = [];
@@ -1280,8 +1477,12 @@ function renderNewNodeForm(fiDeg, thetaDeg) {
         <button class="editor-btn" id="new-cancel">Cancel</button>
     `;
 
-    wireAddEffectForm('new', (effect) => {
-        pendingNewNodeEffects.push(effect);
+    newNodeAttrEffectFormHandle = wireAddEffectForm('new', (effect, editIdx) => {
+        if (editIdx !== null && editIdx !== undefined) {
+            pendingNewNodeEffects[editIdx] = effect;
+        } else {
+            pendingNewNodeEffects.push(effect);
+        }
         renderPendingEffectsList();
         setStatus('');
     });
@@ -1324,6 +1525,9 @@ function renderPendingEffectsList() {
                 resetAttributeChoiceDraft();
                 if (newNodeAttrChoiceFormHandle) newNodeAttrChoiceFormHandle.resetFormDom();
             }
+            if (editingAttributeEffectIndex !== null && idx <= editingAttributeEffectIndex) {
+                if (newNodeAttrEffectFormHandle) newNodeAttrEffectFormHandle.resetFormDom();
+            }
             renderPendingEffectsList();
         });
     });
@@ -1333,6 +1537,16 @@ function renderPendingEffectsList() {
             const effect = pendingNewNodeEffects[idx];
             if (effect && effect.type === 'attributeChoice' && newNodeAttrChoiceFormHandle) {
                 newNodeAttrChoiceFormHandle.loadEffectForEditing(effect, idx);
+                setStatus('');
+            }
+        });
+    });
+    listEl.querySelectorAll('[data-edit-attr-effect]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.editAttrEffect);
+            const effect = pendingNewNodeEffects[idx];
+            if (effect && effect.type === 'attribute' && newNodeAttrEffectFormHandle) {
+                newNodeAttrEffectFormHandle.loadEffectForEditing(effect, idx);
                 setStatus('');
             }
         });
@@ -1588,4 +1802,3 @@ function escapeHtml(str) {
         .replaceAll('>', '&gt;')
         .replaceAll('"', '&quot;');
 }
-
