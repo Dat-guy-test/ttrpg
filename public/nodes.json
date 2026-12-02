@@ -1912,7 +1912,7 @@
       "name": "Siódmy Zmysł",
       "desc": "Pakując się w kolejne tarapaty zaczynasz mieć pojęcie kiedy coś zaczyna iść nie tak.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności instynkt oraz poziom improwizacji w umiejętności czas reakcji.\n\nCo więcej zyskujesz atrybut: „Szybka Odskocznia” lub jeden poziom doświadczenia w umiejętności „Czas Reakcji”:\n\nSzybka Odskocznia (T. Czas Reakcji):\nMożesz raz wykonać akcję uniku nie zużywając Punktów Akcji. Odzyskujesz możliwość wykorzystania tej umiejętności na początku następnej twojej tury.",
       "hoverText": "",
-      "fi": 28.500000000000004,
+      "fi": 28.500000000000007,
       "theta": 33,
       "requires": [
         "123"
@@ -2687,7 +2687,7 @@
     {
       "id": "12314",
       "name": "Szkoła Transmutacji",
-      "desc": "Pogłębiasz swoją wiedzę na temat potężnej magii transmutacji. Czary tej szkoły skupiają się na przemianie prostych strukturalnie materiałów w inne materiały. Możesz na przykład zamienić kulę ołowiu transmutacyjnego w kulę ognia, wybuchającą masę powietrza czy pasujący do dziurki w drzwiach kluczyk.\n\nUczysz się jednego zaklęcia z tej szkoły o złożoności równej 1.\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności Transmutacja.\n\nZyskujesz także jedną jednostkę ołowiu transmutacyjnego.",
+      "desc": "Pogłębiasz swoją wiedzę na temat potężnej magii transmutacji. Czary tej szkoły skupiają się na przemianie prostych strukturalnie materiałów w inne materiały. Możesz na przykład zamienić kulę ołowiu transmutacyjnego w kulę ognia, wybuchającą masę powietrza czy pasujący do dziurki w drzwiach kluczyk.\n\nUczysz się jednego zaklęcia z tej szkoły o złożoności równej 2 oraz jedno zaklęcie o z szkoły Transmutacji o maksymalnej złożoności równej jeden..\n\nZyskujesz poziom doświadczenia i improwizacji w umiejętności Transmutacja.\n\nZyskujesz także jedną jednostkę ołowiu transmutacyjnego.",
       "hoverText": "",
       "fi": -35,
       "theta": 48,
@@ -2732,7 +2732,7 @@
     {
       "id": "45322",
       "name": "Adept Transmutacji",
-      "desc": "Pogłębiając swoją wiedzę na temat magii Transmutacji uczysz się kolejnego zaklęcia o maksymalnej złożoności równej 2. \n\nDodatkowo zyskujesz poziom doświadczenia i improwizacji w umiejętności Transmutacja.",
+      "desc": "Pogłębiając swoją wiedzę na temat magii Transmutacji:\n\nUczysz się kolejnego zaklęcia ze szkoły transmutacji o maksymalnej złożoności równej 2 i jednego zaklęcia ze szkoły transmutacji o maksymalnej złożoności równej 3.\n\nDodatkowo zyskujesz poziom doświadczenia i improwizacji w umiejętności Transmutacja.",
       "hoverText": "",
       "fi": -35,
       "theta": 50,
@@ -2744,13 +2744,6 @@
       "exclGroup": null,
       "effects": [
         {
-          "type": "spellSchoolUnlock",
-          "schools": [
-            "transmutation"
-          ],
-          "maxComplexity": 2
-        },
-        {
           "type": "skillExperience",
           "key": "transmutacja",
           "amount": 1
@@ -2759,6 +2752,20 @@
           "type": "skillImprovisation",
           "key": "transmutacja",
           "amount": 1
+        },
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "transmutation"
+          ],
+          "maxComplexity": 3
+        },
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "transmutation"
+          ],
+          "maxComplexity": 2
         }
       ]
     },
@@ -6317,10 +6324,10 @@
     {
       "id": "33214",
       "name": "Biegłość w Transmutacji",
-      "desc": "",
+      "desc": "Dzięki ekstensywnemu korzystaniu z magii transmutacji i cierpliwej nauce jesteś w stanie nauczyć się jednego czaru szkoły transmutacji o maksymalnej złożoności równej 4 oraz maksymalnej złożoności równej 3.\n\nDodatkowo zyskujesz poziom doświadczenia i improwizacji w umiejętności Transmutacja.",
       "hoverText": "",
       "fi": -35,
-      "theta": 52.000000000000014,
+      "theta": 52.00000000000001,
       "requires": [
         "45322"
       ],
@@ -6334,13 +6341,30 @@
             "transmutation"
           ],
           "maxComplexity": 4
+        },
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "transmutation"
+          ],
+          "maxComplexity": 3
+        },
+        {
+          "type": "skillExperience",
+          "key": "transmutacja",
+          "amount": 1
+        },
+        {
+          "type": "skillImprovisation",
+          "key": "transmutacja",
+          "amount": 1
         }
       ]
     },
     {
       "id": "82736",
       "name": "Mistrzostwo w Transmutacji",
-      "desc": "",
+      "desc": "Osiągasz mistrzostwski poziom poanowania magii transmutacji jesteś w stanie nauczyć się jednego czaru szkoły transmutacji o maksymalnej złożoności równej 5 oraz maksymalnej złożoności równej 4.\n\nDodatkowo zyskujesz poziom doświadczenia i improwizacji w umiejętności Transmutacja.",
       "hoverText": "",
       "fi": -35,
       "theta": 54,
@@ -6357,6 +6381,23 @@
             "transmutation"
           ],
           "maxComplexity": 5
+        },
+        {
+          "type": "spellSchoolUnlock",
+          "schools": [
+            "transmutation"
+          ],
+          "maxComplexity": 4
+        },
+        {
+          "type": "skillExperience",
+          "key": "transmutacja",
+          "amount": 1
+        },
+        {
+          "type": "skillImprovisation",
+          "key": "transmutacja",
+          "amount": 1
         }
       ]
     },
